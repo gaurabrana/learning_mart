@@ -30,6 +30,44 @@ confusable concept pairs (digital vs knowledge economy, misinformation of market
 
 ---
 
+## 0a. NEW COURSE — `fifth/` = IT 242 Software Design and Development (added 2026-11-19)
+
+BIM 5th sem, 3 cr, 48 LHs. Syllabus in `fifth/course.txt`; `fifth/deckkit.py` copied from `fourth/`
+(has `add_solved_problem` — needed for Gantt/CPM, DFD, decision-table, normalization worked examples).
+Units (official numbering — **there is no Unit 3**; 6+4+5+12+8+5+8 = 48 LHs, so it's a numbering gap,
+not missing content): U1 Systems Development Environment (6) · U2 Project Management (4) · U4 Planning (5)
+· U5 Analysis (12) · U6 Design (8) · U7 Implementation & Maintenance (5) · U8 Object-Oriented Dev/UML (8).
+Texts: Valacich & George *Modern SAD* 9e (primary); Dennis/Wixom/Tegarden *SAD – OO with UML* 5e;
+Sommerville *SE* 10e; Dennis/Wixom/Roth *SAD* 7e. Overlap: U5 E-R + U6 normalization/ER→relations
+overlap IT220 Units 2 & 4 — reuse framing/diagrams, re-angle toward the analyst's view.
+Lab: PM software (Gantt/network) + drawing-tool models + an analysis & design report for a real org.
+Status (2026-11-19): **Unit 1 BUILT** — `fifth/IT242_Unit1.pptx` = 113 slides, 33 table slides (§7A),
+9 diagrams (`build_unit1_images.py` → s1_is_components, s2_files_vs_db, s3_sdlc_cycle, s3_heart, s4_waterfall,
+s4_cost_curve, s5_prototype_cycle, s5_spiral, s6_scrum), 3 solved problems, cheat sheet, glossary, consolidated quiz.
+6 sessions S1–S6. Running case: **Model College SIS (fictional)** — reuse it in every IT242 unit (the lab
+report needs an analysis+design of one org). Structural verify passed (page nums, 4-panel apply, notes <400,
+table-height estimate). NOT visually rendered. No lecture PDFs exist — outlines map syllabus → textbooks instead.
+**Python:** run builds with `/usr/bin/python3` (Homebrew `python3` 3.14 lacks matplotlib/pptx).
+`fifth/deckkit.py` `add_roadmap` takes `label=` (the sixth/eighth copies hardcode "S1–S5" on the roadmap card).
+**2026-11-19 user feedback:** (1) projector-size fonts → `fifth/deckkit.py` rewritten as PROJECTOR EDITION
+(body 18–22 pt, tables 15 pt floor 14, headings 30; helpers estimate height and SPLIT/paginate instead of shrinking;
+concept_apply is now 2 slides: 🌍+⚠️ then 🎯+🔑) and `fifth/verify_deck.py` (page nums, apply pairs, no text <14 pt,
+overflow estimate). Unit 1 rebuilt → 150 slides. sixth/eighth/fourth decks NOT yet ported. (2) Model college
+(Model College SIS, `fifth/CASE_BIBLE.md`) used EVERYWHERE. (3) Don't pause per unit — build all.
+**IT242 build status (2026-11-19):** ALL 8 DECKS BUILT + verify_deck OK (1,447 slides total, min 14 pt):
+U1 150 · U2 141 · U4 156 · U5(A, S16–S21) 193 · U5b(B, S22–S27) 188 · U6 241 · U7 163 · U8 215.
+**ALL material.md DONE** (U1, U2, U4, U5, U5b, U6, U7, U8 — ~17,400 lines; every depth table matches its deck).
+Locked data model at end of `fifth/CASE_BIBLE.md` (EXAM_TYPE, ternary MARKS, TEACHER relationships, 12 relations in U6).
+Student IDs standardised to MC1001 style across all units. **IT242 COMPLETE — pending user review.**
+**IT242 LAB (2026-11-19)** in `fifth/docs/`: LAB_PLAN.md (16 weekly practicals, separate from the 48 LHs) ·
+IT242_Lab_Manual.md (beginner, ProjectLibre/draw.io (incl. UML)/LibreOffice Calc/Google Forms/XAMPP (Win) or MAMP (Mac)/Penpot — all free on Win+Mac; MySQL script
+tested in SQLite only) · IT242_Lab_Questions.md · IT242_Lab_Work_and_Viva.md · IT242_Lab_Report_Format.md ·
+IT242_Project_Report_Guide.md · IT242_Sample_Project_Report.md (full Model College A&D report, 35 figures).
+Marks: printed lab report 50% (group project report = Q16, /20) · viva 40% (presentation /10 inside) · regularity 10%.
+No PDFs built (disk was nearly full) — `fourth/build_lab_manual_pdf.py` can be adapted.
+Open questions for user: FeeInvoice◆Payment composition & Programme◇Course aggregation (U8); back-paper fee amount
+(none in case bible); recalled figures in U7 (maintenance 60–80% lifetime cost, inspections 60–90%) to check vs VG 9e.
+
 ## 1. What this project is
 
 Three university courses, decks + study material, one folder per semester:

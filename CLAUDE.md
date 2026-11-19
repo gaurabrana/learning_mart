@@ -2,6 +2,10 @@
 
 This repo builds lecture decks (`.pptx`) and study material for university courses, one folder
 per semester:
+- `fifth/` = **IT 242 Software Design and Development** (BIM 5th sem) — ALL units built 2026-11-19 (8 decks incl.
+  Unit5 + Unit5b, + material.md each). Running case "Model College" (`fifth/CASE_BIBLE.md`). `fifth/deckkit.py` is the
+  PROJECTOR EDITION (large fonts, auto-split) + `fifth/verify_deck.py`; build with `/usr/bin/python3`. Official syllabus numbers units
+  1,2,4,5,6,7,8 (no Unit 3) — a numbering gap; the 7 units still total 48 LHs.
 - `fourth/` = **IT 220 Database Management System** (Units 1–4 done & frozen; 5–7 pending).
 - `sixth/` = **IT 246 IT Ethics & Cybersecurity** (Units 1–4 done to standard; 5–9 pending).
 - `eighth/` = **IT 250 Digital Economy** ⭐ **current focus / new semester** — 6 units, all pending.
