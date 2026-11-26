@@ -1,0 +1,11 @@
+{
+  "name": "deck-tools",
+  "version": "1.0.0",
+  "description": "",
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer-core": "22.15.0"
+  }
+}
