@@ -403,14 +403,24 @@ function overview(){const o=$('#ov');o.classList.toggle('on');if(!o.classList.co
   o.querySelectorAll('div').forEach(x=>x.onclick=ev=>{ev.stopPropagation();o.classList.remove('on');show(+x.dataset.i,0,true);});}
 function stopAuto(){if(auto){clearInterval(auto);auto=null;}}
 function autoplay(ms){stopAuto();auto=setInterval(()=>{if(step<nOf(cur)-1)go(step+1,true);else stopAuto();},ms||(S[cur].auto||3200));}
-window.DECKAPI={show,next,prev,autoplay,nOf:()=>nOf(cur)};
+/* presenter window: if the browser blocks the pop-up, say so and offer a button (a click is always allowed) */
+const presURL=()=>location.href.split('#')[0].split('?')[0]+'?presenter';
+function openPresenter(){let w=null;try{w=window.open(presURL(),'it242presenter','width=1000,height=780');}catch(e){}
+  if(w){pw=w;try{w.focus();}catch(e){}setTimeout(pushState,600);setTimeout(pushState,1500);return;}
+  let m=$('#pblock');if(!m){m=h('div','no-adv');m.id='pblock';document.body.appendChild(m);}
+  m.innerHTML=`<b>The browser blocked the presenter window.</b><br>Click the button, or allow pop-ups for this file (icon at the right of the address bar).<br>
+    <button id="pbgo">Open presenter window</button> <button id="pbx">close</button>
+    <div class="dim">Or open this link on the laptop: <a href="${presURL()}" target="it242presenter">presenter</a></div>`;
+  m.style.display='block';$('#pbgo').onclick=e=>{e.stopPropagation();m.style.display='none';openPresenter();};
+  $('#pbx').onclick=e=>{e.stopPropagation();m.style.display='none';};}
+window.DECKAPI={show,next,prev,autoplay,nOf:()=>nOf(cur),openPresenter};
 
 addEventListener('keydown',e=>{const k=e.key;
   if(['ArrowRight',' ','PageDown','Enter'].includes(k)){e.preventDefault();next();}
   else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
   else if(k==='t'||k==='T'){$('#teacher').classList.toggle('on');teacher();}
   else if(k==='g'||k==='G')overview();
-  else if(k==='p'||k==='P'){pw=window.open(location.href.split('#')[0].split('?')[0]+'?presenter','it242presenter','width=1000,height=780');setTimeout(pushState,600);}
+  else if(k==='p'||k==='P')openPresenter();
   else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
   else if(k==='a'||k==='A'){auto?stopAuto():autoplay();}
   else if(k==='Home')show(0,0);else if(k==='End')show(S.length-1,0);});

@@ -287,6 +287,11 @@ body.presenter{overflow:auto;background:#0b1622;color:#e8f1f9;font-family:var(--
 .pv-btn{margin-top:16px;display:flex;gap:16px}.pv-btn button{flex:1;font-size:26px;padding:16px;border-radius:12px;border:none;background:#185FA5;color:#fff;cursor:pointer;font-weight:800}
 .pv .dim{color:#7f95a8}
 .pv-now .auto{display:inline-block;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:#2a4a6b;color:#9AB2C6;padding:2px 8px;border-radius:6px;margin-right:10px;vertical-align:middle}
+
+#pblock{display:none;position:fixed;left:50%;top:30px;translate:-50% 0;z-index:9999;background:#fff;color:#0C2B4A;
+  border:3px solid #C62828;border-radius:14px;padding:18px 24px;font:18px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #0005;max-width:640px}
+#pblock button{font:inherit;margin:10px 6px 4px 0;padding:8px 16px;border-radius:8px;border:0;background:#185FA5;color:#fff;cursor:pointer}
+#pblock #pbx{background:#888}#pblock .dim{font-size:14px;opacity:.7}
 </style></head>
 <body><div id="viewport"><div id="stage">
 <div id="foot"><span id="cnt"></span><span id="dots"></span></div><div id="prog"></div>
@@ -1133,14 +1138,24 @@ function overview(){const o=$('#ov');o.classList.toggle('on');if(!o.classList.co
   o.querySelectorAll('div').forEach(x=>x.onclick=ev=>{ev.stopPropagation();o.classList.remove('on');show(+x.dataset.i,0,true);});}
 function stopAuto(){if(auto){clearInterval(auto);auto=null;}}
 function autoplay(ms){stopAuto();auto=setInterval(()=>{if(step<nOf(cur)-1)go(step+1,true);else stopAuto();},ms||(S[cur].auto||3200));}
-window.DECKAPI={show,next,prev,autoplay,nOf:()=>nOf(cur)};
+/* presenter window: if the browser blocks the pop-up, say so and offer a button (a click is always allowed) */
+const presURL=()=>location.href.split('#')[0].split('?')[0]+'?presenter';
+function openPresenter(){let w=null;try{w=window.open(presURL(),'it242presenter','width=1000,height=780');}catch(e){}
+  if(w){pw=w;try{w.focus();}catch(e){}setTimeout(pushState,600);setTimeout(pushState,1500);return;}
+  let m=$('#pblock');if(!m){m=h('div','no-adv');m.id='pblock';document.body.appendChild(m);}
+  m.innerHTML=`<b>The browser blocked the presenter window.</b><br>Click the button, or allow pop-ups for this file (icon at the right of the address bar).<br>
+    <button id="pbgo">Open presenter window</button> <button id="pbx">close</button>
+    <div class="dim">Or open this link on the laptop: <a href="${presURL()}" target="it242presenter">presenter</a></div>`;
+  m.style.display='block';$('#pbgo').onclick=e=>{e.stopPropagation();m.style.display='none';openPresenter();};
+  $('#pbx').onclick=e=>{e.stopPropagation();m.style.display='none';};}
+window.DECKAPI={show,next,prev,autoplay,nOf:()=>nOf(cur),openPresenter};
 
 addEventListener('keydown',e=>{const k=e.key;
   if(['ArrowRight',' ','PageDown','Enter'].includes(k)){e.preventDefault();next();}
   else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
   else if(k==='t'||k==='T'){$('#teacher').classList.toggle('on');teacher();}
   else if(k==='g'||k==='G')overview();
-  else if(k==='p'||k==='P'){pw=window.open(location.href.split('#')[0].split('?')[0]+'?presenter','it242presenter','width=1000,height=780');setTimeout(pushState,600);}
+  else if(k==='p'||k==='P')openPresenter();
   else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
   else if(k==='a'||k==='A'){auto?stopAuto():autoplay();}
   else if(k==='Home')show(0,0);else if(k==='End')show(S.length-1,0);});
