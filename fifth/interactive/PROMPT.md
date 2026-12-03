@@ -20,7 +20,14 @@ hidden teacher panel), NOT on the slide face.
    This is how the teacher never misses information.
 3a. SCRIPT — the teacher's spoken explanation (REQUIRED on every slide; this is the most important field).
    `script` is an array with EXACTLY one entry per click (see "Click counts"). Entry 1 is said when the
-   slide appears; each next entry is said after the next click. The teacher reads it from a presenter
+   slide appears; each next entry is said after the next click.
+   ⚠ TIMING — the #1 mistake: each entry talks ONLY about what is ALREADY ON THE SCREEN at that moment,
+   never about what the next click will show. The teacher reads entry k while the class looks at the
+   thing that click k just revealed. Use the table "What is on screen at each entry" below.
+   WRONG (one click early — entry 1 explains item 1 while the screen shows only the question):
+     script:['First, the sequence is strict…', 'Second, documents are frozen…', …]
+   RIGHT: script:['Ask: what makes waterfall more than a list of phases? Take two answers.',
+                  'First — strict sequence: …', 'Second — frozen documents: …', …] The teacher reads it from a presenter
    window while teaching, so write it as natural spoken English to the class — the teacher should be able
    to teach the whole session from the scripts alone, without opening the material.
    Each entry must TEACH, not just say "ask" or "reveal":
@@ -105,6 +112,25 @@ title 1 · big: lines.length if reveal:true, else 1 · scene: beats.length · re
 cards: cards+1 (+1 if punch) · sort: 2×items+1 · poll 2 · tally 1 · timer 1 · flow: steps+1 (+1 if hi or note) ·
 orbit: items+1 (+1 if groups) (+1 if final) · myth 2 · exam 2 · table: rows+1 · image: points+1 ·
 cycle: items+2 · diagram: steps.length (+1 if note)
+
+## What is on screen at each entry (write each script entry about THIS, and nothing later)
+| type | entry 1 (slide just appeared) | entry k+1 (after k clicks) | extra last entry |
+|---|---|---|---|
+| title | the title | — | — |
+| big | reveal:true → line 1 only; else all lines | line k+1 appears | — |
+| scene | beat 1 has already happened | beat k+1 just happened (narrate THAT beat only) | — |
+| reveal | title + `q` only — NO items yet (ask the question) | item k just appeared | punch line (if `punch`) |
+| cards | all cards face-down (ask them to guess) | card k just flipped | punch line (if `punch`) |
+| sort | empty bins + the game rules | odd k: item shown, class guesses · even k: item dropped in its bin (answer + why) | — |
+| poll | question + options (hands up) | the answer is marked: say answer + why | — |
+| flow | title only — NO steps yet | step k just appeared | `hi` highlight, or the `note` |
+| orbit | centre only | item k just appeared | groups colour (if `groups`), then `final` |
+| myth | the myth only | the fact (bust it) | — |
+| exam | the question only | the model answer | — |
+| table | header row only — NO rows yet | row k just appeared | — |
+| image | the picture only | point k just appeared | — |
+| cycle | title only — NO phases yet | phase k just appeared | the moving dot + centre text (close the loop) |
+| diagram | steps[0] is ALREADY shown — explain it | steps[k] just appeared | the `note` (if `note`) |
 - `scene`  stick-figure story — see below
 
 ## Scenes (the most engaging slide — use them)
@@ -161,6 +187,8 @@ cycle: items+2 · diagram: steps.length (+1 if note)
 - [ ] Bubbles ≤ 40 chars, captions ≤ 80 chars, on-screen card/item text ≤ 12 words.
 - [ ] `poll.ans` is 0–3 and points to the right option; `sort` items use existing bin ids;
       `orbit` items use existing group ids; `image` src files are ones named in the material.
+- [ ] TIMING: no script entry mentions an item/row/phase/beat before the click that shows it (entry 1 of a
+      reveal/table/flow/cycle slide must not explain item 1).
 - [ ] Every slide has `min`, `say` and `script`; each `script` has exactly the click count of its slide, and
       every concept slide's script EXPLAINS the idea (what, why, example) — not just "ask" / "reveal".
 - [ ] The `min` values add up to 48–50.

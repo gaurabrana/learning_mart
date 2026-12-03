@@ -37,7 +37,8 @@ def build(stem):
         return f"src:{mm.group(1)}data:image/{f.suffix[1:].replace('jpg','jpeg')};base64,{base64.b64encode(f.read_bytes()).decode()}{mm.group(1)}"
     content = re.sub(r"src\s*:\s*(['\"])([^'\"]+\.(?:png|jpg|jpeg|gif|svg))\1", embed, content)
     out = HERE / f"IT242_U{m.group(1)}_S{m.group(2)}.html"
-    title = re.search(r"title\s*:\s*['\"](.+?)['\"]", content).group(1)
+    tm = re.search(r"""['"]?title['"]?\s*:\s*(['"])(.+?)\1""", content)  # title: '…' or "title": "…"
+    title = re.sub(r"<[^>]+>", "", tm.group(2)) if tm else stem
     out.write_text(TPL.format(title=title, css=(HERE / "engine.css").read_text(encoding="utf-8"),
                               content=content, engine=(HERE / "engine.js").read_text(encoding="utf-8")),
                    encoding="utf-8")

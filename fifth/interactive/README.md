@@ -46,6 +46,9 @@ cd ~/Documents/2083_SEM/fifth/interactive
 ```
 The checker runs first. `✖` lines are errors — paste them back to the chatbot ("fix these errors and
 send the whole file again") or fix them by hand. `⚠` lines are advice; the deck still builds.
+Two script errors keep the presenter window in step with the slides: *"script has X lines but the slide
+has Y clicks"* and *"script runs ONE CLICK EARLY"* (a line explains something before the click that shows
+it). Fix: `/usr/bin/python3 tools/make_prompt.py S7 --upgrade` → chatbot → save → build again.
 Output: `IT242_U2_S7.html` + `IT242_U2_S7_cues.html`.
 
 **5. Check it:** open the HTML, click through every slide once, and read the T panel against the

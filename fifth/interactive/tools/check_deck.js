@@ -24,12 +24,21 @@ D.slides.forEach((s,i)=>{const at=`slide ${i+1} (${s.type}${s.title?': '+s.title
     s.nodes.forEach(n=>{if(n.x==null||n.y==null)errs.push(`${at}: node "${n.id}" needs x and y`);else if(n.x<0||n.x>1480||n.y<0||n.y>700)warns.push(`${at}: node "${n.id}" is outside the 1480×700 area`);});
     (s.edges||[]).forEach(e=>{if(!ids.has(e.f)||!ids.has(e.t))errs.push(`${at}: edge ${e.f}→${e.t} uses a node id that does not exist`);});
     (s.steps||[]).flat().forEach(x=>{if(!ids.has(x)&&!eids.has(x))errs.push(`${at}: step item "${x}" is not a node id or edge id (edge id = "from>to" or its id)`);});}
-  if(s.script&&Array.isArray(s.script)&&NEED[s.type]){const n=({reveal:x=>x.items.length+1+(x.punch?1:0),cards:x=>x.cards.length+1+(x.punch?1:0),sort:x=>2*x.items.length+1,poll:()=>2,
+  if(s.script&&Array.isArray(s.script)&&NEED[s.type]){const n=({title:()=>1,tally:()=>1,timer:()=>1,reveal:x=>x.items.length+1+(x.punch?1:0),cards:x=>x.cards.length+1+(x.punch?1:0),sort:x=>2*x.items.length+1,poll:()=>2,
     flow:x=>x.steps.length+1+(x.hi!=null?1:0)+(x.note&&x.hi==null?1:0),orbit:x=>x.items.length+(x.groups?1:0)+(x.final?1:0)+1,myth:()=>2,exam:()=>2,
     table:x=>x.rows.length+1,image:x=>(x.points||[]).length+1,scene:x=>x.beats.length,big:x=>x.reveal?x.lines.length:1,cycle:x=>x.items.length+2,
     diagram:x=>(x.steps?x.steps.length:x.nodes.length)+(x.note?1:0)})[s.type];
-    if(n){try{const k=n(s);if(s.script.length!==k)warns.push(`${at}: script has ${s.script.length} lines but the slide has ${k} clicks — one line per click`);}catch(e){}}}
+    if(n){try{const k=n(s);if(s.script.length!==k)errs.push(`${at}: script has ${s.script.length} lines but the slide has ${k} clicks — exactly one line per click, or the presenter goes out of step`);}catch(e){}}}
   if(!s.script)noScript.push(i+1);
+  // timing: is each item explained one click BEFORE it appears?
+  if(Array.isArray(s.script)){const L=({reveal:x=>x.items.map(o=>o.t),cards:x=>x.cards.map(o=>o.f+' '+(o.b||'')),flow:x=>x.steps.map(o=>o.t),
+      table:x=>x.rows.map(r=>r[0]),cycle:x=>x.items.map(o=>o.t),orbit:x=>x.items.map(o=>o.t),image:x=>x.points||[]})[s.type];
+    if(L){const STOP=new Set('this that with from they their there what when which will have into each your about only also than then them these those were been more most'.split(' '));
+      const kw=t=>[...new Set(String(t).replace(/<[^>]+>|\*\*/g,'').toLowerCase().match(/[a-z]{4,}/g)||[])].filter(w=>!STOP.has(w));
+      const has=(line,ws)=>line!=null&&ws.some(w=>String(line).toLowerCase().includes(w));
+      let early=0,ok=0;L(s).forEach((t,k)=>{const ws=kw(t);if(!ws.length)return;const now=has(s.script[k+1],ws),before=has(s.script[k],ws);
+        if(now)ok++;else if(before)early++;});
+      if(early>=2&&early>ok)errs.push(`${at}: script runs ONE CLICK EARLY — entry ${1} already explains item 1 before it is revealed. Each entry must talk about what is on screen now (see "What is on screen at each entry" in PROMPT.md)`);}}
   if(s.type==='image'&&s.src&&!fs.existsSync(require('path').resolve(require('path').dirname(file),s.src)))errs.push(`${at}: image file not found: ${s.src}`);
   if(s.type==='poll'&&s.opts&&(s.ans<0||s.ans>=s.opts.length))errs.push(`${at}: ans must be 0–${s.opts.length-1} (0 = A)`);
   if(s.type==='poll'&&s.opts&&s.opts.length>4)errs.push(`${at}: max 4 options`);
