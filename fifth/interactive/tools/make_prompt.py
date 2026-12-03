@@ -27,7 +27,9 @@ if upgrade:
     bundle = (prompt_text
               + "\n\n=== UPGRADE TASK (do this instead of writing a new deck) ===\n"
               + "Below is an EXISTING deck file and its session material. Return the COMPLETE file again with:\n"
-              + "1. a `script` array on EVERY slide — exactly one spoken line per click (see Click counts);\n"
+              + "1. a `script` array on EVERY slide — exactly one spoken line per click (see Click counts), each line\n"
+              + "   about what is ON SCREEN at that click (see 'What is on screen at each entry'). If the file already has\n"
+              + "   scripts, REWRITE any that run one click early (e.g. entry 1 explaining item 1 before it is revealed);\n"
               + "2. every `image` slide that shows a simple cycle or boxes-and-arrows picture replaced by an animated\n"
               + "   `cycle` or `diagram` slide (keep `image` for complex pictures such as Gantt charts or full E-R diagrams);\n"
               + "3. any rule from the self-check that the file breaks, fixed.\n"

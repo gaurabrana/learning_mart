@@ -12,10 +12,12 @@ slides:[
 {type:'scene',title:'The results-system contract',chap:'Hook',cc:'c4',min:2,auto:3000,
  say:['Tell the story slowly. A university exam section requests a results system.','The team writes 80 pages of requirements, gets them signed, and codes for eight months.','On demo day the exam controller asks about re-totaling and back-paper results. Nobody asked for them.','Now every change means reopening signed documents.'],
  script:[
- 'Imagine a university exam section asking for a results system. The development team prepares 80 pages of requirements, gets them signed, and then spends eight months coding. That sounds careful and controlled.',
- 'The team has followed the approved plan for months. The documents are signed, the design is based on them, and the code is built from that design.',
- 'On demo day, the exam controller asks: “Where is re-totaling? Where is the back-paper result?” These needs were never included in the signed requirements.',
- 'Now adding them is not just typing two new features. The team must reopen signed documents and revisit the design and code built from them. That is the central tension we will examine today.'],
+ 'Here is a story. A university exam section asks a software team for a results system. The exam controller is happy: soon results will be computerised.',
+ 'First, the analyst writes the requirements: 80 pages of them. Everything the exam section said in the interviews is carefully documented.',
+ 'The exam section signs those 80 pages, and coding begins. From now on the requirements are frozen; the design and the code are built from that signed document.',
+ 'Eight months later, it is demo day. The team has followed the approved plan exactly, and the exam controller says: show us the results system.',
+ 'Then the problem appears. The exam controller asks: “Where is re-totaling? Where is the back-paper result?” Nobody ever asked for these, so they are not in the signed requirements.',
+ 'Now adding them is not just typing two new features. The team must reopen the signed documents and revisit the design and code built from them. That is the central tension we examine today: a careful plan can still deliver the wrong system.'],
  actors:{
   exam:{x:250,y:520,color:C.coral,mood:'happy',pose:'hands',label:'Exam controller',acc:'tie'},
   analyst:{x:650,y:520,color:C.blue,mood:'happy',pose:'type',label:'Analyst',acc:'glasses'},
@@ -45,15 +47,21 @@ slides:[
 {type:'reveal',title:'Today: four questions',chap:'Agenda',cc:'c5',cols:4,min:0.5,
  items:[{e:'🌊',t:'What is waterfall?'},{e:'⚠️',t:'Why does change become costly?'},{e:'🎯',t:'When is waterfall right?'},{e:'🧮',t:'Can we apply the tests?'}],
  say:['The route is: define waterfall, understand its problems and cost of change, identify when it fits, and solve a project-selection problem.'],
- script:['We will answer four questions in order: what waterfall is, why its structure makes change costly, when it is the right choice, and how to apply the selection tests to real project examples.']},
+ script:[
+ 'Here is our route for today. We will answer four questions, one after another. Watch them appear.',
+ 'Question one: what is waterfall? We will define it as a plan-driven model where each phase is finished, documented and signed off before the next begins.',
+ 'Question two: why does change become costly? We will see how late user feedback and frozen documents make every late change ripple through design and code.',
+ 'Question three: when is waterfall right? It is not obsolete; we will find the project conditions where its predictability is exactly what you want.',
+ 'Question four: can we apply the tests? We will use four simple tests on three real-style Nepal projects and choose a model for each.']},
 
 /* ================= CONCEPT 1 — WATERFALL (7 min) ================= */
 {type:'scene',title:'A project moves by approval',chap:'1 · Waterfall',cc:'c1',min:1.2,auto:2800,
  say:['Model College hires Fewa Tech under a milestone contract.','Requirements are signed before design begins; design is approved before implementation.','Each stage has an output that can be reviewed and approved.'],
  script:[
- 'Imagine Model College hires Fewa Tech to build its Student Information System. The contract is organised around stages rather than one continuous stream of unfinished work.',
- 'The requirements are completed and signed before design moves forward. The design is then reviewed and approved before implementation proceeds.',
- 'This is the basic management logic of waterfall: finish a phase, document its output, get approval, and then move down to the next phase.'],
+ 'Model College hires a vendor, Fewa Tech, to build its Student Information System. The principal says: build our SIS. Notice the contract is organised around stages, not one continuous stream of unfinished work.',
+ 'First, the analyst writes the requirements and the college reviews them. The banner shows the planned route: requirements, then design, then build. The specification is the output of this stage.',
+ 'Now the sponsor, the principal, signs off. Once signed, the requirements are approved and frozen, and the project is allowed to move to the next stage.',
+ 'Fewa Tech now designs from the signed requirements, not from fresh conversations with users. This is the basic management logic of waterfall: finish a phase, document its output, get approval, then move down to the next phase.'],
  actors:{
   principal:{x:230,y:520,color:C.coral,mood:'happy',pose:'point',label:'Principal',acc:'tie'},
   analyst:{x:650,y:520,color:C.blue,mood:'happy',pose:'hold',hold:'📄',label:'Analyst',acc:'glasses'},
@@ -75,12 +83,13 @@ slides:[
  center:'Sequential phases<br>with sign-off',
  say:['DEFINITION (word for word): “The waterfall SDLC is a plan-driven model in which the phases are carried out one after another — each phase is completed, documented, and signed off before the next begins, like water flowing down steps.”','The five phases are planning, analysis, design, implementation and maintenance.','Going back upstream is possible, but difficult and expensive. The model discourages going back; it does not forbid it.'],
  script:[
- 'Waterfall is a plan-driven SDLC model. The waterfall SDLC is a plan-driven model in which the phases are carried out one after another — each phase is completed, documented, and signed off before the next begins, like water flowing down steps.',
+ 'Waterfall is a plan-driven SDLC model. Here is the definition: the waterfall SDLC is a plan-driven model in which the phases are carried out one after another — each phase is completed, documented, and signed off before the next begins, like water flowing down steps. Let us see the five phases.',
  'The first phase is planning. A request from management leads to a project plan and feasibility report, which the sponsor or management approves.',
  'Next is analysis. The project plan is the input, and the output is a requirements specification signed off by users and the sponsor.',
  'Design follows analysis. The requirements specification becomes a design specification covering the database, screens and programs. The technical lead and users approve it.',
  'Implementation uses the approved design to produce a tested, installed system and documentation. Users sign off through acceptance testing.',
- 'Finally, maintenance starts from the working system and change requests, producing new versions. Notice the sequence: each phase hands an approved output to the next.']},
+ 'Finally, maintenance starts from the working system and change requests, producing new versions of the system.',
+ 'The centre sums it up: sequential phases with sign-off. Each phase hands an approved output down to the next. Going back upstream is possible, but difficult and expensive — the model discourages going back; it does not forbid it.']},
 
 {type:'reveal',title:'Four features define waterfall',chap:'1 · Waterfall',cc:'c1',cols:2,min:1.2,
  q:'What makes this more than a simple phase list?',
@@ -91,11 +100,12 @@ slides:[
  punch:'The control comes from <b>documents + sign-off + milestones</b>.',
  say:['Strict sequence: planning → analysis → design → implementation → maintenance.','Each phase produces documents that are reviewed and frozen through sign-off.','Progress is measured by completed documents and milestones.','Users mostly participate at the start, during requirements, and at the end, during acceptance testing.'],
  script:[
- 'Waterfall has four defining features. First, the sequence is strict: planning, analysis, design, implementation and maintenance happen one after another.',
- 'Second, each phase produces documents. Those documents are reviewed and frozen, meaning the relevant people sign them off before the next phase proceeds.',
- 'Third, progress is measured through completed documents and milestones. A team can report that a specification or design milestone is complete.',
- 'Fourth, users mostly participate at the beginning when requirements are gathered and at the end during acceptance testing. There is much less feedback between those points.',
- 'The combination of documents, sign-off and milestones makes the work predictable. It also creates the rigidity we will examine next.']},
+ 'Ask the class: what makes waterfall more than a simple list of phases? Every model has phases. Take two or three answers before I reveal the four features.',
+ 'First — strict sequence. Planning, analysis, design, implementation and maintenance happen one after another; design does not start until analysis is finished.',
+ 'Second — frozen documents. Each phase produces documents that are reviewed and signed off. After sign-off they are frozen, and the next phase builds on them.',
+ 'Third — milestone progress. Progress is measured through completed documents and milestones. A team reports that the specification or the design milestone is complete.',
+ 'Fourth — limited user contact. Users mostly take part at the beginning, when requirements are gathered, and at the end, during acceptance testing. There is much less feedback between those points.',
+ 'So the control comes from documents, sign-off and milestones together. That combination makes the work predictable. It also creates the rigidity we will examine next.']},
 
 {type:'table',title:'What gets signed at each stage?',chap:'1 · Waterfall',cc:'c1',min:1.2,
  head:['Stage','Frozen output','Signed off by'],
@@ -106,18 +116,20 @@ slides:[
  ['Maintenance','New versions','Change-control board']],
  say:['Walk through the outputs, not every detail in the table.','Planning starts from management’s request; analysis starts from the project plan; design starts from the requirements; implementation starts from the design; maintenance starts from the working system and change requests.','The signed-off-by column explains both predictability and rigidity: returning to a phase means reopening approved documents.'],
  script:[
- 'Look at the output column. Planning produces a project plan and feasibility report, while analysis produces the requirements specification.',
- 'Design produces a specification for the database, screens and programs. Implementation produces the tested, installed system and its documentation.',
- 'Maintenance produces new versions in response to change requests. The approval authority changes by stage: sponsor or management, users and sponsor, technical lead and users, users at acceptance, and finally the change-control board.',
- 'The signature is important. It gives everyone a clear approved output, but if a phase must be revisited, its signed document has to be reopened and downstream work may need revision.']},
+ 'This table shows, for every stage, what gets frozen and who signs it. Read the three columns: the stage, the frozen output, and the person who signs it off.',
+ 'Planning starts from management’s request. Its frozen output is the project plan and feasibility report, signed by the sponsor or management.',
+ 'Analysis starts from the approved project plan. It produces the requirements specification, signed off by the users and the sponsor.',
+ 'Design starts from the signed requirements. It produces the design specification for the database, screens and programs, approved by the technical lead and users.',
+ 'Implementation starts from the approved design. It produces the tested, installed system with its documentation, and users sign it off through acceptance testing.',
+ 'Maintenance starts from the working system and change requests, and produces new versions approved by a change-control board. Look at the last column: those signatures give predictability, but they also create rigidity — returning to a phase means reopening approved documents and revising downstream work.']},
 
 {type:'scene',title:'The contract makes the sequence visible',chap:'1 · Waterfall',cc:'c1',min:1.2,auto:2800,
  say:['Model College’s contract with Fewa Tech pays by milestones: requirements signed 20%, design approved 20%, system delivered 40%, and after a 3-month warranty 20%.','That payment structure is waterfall thinking: each phase must be finished and signed before money and work move to the next.','Waterfall is not stupid. It is a natural way to manage a contract because each step has a clear output someone can approve and pay for.'],
  script:[
- 'Here is the local contract example. Model College contracts Fewa Tech, and payment is tied to completed milestones.',
- 'The requirements being signed triggers 20 percent. Design approval triggers another 20 percent. Delivery of the system triggers 40 percent.',
- 'The final 20 percent is paid after a three-month warranty. Each payment depends on a completed and approved stage.',
- 'That payment structure is waterfall thinking. Waterfall is not stupid: it is a natural way to manage a contract because each step has a clear output someone can approve and pay for.'],
+ 'Here is the local contract example. Model College pays Fewa Tech by milestones, shown at the top: 20, 20, 40 and 20 percent. The first milestone is the requirements being signed, and that triggers the first 20 percent.',
+ 'Next, the design is approved. That triggers the second 20 percent. Again, the money moves only after a stage is finished and signed.',
+ 'Then the system is delivered. That is the largest milestone, 40 percent of the contract value.',
+ 'The final 20 percent is paid only after a three-month warranty is completed. That payment structure is waterfall thinking. Waterfall is not stupid: it is a natural way to manage a contract because each step has a clear output someone can approve and pay for.'],
  actors:{
   principal:{x:220,y:520,color:C.coral,mood:'happy',pose:'point',label:'Model College',acc:'tie'},
   vendor:{x:650,y:520,color:C.teal,mood:'happy',pose:'hold',hold:'📄',label:'Fewa Tech'},
@@ -149,9 +161,10 @@ slides:[
 {type:'scene',title:'The missing feature becomes expensive',chap:'2 · Problems & change',cc:'c2',min:1.2,auto:2800,
  say:['Return to the results-system story. During requirements, re-totaling would have been one sentence.','On demo day, it requires a design change, new tables, new screens, changes to finished result code, full retesting and a contract amendment.','The requirement is the same; the timing changes the cost. The material describes it as roughly a hundred times the cost.'],
  script:[
- 'Return to the missing re-totaling feature. If the exam section had raised it during the requirements interview, the team could have added one sentence to the requirements document.',
- 'But the exam controller discovers it on demo day, after the design and code are complete. Now the team needs a design change, new tables, new screens and changes to the finished result code.',
- 'The result module must be fully retested, and the contract needs an amendment. It is the same requirement, but the cost is roughly a hundred times higher when discovered after release.'],
+ 'Return to the missing re-totaling feature. Suppose the exam controller had said “we need re-totaling” during the requirements interview. The team would simply add one sentence to the requirements document.',
+ 'But in our story the request arrives on demo day. The design is finished and the code already exists, so the analyst is worried.',
+ 'Now the same request means a design change, new tables, new screens, changes to the finished result code, and retesting the whole result module.',
+ 'And because the requirements were signed, the contract needs an amendment too. It is the same requirement, but the timing changed the cost — the material describes it as roughly a hundred times higher. That is the cost of late discovery.'],
  actors:{
   exam:{x:230,y:520,color:C.coral,mood:'shocked',pose:'point',label:'Exam controller'},
   analyst:{x:700,y:520,color:C.blue,mood:'worried',pose:'think',acc:'glasses',label:'Analyst'},
@@ -167,9 +180,8 @@ slides:[
  {t:'But users discover what they need by seeing the system.',small:true}],
  say:['State the root weakness before listing symptoms: waterfall assumes requirements can be fully known and frozen at the start.','In reality, users discover what they need by seeing the system. In waterfall they see working software only near the end.','The structural problem is late feedback, not lazy analysis.'],
  script:[
- 'The root weakness is this: waterfall assumes requirements can be fully known and frozen at the start of a project.',
- 'In reality, users often discover what they need by seeing the system. They may not know which screen, report or rule is missing until they try the software.',
- 'In waterfall, users see working software only near the end. That means feedback arrives when changing the system is already expensive. The structural problem is late feedback, not lazy analysis.']},
+ 'Here is the root weakness, before we list the symptoms: waterfall freezes requirements early. It assumes requirements can be fully known and frozen at the start of the project.',
+ 'But users discover what they need by seeing the system. They may not know which screen, report or rule is missing until they try the software, and in waterfall they see working software only near the end. So feedback arrives when change is already expensive. The structural problem is late feedback, not lazy analysis.']},
 
 {type:'reveal',title:'Six problems share one root cause',chap:'2 · Problems & change',cc:'c2',cols:3,min:1.5,
  q:'What happens when requirements are frozen before users see the system?',
@@ -182,12 +194,14 @@ slides:[
  punch:'One root cause: <b>users see working software too late</b>.',
  say:['Requirements are frozen early, before users fully know what they need; this is why re-totaling and back-paper results are missing.','Late feedback means mistakes are discovered in month 9 rather than month 1.','Changes ripple through signed documents, design and code, so fixes require re-approval and rework.','Users are passive between sign-off and acceptance and may feel the system is not theirs.','Progress is document-heavy rather than measured by working software; a project can look 80% complete while nothing runs.','Big-bang delivery means everything goes live at once, so one serious bug can block the whole system.'],
  script:[
- 'There are six connected problems. First, requirements are frozen early, before users have really discovered what they need. In our results-system story, that is why re-totaling and back-paper results are missing.',
- 'Second, feedback comes late. Users see working software only near the end, so mistakes appear in month nine rather than month one.',
- 'Third, changes are costly. A change ripples through signed documents, design and code, so each fix can require re-approval and rework.',
- 'Fourth, users are passive between analysis and acceptance. They may feel that the delivered system is not theirs because they had little involvement while it was being built.',
- 'Fifth, progress can become document-heavy. A project may look 80 percent complete because its paperwork is complete, even though nothing is running yet.',
- 'Sixth, delivery happens as a big bang: everything goes live at once. One serious bug can block the whole results system. All six problems trace back to users seeing working software too late.']},
+ 'Ask: what happens when requirements are frozen before users see the system? Take two or three answers, then we will reveal six connected problems.',
+ 'First, frozen requirements. Requirements are frozen early, before users have really discovered what they need. In our results-system story, that is why re-totaling and back-paper results are missing.',
+ 'Second, late feedback. Users see working software only near the end, so mistakes appear in month nine rather than month one.',
+ 'Third, costly changes. A change ripples through signed documents, design and code, so each fix can require re-approval and rework.',
+ 'Fourth, passive users. Between sign-off and acceptance, users have little involvement. They may feel the delivered system is not theirs.',
+ 'Fifth, document-heavy progress. Progress is measured by paperwork, not working software. A project may look 80 percent complete while nothing actually runs.',
+ 'Sixth, big-bang delivery. Everything goes live at once, so one serious bug can block the whole results system.',
+ 'All six problems trace back to one root cause: users see working software too late.']},
 
 {type:'cards',title:'When was the gap discovered?',chap:'2 · Problems & change',cc:'c2',cols:3,min:1.8,
  punch:'The later the error is found, the <b>more it costs</b>.',
@@ -199,13 +213,14 @@ slides:[
  {e:'🙈',f:'Never found',b:'Hidden ongoing cost',s:'Paper applications continue'}],
  say:['The ratios are illustrative; the shape of the cost curve is the lesson.','During requirements, add one line: relative cost ×1. During design, update the requirements and add a table and screen: ×5.','During coding, redesign and change existing result code: ×10. During testing, do all that and retest the whole result module: ×25.','After release, correct published results, handle public complaints and retrain staff: ×100.','If the gap is never found, students keep filing paper applications and the manual process continues with hidden ongoing cost.'],
  script:[
- 'Let us compare the same missing re-totaling requirement at different points. The numbers are illustrative, so focus on the steep upward shape rather than treating the ratios as universal measurements.',
- 'If the gap is found during requirements interviews, the team adds one line to the requirements document. That is the baseline cost, shown as times one.',
- 'At design review, the team must update the requirements and add a table and screen. The illustrative relative cost is times five.',
- 'During coding, the team must redesign, write new code and change the existing result code. The illustrative cost rises to times ten.',
- 'During testing, all those changes must be made and the whole result module must be retested. The illustrative cost is times twenty-five.',
- 'After release, the team must also correct published results, respond to public complaints and retrain staff. The illustrative cost is times one hundred.',
- 'If the gap is never found, students continue filing paper applications and the manual process runs indefinitely. That is a hidden, ongoing cost.']},
+ 'Let us take the same missing re-totaling requirement and ask: what does it cost to fix, depending on when it is discovered? Each card is a different moment. Guess the cost before I flip each card.',
+ 'If the gap is found in the requirements interview, the team adds one line to the requirements document. That is the baseline cost, times one.',
+ 'At design review, the team must revise the specification and add a table and a screen. The illustrative relative cost is times five.',
+ 'During coding, the team must redesign, write new code and change the existing result code. The cost rises to times ten.',
+ 'During testing, all those changes must be made and the whole result module must be retested. The cost is times twenty-five.',
+ 'After release, the team must also correct published results, handle public complaints and retrain staff. The cost is times one hundred.',
+ 'And if the gap is never found? Students keep filing paper applications and the manual process continues forever. That is a hidden, ongoing cost.',
+ 'So the later the error is found, the more it costs. These ratios are illustrative; focus on the steep upward shape rather than the exact numbers.']},
 
 {type:'flow',title:'The cost-of-change curve',chap:'2 · Problems & change',cc:'c2',min:1.1,
  steps:[{e:'📝',t:'Requirements',s:'One line · ×1'},
@@ -216,9 +231,13 @@ slides:[
  hi:4,note:'Illustrative ratios — the <b>rising shape</b> is the lesson.',
  say:['The cost rises steeply as an error moves from requirements to design, coding, testing and after release.','The ratios are illustrative; the lesson is the shape, not an exact universal multiplier.','Find requirements errors early. Waterfall makes that difficult because users see working software late.'],
  script:[
- 'Follow the sequence from left to right. At requirements, the team can add one line. At design, it must revise the specification and add design elements.',
- 'During coding, the team must redesign and change code. During testing, the team must also retest the module. After release, it may have to correct published results and retrain staff.',
- 'The cost rises steeply at each stage. These ratios are illustrative; the shape is the important lesson. Find requirements errors early, but remember that waterfall makes early discovery difficult because users see working software late.']},
+ 'Now let us put those costs on one line as the cost-of-change curve. We will follow an error from left to right, through the stages.',
+ 'At requirements, fixing it means adding one line to a document. Cost: times one.',
+ 'At design, the team must revise the specification and add design elements. Cost: times five.',
+ 'During coding, the team must redesign and change written code. Cost: times ten.',
+ 'During testing, the team must also retest the whole module. Cost: times twenty-five.',
+ 'After release, it may have to correct published results and retrain staff. Cost: times one hundred.',
+ 'Look at the highlighted end: the cost rises steeply at every stage. The ratios are illustrative; the rising shape is the lesson. Find requirements errors early — but remember that waterfall makes early discovery difficult because users see working software late.']},
 
 {type:'myth',title:'Myth: the analyst was not good enough',chap:'2 · Problems & change',cc:'c2',min:0.7,
  myth:'Waterfall fails only because the team wrote poor requirements.',
@@ -233,9 +252,8 @@ slides:[
  a:'Waterfall freezes requirements early, so users give feedback only near the end. Changes then ripple through signed documents, design and code, making late changes **very costly**. Users are passive between sign-off and acceptance; progress is measured in documents rather than working software; and everything is delivered at once (**big-bang delivery**). The cost of fixing an error rises steeply the later it is found, making late feedback risky when requirements are uncertain.',
  say:['Emphasise frozen requirements, late feedback, costly change, passive users, document-heavy progress and big-bang delivery.','Explain the cost principle: an error found later requires more downstream work to revise and retest.'],
  script:[
- 'For the exam, start with the root cause: waterfall freezes requirements early, so users provide feedback only near the end.',
- 'Then explain the consequences. Changes ripple through signed documents, design and code, making late changes very costly. Users are passive between sign-off and acceptance, progress is measured in documents rather than working software, and everything is delivered at once in a big bang.',
- 'Finish with the cost principle: the cost of fixing an error rises steeply the later it is found. This makes late feedback a serious risk when requirements are uncertain.']},
+ 'For the exam: explain the main problems of the waterfall model. Think for a moment about how you would structure the answer. Start with the root cause: waterfall freezes requirements early, so users provide feedback only near the end.',
+ 'Here is the model answer. Changes ripple through signed documents, design and code, making late changes very costly. Users are passive between sign-off and acceptance, progress is measured in documents rather than working software, and everything is delivered at once in a big bang. Finish with the cost principle: the cost of fixing an error rises steeply the later it is found, which makes late feedback a serious risk when requirements are uncertain.']},
 
 /* ================= CONCEPT 3 — WHEN WATERFALL FITS (6 min) ================= */
 {type:'poll',title:'Is waterfall always wrong?',chap:'3 · When it fits',cc:'c3',min:0.8,ans:2,
@@ -256,19 +274,20 @@ slides:[
  punch:'If <b>little will change</b>, waterfall’s predictability is valuable.',
  say:['Waterfall works when requirements are clear and stable, technology is well understood, and work must be fixed by contract, regulation or safety.','Stable requirements may come from a law, a standard or an existing manual process.','Fixed-price contracts and government tenders need signed specifications and milestones.','Safety-critical or regulated systems need full documentation and approval trails.','Large teams across sites need a written plan everyone can follow. When little will change, late feedback costs less and predictability is worth more.'],
  script:[
- 'Waterfall is a good choice when requirements are clear and stable, the technology is well understood, and the work must be fixed by contract, regulation or safety. In those situations, predictability and documentation can matter more than flexibility.',
+ 'Ask: when is predictability worth more than flexibility? Take two or three answers before I reveal the four conditions.',
  'First, stable requirements: a law, a standard or an existing manual process may already define exactly what the system must do.',
  'Second, fixed-price contracts and government tenders need signed specifications and milestones. Those approvals define what is being delivered and when.',
  'Third, safety-critical or regulated systems need full documentation and approval trails so decisions and changes can be checked.',
  'Fourth, large teams working across different sites need a written plan that everyone can follow.',
- 'The rule of thumb is simple: when little will change, waterfall’s weakness — late feedback — costs less, while its strength — predictability — is worth a lot.']},
+ 'So waterfall fits when requirements are clear and stable, the technology is well understood, and the work is fixed by contract, regulation or safety. The rule of thumb: when little will change, waterfall’s weakness — late feedback — costs less, while its strength — predictability — is worth a lot.']},
 
 {type:'scene',title:'Model College payroll module',chap:'3 · When it fits',cc:'c3',min:1,auto:2800,
  say:['The staff-payroll module must follow fixed government pay scales, provident-fund and income-tax rules.','The auditor wants signed documents. The rules are set by law and will not change mid-project.','Waterfall fits this module, even if student-facing modules are built iteratively.'],
  script:[
- 'Consider Model College’s staff-payroll module. It must follow government pay scales, provident-fund rules and income-tax rules.',
- 'The auditor also wants signed documents. These requirements are set by law and are not expected to change in the middle of the project.',
- 'That makes waterfall a good fit for this module. Notice that one organisation can use different development approaches for different modules: student-facing modules may still be built iteratively.'],
+ 'Consider Model College’s staff-payroll module. The accountant points out that pay must follow the government pay scales, which are fixed.',
+ 'Provident-fund and income-tax rules also apply. These rules are set by law, so they are clear and not expected to change in the middle of the project.',
+ 'The auditor needs an approval trail, so a signed payroll specification is exactly what is wanted here.',
+ 'Stable rules plus a need for signed documents make waterfall a sensible fit for this module. Notice that one organisation can use different approaches for different modules: student-facing modules may still be built iteratively.'],
  actors:{
   accountant:{x:230,y:520,color:C.amber,mood:'happy',pose:'hold',hold:'📄',label:'Accountant'},
   auditor:{x:650,y:520,color:C.coral,mood:'happy',pose:'point',label:'Auditor'},
@@ -292,12 +311,16 @@ slides:[
  {e:'📱',f:'Fintech wallet adding monthly features',b:'NO',s:'Constant change → agile'}],
  say:['Waterfall fits fixed-rule payroll, government e-procurement tenders, and safety-critical drug-dosage systems with heavy testing.','A core-banking migration is mostly suitable because scope is well-defined and the regulator wants plans; phased waterfall may be used.','A startup food-delivery app changes weekly, so agile is better. A college SIS with unclear user needs suits prototyping.','A first-ever drone medicine-delivery tracker has high technical risk, so spiral is a better fit. A fintech wallet adding features every month suits agile.'],
  script:[
- 'Let us test several projects. A payroll system following fixed government pay-scale rules is a yes: the requirements are stable.',
- 'A government e-procurement portal delivered through a public tender is also a yes because the contract needs signed specifications and milestones.',
- 'A hospital drug-dosage calculator can use waterfall, but it needs heavy testing because it is safety-critical. A bank core-banking migration is mostly suitable: the scope is well defined and the regulator wants plans, so phased waterfall may fit.',
- 'A startup food-delivery app is a poor fit because requirements change weekly with users; agile is better.',
- 'A college SIS where clerks cannot describe what they want is also a poor fit; prototyping lets users react to screens.',
- 'A first-ever drone medicine-delivery tracking system has high technical risk, so spiral is appropriate. A fintech wallet adding features every month faces constant change, so agile is a better fit.']},
+ 'Let us test eight projects. For each card, decide: is waterfall a good fit, yes or no? Guess before I flip each one.',
+ 'A payroll system following fixed government pay-scale rules: yes. The requirements are stable.',
+ 'A government e-procurement portal delivered through a public tender: yes. The contract needs signed specifications and milestones.',
+ 'A hospital drug-dosage calculator: yes, because it is safety-critical and needs documentation — but it needs heavy testing.',
+ 'A bank core-banking migration: mostly. The scope is well defined and the regulator wants plans, so a phased waterfall may be used.',
+ 'A startup food-delivery app: no. Its requirements change weekly with users, so agile is better.',
+ 'A college SIS where clerks cannot describe what they want: no. Prototyping is better, because users can react to screens.',
+ 'A first-ever drone medicine-delivery tracking system: no. The technical risk is high, so the risk-driven spiral model fits better.',
+ 'A fintech wallet adding features every month: no. Constant change means agile is the better fit.',
+ 'The pattern: when requirements are clear, stable and the technology is understood, choose waterfall. When needs are vague, changing or risky, choose an iterative model.']},
 
 {type:'myth',title:'Myth: agile is always better',chap:'3 · When it fits',cc:'c3',min:0.6,
  myth:'Waterfall is always wrong; agile is always better.',
@@ -332,10 +355,11 @@ slides:[
  punch:'A = waterfall · B = agile / prototype · C = waterfall acceptable',
  say:['Problem A: a Nepal Rastra Bank-mandated monthly report generator has a format fixed by an NRB circular. The output is defined, stable and familiar database reporting technology; regulator requirements favour exact output.','Problem B: a trekking agency wants “something like Airbnb for guides.” The requirements are vague and will change as guides and tourists react; market risk is high.','Problem C: a college library system replaces a well-run manual register. The existing issue, return and fine process defines the requirements, and library systems are well understood.','Therefore A uses waterfall, B should use agile or prototyping first, and C can use waterfall; a quick screen prototype is a cheap safety net.'],
  script:[
- 'Project A is a Nepal Rastra Bank-mandated monthly report generator. The format is fixed by an NRB circular, so requirements are clear and stable. The regulator wants the exact output, and generating reports from a database uses familiar technology. The tests pass.',
+ 'Ask: when we apply the four tests to three projects, what do they tell us? Take two or three answers, then we go through each project.',
+ 'Project A is a Nepal Rastra Bank-mandated monthly report generator. The format is fixed by an NRB circular, so requirements are clear and stable. The regulator wants the exact output, and generating reports from a database is familiar technology. The tests pass.',
  'Project B is a new mobile app for a trekking agency that wants “something like Airbnb for guides.” That phrase is vague. The requirements will change as guides and tourists react, and there is market risk. The tests fail.',
- 'Project C is a college library system replacing a well-run manual register. The existing process already defines issuing, returning and fines. Requirements are clear, and library systems are well understood. The tests mostly pass.',
- 'The decisions are: A uses waterfall because requirements are fixed and regulated. B should not use waterfall; use agile or prototype first because requirements are vague and will change. C can use waterfall because the process is stable, although a quick screen prototype is a cheap safety net.']},
+ 'Project C is a college library system replacing a well-run manual register. The existing process already defines issuing, returning and fines, and library systems are well understood. The tests mostly pass.',
+ 'The decisions: A uses waterfall because requirements are fixed and regulated. B should use agile or a prototype first because requirements are vague and will change. C can use waterfall because the process is stable — a quick screen prototype is a cheap safety net.']},
 
 {type:'flow',title:'The reusable decision method',chap:'Worked example',cc:'c5',min:1.2,
  steps:[{e:'🔍',t:'Check clarity',s:'Are needs defined?'},
@@ -346,9 +370,13 @@ slides:[
  hi:4,note:'Vague / changing → agile or prototype · high technical risk → spiral',
  say:['The solved problem has five steps. First list the test questions: clarity, stability, familiar technology, and contract or regulation.','Then apply them to each project rather than choosing a model by habit.','If the tests pass, waterfall is suitable. If requirements are vague or changing, choose prototyping or agile. If technical risk is high, choose spiral.'],
  script:[
- 'This is the reusable method. First, check whether the requirements are clear. Second, check whether they are stable or likely to change.',
- 'Third, ask whether the technology is familiar. Fourth, check whether a contract or regulation requires signed approval and documentation.',
- 'Finally, match the project to the model. If the tests pass, waterfall is suitable. If requirements are vague or changing, use prototyping or agile. If the main issue is high technical risk, use spiral.']},
+ 'Here is the method we just used, as steps you can reuse on any project. Do not choose a model by habit; test the project.',
+ 'Step one: check clarity. Are the requirements clearly defined, like the NRB report format?',
+ 'Step two: check stability. Will the requirements change once users react, like the trekking app?',
+ 'Step three: check the technology. Is it familiar, like database reporting or a library system?',
+ 'Step four: check constraints. Does a contract or regulation require signed approval and documentation?',
+ 'Step five: choose the model. If the tests pass, waterfall is suitable.',
+ 'And if they fail, the note tells you where to go: vague or changing requirements point to agile or prototyping, and high technical risk points to the spiral model.']},
 
 /* ================= ACTIVITY (5 min) ================= */
 {type:'timer',title:'Pair activity · Find the frozen requirement',chap:'Activity',cc:'c5',min:5,secs:180,label:'3 min in pairs · then share',
@@ -357,10 +385,7 @@ slides:[
  {e:'📝',t:'For each, say when it was cheapest to catch'}],
  say:['Give pairs three minutes. Ask them to imagine the college SIS was built with strict waterfall and delivered after nine months.','Likely answers: scholarship or discount entry, parent login, SMS on dues, back-paper fee rules, and Nepali-date (BS) support on receipts.','For each, ask where it was cheapest to catch. The answer is during analysis, ideally by showing users early screens — which previews prototyping in S5.','Use the final two minutes for student examples and reinforce that early user feedback is the safety net.'],
  script:[
- 'Work in pairs. Imagine the college SIS was built using strict waterfall and delivered after nine months. List three requirements that clerks or students might only realise they need after seeing the system. For each one, decide when it would have been cheapest to catch.',
- 'Give pairs three minutes to discuss. Possible examples include scholarship or discount entry, a parent login, SMS notifications about dues, back-paper fee rules, or Nepali-date support on receipts.',
- 'Now ask: at what point would each requirement have been cheapest to discover? The answer is during analysis, before the design and code are complete.',
- 'The practical safety net is to show users early screens and let them react. That brings feedback forward, which is exactly what we will study through prototyping in S5.']},
+ 'Work in pairs for three minutes. Imagine the college SIS was built using strict waterfall and delivered after nine months. List three requirements that clerks or students might only realise they need after seeing the system, and for each one decide when it would have been cheapest to catch. Possible examples: scholarship or discount entry, a parent login, SMS notifications about dues, back-paper fee rules, or Nepali-date support on receipts. When sharing, the answer to “cheapest when?” is during analysis — ideally by showing users early screens. That brings feedback forward, which is exactly what we study through prototyping in S5.']},
 
 /* ================= QUIZ (5 min) ================= */
 {type:'poll',title:'Quick check 1',chap:'Quiz',cc:'c5',min:1,ans:1,
@@ -396,8 +421,7 @@ slides:[
  say:['Let two or three students explain before revealing the key idea.','Government tenders commonly require a fixed scope, signed specifications, milestone approvals and predictable payment. Those contractual conditions encourage waterfall.','The practical lesson is not to reject the contract model, but to add early prototypes and requirement walkthroughs as safety nets.'],
  script:[
  'Discuss this question: why do government tenders in Nepal tend to force a waterfall approach? Give students about one minute to think, then invite two or three responses.',
- 'The key reason is contractual control. Tenders commonly require a defined scope, signed specifications, milestones, approval points and predictable payment. Those conditions naturally encourage a sequential plan-driven approach.',
- 'The important practical point is that a team can still add safety nets. Even inside a waterfall contract, early prototypes and requirement walkthroughs can help users discover missing needs before the design and code are fixed.']},
+ 'Here is the hint: think about signed specifications, milestones, approval and payment. The key reason is contractual control: tenders require a fixed scope, signed specifications, milestone approvals and predictable payment, which naturally encourage a sequential, plan-driven approach. The practical point is not to reject the contract model, but to add safety nets like early prototypes and requirement walkthroughs before the design and code are fixed.']},
 
 /* ================= REAL LIFE + SUMMARY (5 min) ================= */
 {type:'big',title:'This matters in your first job',chap:'Real life',cc:'c5',min:3,emoji:'🇳🇵',reveal:true,
@@ -406,9 +430,9 @@ slides:[
  'Add early prototypes and requirement walkthroughs.'],
  say:['Many projects students may encounter in Nepal — tenders, bank compliance and government systems — are run waterfall-style because of contract requirements.','Knowing waterfall’s blind spot, late feedback, helps you add safety nets such as early prototypes and requirement walkthroughs, even inside a waterfall contract.','The point is to preserve predictability without waiting until the end to discover what users need.'],
  script:[
- 'This matters in professional work because many projects you may meet in Nepal — tenders, bank compliance and government systems — are run waterfall-style by contract.',
- 'If you understand the blind spot, you can manage it. Waterfall’s weakness is late feedback, so add safety nets such as early prototypes and requirement walkthroughs.',
- 'These practices let users react before the project is too far along. You can preserve the contract’s milestones and documentation while reducing the risk of discovering missing requirements at the final demonstration.']},
+ 'This matters in professional work: many projects you may meet in Nepal are run waterfall-style, not because a team chose it, but because the contract requires it.',
+ 'Where will you see this? Government tenders, bank compliance projects and government systems. All of them need signed specifications, milestones and approval trails.',
+ 'So if you understand waterfall’s blind spot — late feedback — you can manage it. Add early prototypes and requirement walkthroughs so users react before the project is too far along. You keep the contract’s milestones and documentation, but you stop discovering missing requirements at the final demo.']},
 
 {type:'reveal',title:'Three takeaways',chap:'Summary',cc:'c5',min:2,
  items:[{e:'🌊',t:'Waterfall = sequential + signed-off phases',s:'Going back is possible, but costly'},
@@ -417,9 +441,10 @@ slides:[
  punch:'Next S5: <b>prototyping and Boehm’s risk-driven spiral</b> bring feedback forward.',
  say:['Recap: waterfall runs phases in strict sequence, with documents and sign-off; going back is possible but costly.','Its weakness is late feedback on frozen requirements, and errors cost far more the later they are found.','It remains useful for stable, well-understood, contract-bound, regulated or safety-critical projects.','Next session: prototyping and Boehm’s risk-driven spiral bring feedback forward.'],
  script:[
- 'Take away three points. First, waterfall runs phases in strict sequence, with each phase documented and signed off before the next. Going back is possible, but costly.',
+ 'Let us close with three takeaways from today. Try to recall them before each one appears.',
+ 'First, waterfall runs phases in strict sequence, with each phase documented and signed off before the next. Going back is possible, but costly.',
  'Second, its main weakness is late feedback on frozen requirements. Users see working software late, and errors cost far more the later they are found.',
  'Third, waterfall still fits stable, well-understood, contract-bound, regulated or safety-critical projects.',
- 'In S5, we move to two approaches that bring feedback forward: prototyping and Boehm’s risk-driven spiral.']}
+ 'Next time, in S5, we move to two approaches that bring feedback forward: prototyping and Boehm’s risk-driven spiral.']}
 
 ]};
