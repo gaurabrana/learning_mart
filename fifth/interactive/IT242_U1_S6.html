@@ -2560,7 +2560,7 @@ function autoScript(d,st){const P=plain,sub=(t,x)=>P(t)+(x?' — '+P(x):'');try{
  }}catch(e){}return '';}
 const titleOf=s=>String(s.title||s.q||(s.lines&&(s.lines[0].t||s.lines[0]))||s.type).replace(/<br>/g,' ');
 /* ---------------- cue sheet / teacher script (?cues) ---------------- */
-if(/[?&]cues/.test(location.search)){document.body.className='cues';
+if(!window.STUDENT&&/[?&]cues/.test(location.search)){document.body.className='cues';
   let t=0,html=`<div class="cuesheet"><h1>${md(D.meta.title)} — teacher script</h1><p>${md(D.meta.sub||'')} · Planned ${S.reduce((a,s)=>a+(s.min||0),0).toFixed(0)} min · ▶ = click</p>`;
   S.forEach((s,i)=>{const t0=t;t+=s.min||0;
     html+=`<h3>${i+1}. ${md(titleOf(s))}</h3><div class="m">${s.type} · min ${Math.round(t0)}–${Math.round(t)}</div>`;
@@ -2569,7 +2569,7 @@ if(/[?&]cues/.test(location.search)){document.body.className='cues';
   document.body.innerHTML=html+'</div>';return;}
 
 /* ---------------- presenter window (?presenter) — opened with P, shown on the teacher's laptop ---------------- */
-if(/[?&]presenter/.test(location.search)){document.body.className='presenter';
+if(!window.STUDENT&&/[?&]presenter/.test(location.search)){document.body.className='presenter';
   let st={cur:0,step:0,t0:null},tk={};const key='ticks:'+D.meta.id,PS=[];S.reduce((a,s,i)=>{PS[i]=a;return a+(s.min||0);},0);
   const send=cmd=>{try{window.opener&&window.opener.postMessage({deck:D.meta.id,cmd},'*');}catch(e){}};
   function render(){try{tk=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
@@ -2644,6 +2644,7 @@ window.DECKAPI={show,next,prev,autoplay,nOf:()=>nOf(cur),openPresenter};
 addEventListener('keydown',e=>{const k=e.key;
   if(['ArrowRight',' ','PageDown','Enter'].includes(k)){e.preventDefault();next();}
   else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
+  else if(window.STUDENT&&'tTpP'.includes(k)){}
   else if(k==='t'||k==='T'){$('#teacher').classList.toggle('on');teacher();}
   else if(k==='g'||k==='G')overview();
   else if(k==='p'||k==='P')openPresenter();

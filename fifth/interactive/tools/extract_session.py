@@ -1,5 +1,5 @@
 """Print one session from a material file, ready to paste into a chatbot with PROMPT.md.
-   /usr/bin/python3 extract_session.py ../../Unit2_material.md S3 > s3.txt      (Mac: | pbcopy  to copy)"""
+   python3 extract_session.py ../../Unit2_material.md S3 > s3.txt      (Mac: | pbcopy  to copy)"""
 import re, sys
 text = open(sys.argv[1], encoding="utf-8").read()
 s = sys.argv[2].upper()

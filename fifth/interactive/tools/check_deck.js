@@ -30,13 +30,19 @@ D.slides.forEach((s,i)=>{const at=`slide ${i+1} (${s.type}${s.title?': '+s.title
     diagram:x=>(x.steps?x.steps.length:x.nodes.length)+(x.note?1:0)})[s.type];
     if(n){try{const k=n(s);if(s.script.length!==k)errs.push(`${at}: script has ${s.script.length} lines but the slide has ${k} clicks — exactly one line per click, or the presenter goes out of step`);}catch(e){}}}
   if(!s.script)noScript.push(i+1);
+  if(Array.isArray(s.script)){const FILL=/^\s*(this (row|item|step|point|card|phase)\s*:)|explain how it supports|^\s*for this (point|row|item)\b|connect .{1,40} to the .{0,30}example\s*\.?\s*$|explain (this|the) (row|item|point|step)|\b(todo|tbd|lorem|placeholder)\b|^\s*\.\.\.\s*$/i;
+    s.script.forEach((l,k)=>{if(!String(l).trim()||FILL.test(l))errs.push(`${at}: script entry ${k+1} is filler ("${String(l).slice(0,50)}…") — write what the teacher actually says about what is on screen at that click`);});
+    const clean=x=>String(x||'').replace(/<[^>]+>|\*\*/g,'').replace(/[^a-z0-9]/gi,'').toLowerCase();
+    const onSlide=[s.punch,s.note,s.final,s.center].map(clean).filter(Boolean);
+    s.script.forEach((l,k)=>{if(onSlide.includes(clean(l)))warns.push(`${at}: script entry ${k+1} only repeats the slide text — add the why or an example`);});
+    const seen={};s.script.forEach((l,k)=>{const key=String(l).trim().toLowerCase();if(key&&seen[key]!=null)errs.push(`${at}: script entries ${seen[key]+1} and ${k+1} are identical — each click needs its own line`);else seen[key]=k;});}
   // timing: is each item explained one click BEFORE it appears?
   if(Array.isArray(s.script)){const L=({reveal:x=>x.items.map(o=>o.t),cards:x=>x.cards.map(o=>o.f+' '+(o.b||'')),flow:x=>x.steps.map(o=>o.t),
       table:x=>x.rows.map(r=>r[0]),cycle:x=>x.items.map(o=>o.t),orbit:x=>x.items.map(o=>o.t),image:x=>x.points||[]})[s.type];
     if(L){const STOP=new Set('this that with from they their there what when which will have into each your about only also than then them these those were been more most'.split(' '));
       const kw=t=>[...new Set(String(t).replace(/<[^>]+>|\*\*/g,'').toLowerCase().match(/[a-z]{4,}/g)||[])].filter(w=>!STOP.has(w));
       const has=(line,ws)=>line!=null&&ws.some(w=>String(line).toLowerCase().includes(w));
-      let early=0,ok=0;L(s).forEach((t,k)=>{const ws=kw(t);if(!ws.length)return;const now=has(s.script[k+1],ws),before=has(s.script[k],ws);
+      let early=0,ok=0;L(s).forEach((t,k)=>{const ws=kw(t);if(!ws.length)return;const now=has(s.script[k+1],ws),before=s.script.slice(0,k+1).some(l=>has(l,ws));
         if(now)ok++;else if(before)early++;});
       if(early>=2&&early>ok)errs.push(`${at}: script runs ONE CLICK EARLY — entry ${1} already explains item 1 before it is revealed. Each entry must talk about what is on screen now (see "What is on screen at each entry" in PROMPT.md)`);}}
   if(s.type==='image'&&s.src&&!fs.existsSync(require('path').resolve(require('path').dirname(file),s.src)))errs.push(`${at}: image file not found: ${s.src}`);
@@ -74,7 +80,7 @@ D.slides.forEach((s,i)=>{const at=`slide ${i+1} (${s.type}${s.title?': '+s.title
       if(b.cap&&b.cap.length>120)warns.push(`${at} beat ${j+1}: caption is very long (>120 chars) — shorten it`);});}
 });
 if(noScript.length)warns.push(`${noScript.length} slide(s) have no "script" for the teacher: ${noScript.join(', ')}`);
-if(mins&&(mins<44||mins>52))warns.push(`planned minutes add up to ${mins.toFixed(1)} — aim for about 48–50`);
+const tgt=D.meta.min||50;if(mins&&(mins<tgt-6||mins>tgt+2))warns.push(`planned minutes add up to ${mins.toFixed(1)} — aim for about ${tgt-2}–${tgt}${D.meta.min?' (meta.min)':''}`);
 warns.forEach(w=>console.log('⚠ '+w));errs.forEach(e=>console.log('✖ '+e));
 console.log(`${file}: ${D.slides.length} slides, ${mins.toFixed(1)} min, ${errs.length} error(s), ${warns.length} warning(s)`);
 process.exit(errs.length?1:0);

@@ -19,7 +19,7 @@ Double-click e.g. `IT242_U1_S1.html` (Chrome/Edge/Firefox, works offline) → pr
 
 Polls/tallies: tap an option once per raised hand (Shift-tap undoes). Printable teacher script (every click) + checklist: `IT242_U1_S1_cues.html`.
 
-**Upgrade an existing deck** (add teacher scripts + animated diagrams): `/usr/bin/python3 tools/make_prompt.py S2 --upgrade`,
+**Upgrade an existing deck** (add teacher scripts + animated diagrams): `python3 tools/make_prompt.py S2 --upgrade`,
 paste into the chatbot, save the reply over `u1_s2.js`, build. Do **S1 first** — it is the example the chatbot copies for every new session.
 
 ---
@@ -30,26 +30,38 @@ paste into the chatbot, save the reply over `u1_s2.js`, build. Do **S1 first** �
 everything to the clipboard). In Terminal:
 ```
 cd ~/Documents/2083_SEM/fifth/interactive
-/usr/bin/python3 tools/make_prompt.py S7
+python3 tools/make_prompt.py S7
 ```
 (Sessions are numbered S1–S48 across the course — see the table below. The same text is saved in
 `prompts/prompt_S7.txt` if the clipboard doesn't work, e.g. on Windows.)
 
+**Merging sessions into one class** — join them with `+` (same unit only):
+```
+python3 tools/make_prompt.py S9+S10              # both in ONE 50-min class (condensed) → u2_s9-10.js
+python3 tools/make_prompt.py S9+S10 --min 100    # double period, full content        → u2_s9-10.js
+```
+The command prints the file name to save as; the deck builds as `IT242_U2_S9-10.html`.
+
 **2. Ask a chatbot** (ChatGPT, Gemini, Claude.ai free — use its best/"thinking" model): paste (Cmd-V) and send.
    If the reply is cut off, say *"continue exactly where you stopped"* and join the pieces.
 
-**3. Save the reply** as `u2_s7.js` in this folder (name = `u<unit>_s<session>.js`; Unit 5b → `u5b_s22.js`).
+**3. Save the reply** as `u2_s7.js` in this folder (name = `u<unit>_s<session>.js`; Unit 5b → `u5b_s22.js`;
+merged → `u2_s9-10.js` — step 1 prints the exact name).
 
 **4. Build:**
 ```
-/usr/bin/python3 build_interactive.py u2_s7
+python3 build_interactive.py u2_s7
 ```
 The checker runs first. `✖` lines are errors — paste them back to the chatbot ("fix these errors and
 send the whole file again") or fix them by hand. `⚠` lines are advice; the deck still builds.
 Two script errors keep the presenter window in step with the slides: *"script has X lines but the slide
 has Y clicks"* and *"script runs ONE CLICK EARLY"* (a line explains something before the click that shows
-it). Fix: `/usr/bin/python3 tools/make_prompt.py S7 --upgrade` → chatbot → save → build again.
-Output: `IT242_U2_S7.html` + `IT242_U2_S7_cues.html`.
+it). Fix: `python3 tools/make_prompt.py S7 --upgrade` → chatbot → save → build again.
+Output — two copies every time:
+- **Teacher (you):** `IT242_U2_S7.html` + `IT242_U2_S7_cues.html` — scripts, P presenter, T panel.
+- **Students:** `student/IT242_U2_S7.html` — same slides, but the scripts and must-say notes are removed from
+  the file and P/T do nothing. `student/IT242_Unit2_interactive.zip` is refreshed with every student deck of
+  the unit so far — **share that zip**, never the teacher files.
 
 **5. Check it:** open the HTML, click through every slide once, and read the T panel against the
 material. Chatbots sometimes invent numbers — the material file is always right. Small fixes: edit the

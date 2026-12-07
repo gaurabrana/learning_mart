@@ -27,7 +27,13 @@ hidden teacher panel), NOT on the slide face.
    WRONG (one click early — entry 1 explains item 1 while the screen shows only the question):
      script:['First, the sequence is strict…', 'Second, documents are frozen…', …]
    RIGHT: script:['Ask: what makes waterfall more than a list of phases? Take two answers.',
-                  'First — strict sequence: …', 'Second — frozen documents: …', …] The teacher reads it from a presenter
+                  'First — strict sequence: …', 'Second — frozen documents: …', …]
+   ⚠ ONE ITEM PER ENTRY — the #2 mistake: never explain two rows/items/beats in one entry and then pad the
+   end of the array to reach the click count. A table with 6 rows has 7 entries: an intro, then row 1, row 2 …
+   row 6, each in its own entry. NEVER write filler such as "This row: … Explain how it supports the
+   comparison", "TODO", "…", or the same sentence twice — the build REJECTS those. If you have more to say
+   about a later item, say it in that item's own entry.
+   The punch/note entry must not just repeat the slide text — add the WHY or an example in one sentence. The teacher reads it from a presenter
    window while teaching, so write it as natural spoken English to the class — the teacher should be able
    to teach the whole session from the scripts alone, without opening the material.
    Each entry must TEACH, not just say "ask" or "reveal":
@@ -187,6 +193,7 @@ cycle: items+2 · diagram: steps.length (+1 if note)
 - [ ] Bubbles ≤ 40 chars, captions ≤ 80 chars, on-screen card/item text ≤ 12 words.
 - [ ] `poll.ans` is 0–3 and points to the right option; `sort` items use existing bin ids;
       `orbit` items use existing group ids; `image` src files are ones named in the material.
+- [ ] ONE ITEM PER ENTRY: no entry covers two rows/items; no filler or repeated entries at the end of an array.
 - [ ] TIMING: no script entry mentions an item/row/phase/beat before the click that shows it (entry 1 of a
       reveal/table/flow/cycle slide must not explain item 1).
 - [ ] Every slide has `min`, `say` and `script`; each `script` has exactly the click count of its slide, and
