@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT 242 · U2 S9 + S10 — Schedule it. Then keep it honest.</title>
+<style>/* IT 242 interactive teaching deck — shared styles (course palette from fifth/deckkit.py) */
+:root{
+  --navy:#0C2B4A; --blue:#185FA5; --teal:#0F6E56; --amber:#854F0B; --coral:#993C1D;
+  --light:#F2F5F8; --dark:#1A1A1A; --grey:#55606B; --blueT:#E6F1FB; --coralT:#FAECE7;
+  --tealT:#E1F5EE; --amberT:#FAEEDA; --green:#1E8E3E; --red:#C62828; --gold:#F4B400;
+  --font:"Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b1622;overflow:hidden;font-family:var(--font)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;flex:none;width:1600px;height:900px;background:#F7F9FC;transform-origin:center center;
+  overflow:hidden;color:var(--dark);user-select:none}
+.slide{position:absolute;inset:0;padding:0}
+.slide.dark{background:linear-gradient(135deg,#0C2B4A 0%,#123a63 100%);color:#fff}
+
+/* header */
+.hdr{position:absolute;left:0;right:0;top:0;height:118px;display:flex;align-items:center;gap:22px;padding:0 60px}
+.chip{background:var(--blue);color:#fff;font-weight:700;font-size:24px;padding:8px 18px;border-radius:30px;white-space:nowrap}
+.chip.c1{background:var(--blue)}.chip.c2{background:var(--teal)}.chip.c3{background:var(--amber)}
+.chip.c4{background:var(--coral)}.chip.c5{background:var(--navy)}
+.hdr h2{margin:0;font-size:50px;font-weight:800;color:var(--navy);line-height:1.05}
+.dark .hdr h2{color:#fff}
+.body{position:absolute;left:60px;right:60px;top:130px;bottom:70px}
+
+/* footer */
+#foot{position:absolute;left:0;right:0;bottom:0;height:50px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px;font-size:20px;color:#8a97a5;pointer-events:none;z-index:50}
+#prog{position:absolute;left:0;bottom:0;height:6px;background:var(--gold);transition:width .4s;z-index:51}
+#dots{display:flex;gap:8px}
+#dots i{width:12px;height:12px;border-radius:50%;background:#cfd8e2;display:block}
+#dots i.on{background:var(--blue)}
+
+/* text helpers */
+b,strong{color:var(--blue)} .dark b{color:var(--gold)}
+code{font-family:Consolas,Menlo,monospace;background:#eef2f6;padding:2px 10px;border-radius:8px;color:var(--coral)}
+.hide{opacity:0;transform:translateY(24px);pointer-events:none}
+.show{opacity:1;transform:none;transition:opacity .45s,transform .45s}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* title */
+.title-wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 120px}
+.kicker{font-size:30px;color:#9AB2C6;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.ttl{font-size:96px;font-weight:900;line-height:1.02;margin:18px 0}
+.sub{font-size:38px;color:#CFDDEA}
+.bigemoji{position:absolute;right:120px;top:50%;translate:0 -50%;font-size:260px}
+
+/* big statement */
+.big{position:absolute;inset:60px 120px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.big .ln{font-size:72px;font-weight:800;line-height:1.12}
+.big .ln.small{font-size:44px;font-weight:600;color:var(--grey)}
+.dark .big .ln.small{color:#CFDDEA}
+.big .em{font-size:150px;line-height:1}
+
+/* reveal items */
+.q{font-size:46px;font-weight:700;color:var(--navy);margin-bottom:30px;line-height:1.2}
+.dark .q{color:#fff}
+.grid{display:grid;gap:28px}
+.item{background:#fff;border-radius:22px;box-shadow:0 6px 18px rgba(12,43,74,.12);padding:26px 30px;
+  display:flex;align-items:center;gap:24px;border-left:12px solid var(--blue)}
+.item .e{font-size:76px;line-height:1}
+.item .t{font-size:38px;font-weight:700;line-height:1.15}
+.item .s{font-size:28px;color:var(--grey);margin-top:6px;font-weight:600}
+.grid.cols .item{flex-direction:column;text-align:center;justify-content:center;border-left:none;border-top:12px solid var(--blue)}
+.punch{margin-top:34px;font-size:46px;font-weight:800;color:#fff;background:var(--navy);border-radius:20px;
+  padding:22px 34px;text-align:center}
+.punch b{color:var(--gold)}
+
+/* cards (flip) */
+.cards{display:grid;gap:24px;height:100%}
+.card{perspective:1200px;cursor:pointer}
+.card .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:16px 20px;box-shadow:0 6px 18px rgba(12,43,74,.14)}
+.card .f{background:#fff;border:4px solid var(--blueT)}
+.card .b{background:var(--teal);color:#fff;transform:rotateY(180deg)}
+.card .f .e{font-size:62px}
+.card .f .t{font-size:31px;font-weight:700;line-height:1.15;margin-top:8px}
+.card .b .t{font-size:31px;font-weight:700;line-height:1.2}
+.card .b .s{font-size:25px;margin-top:10px;opacity:.9}
+.card .f .hint{font-size:20px;color:#9aa6b2;margin-top:10px}
+
+/* sort */
+.sortwrap{position:absolute;inset:0}
+.bins{position:absolute;left:0;right:0;bottom:0;height:500px;display:flex;gap:30px}
+.bin{flex:1;border-radius:24px;border:5px dashed;padding:76px 20px 20px;position:relative;display:flex;flex-wrap:wrap;
+  align-content:flex-start;gap:14px}
+.bin h3{position:absolute;top:14px;left:24px;margin:0;font-size:38px}
+.chipitem{background:#fff;border-radius:16px;padding:12px 20px;font-size:28px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.chipitem .w{display:block;font-size:20px;color:var(--grey);font-weight:600}
+.center-item{position:absolute;left:50%;top:40px;translate:-50% 0;background:#fff;border-radius:24px;
+  padding:26px 50px;font-size:50px;font-weight:800;box-shadow:0 10px 30px rgba(12,43,74,.25);text-align:center;white-space:nowrap}
+.center-item .qm{display:block;font-size:26px;color:var(--grey);font-weight:600;margin-top:8px}
+
+/* poll */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.opt{position:relative;background:#fff;border-radius:22px;padding:30px 34px;font-size:40px;font-weight:700;
+  box-shadow:0 6px 18px rgba(12,43,74,.12);display:flex;align-items:center;gap:22px;cursor:pointer;border:5px solid transparent;transition:all .4s}
+.opt .L{width:66px;height:66px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.opt.right{border-color:var(--green);background:#E8F5EC}
+.opt.right .L{background:var(--green)}
+.opt.wrong{opacity:.35}
+.opt .cnt{margin-left:auto;font-size:30px;color:var(--grey);min-width:40px;text-align:right}
+.why{margin-top:28px;font-size:36px;background:var(--tealT);border-left:12px solid var(--teal);padding:20px 28px;border-radius:14px}
+
+/* tally */
+.tally{display:flex;flex-direction:column;gap:22px}
+.bar{display:flex;align-items:center;gap:22px;cursor:pointer}
+.bar .lab{width:520px;font-size:36px;font-weight:700;display:flex;gap:16px;align-items:center}
+.bar .track{flex:1;height:64px;background:#e6edf4;border-radius:16px;overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#3b8bd8);transition:width .35s;border-radius:16px}
+.bar .n{width:70px;font-size:40px;font-weight:800;color:var(--navy)}
+.tnote{font-size:24px;color:var(--grey);margin-top:16px}
+
+/* timer */
+.timer{position:absolute;right:40px;top:30px;width:520px;height:520px;border-radius:50%;background:#fff;
+  box-shadow:0 10px 30px rgba(12,43,74,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.timer .tt{font-size:150px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
+.timer .tl{font-size:26px;color:var(--grey)}
+.timer.run .tt{color:var(--teal)} .timer.done{animation:pulse 1s infinite}.timer.done .tt{color:var(--red)}
+.task{width:880px;display:flex;flex-direction:column;gap:22px}
+.task .item{padding:20px 26px}.task .item .t{font-size:34px}
+
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:20px;min-height:330px}
+.body.vc{display:flex;flex-direction:column;justify-content:center}
+.fstep{flex:1;background:#fff;border-radius:20px;padding:24px 16px;text-align:center;box-shadow:0 6px 18px rgba(12,43,74,.12);
+  border-top:12px solid var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .5s}
+.fstep .e{font-size:80px}.fstep .t{font-size:34px;font-weight:800;margin-top:8px}.fstep .s{font-size:24px;color:var(--grey);margin-top:8px;line-height:1.25}
+.fstep.hi{transform:scale(1.12);border-top-color:var(--gold);box-shadow:0 0 0 6px var(--gold),0 12px 30px rgba(0,0,0,.2);z-index:2}
+.fstep.dim{opacity:.35}
+.farrow{width:56px;display:flex;align-items:center;justify-content:center;font-size:48px;color:var(--blue);flex:none}
+.loopback{margin:26px auto 0;width:86%;height:70px;border:6px solid var(--teal);border-top:none;border-radius:0 0 40px 40px;
+  position:relative;text-align:center;font-size:28px;color:var(--teal);font-weight:700;padding-top:22px}
+.loopback:before{content:"▲";position:absolute;left:-19px;top:-30px;font-size:30px}
+.note{margin-top:34px;font-size:40px;font-weight:700;text-align:center;color:var(--navy)}
+
+/* orbit */
+.orbit{position:absolute;left:50%;top:47%;width:0;height:0}
+.ocenter{position:absolute;width:250px;height:250px;left:-125px;top:-125px;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;text-align:center;font-size:40px;font-weight:800;padding:20px;line-height:1.1}
+.onode{position:absolute;width:250px;height:150px;margin:-75px 0 0 -125px;border-radius:24px;background:#fff;
+  box-shadow:0 6px 18px rgba(12,43,74,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:6px solid var(--blue);transition:all .5s}
+.onode .e{font-size:58px;line-height:1}.onode .t{font-size:32px;font-weight:800;margin-top:6px}
+.legend{position:absolute;left:0;bottom:0;display:flex;flex-direction:column;gap:12px;font-size:30px;font-weight:700}
+.legend span{display:flex;align-items:center;gap:12px}.legend i{width:30px;height:30px;border-radius:8px;display:block}
+.final{position:absolute;right:0;bottom:0;max-width:430px;font-size:32px;font-weight:800;color:#fff;background:var(--coral);
+  padding:20px 28px;border-radius:18px;text-align:center}
+
+/* myth */
+.myth{position:absolute;inset:40px 140px;display:flex;flex-direction:column;justify-content:center;gap:40px}
+.mcard{position:relative;border-radius:26px;padding:40px 50px;font-size:52px;font-weight:800;line-height:1.15}
+.mcard.m{background:var(--coralT);color:var(--coral)}
+.mcard.f{background:var(--tealT);color:var(--teal)}
+.mcard .tag{display:block;font-size:26px;letter-spacing:3px;margin-bottom:12px}
+.stamp{position:absolute;right:30px;top:-34px;rotate:-8deg;border:8px solid var(--red);color:var(--red);
+  font-size:64px;font-weight:900;padding:4px 26px;border-radius:14px;letter-spacing:4px;background:rgba(255,255,255,.6)}
+
+/* exam */
+.exam{position:absolute;inset:20px 80px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.exam .eq{font-size:46px;font-weight:800;color:var(--navy)}
+.exam .ea{font-size:36px;line-height:1.4;background:#fff;border-radius:22px;padding:34px 40px;border-left:14px solid var(--gold);
+  box-shadow:0 6px 18px rgba(12,43,74,.12)}
+.exam .badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:900;font-size:26px;padding:6px 18px;border-radius:10px}
+
+/* table */
+table.t{border-collapse:separate;border-spacing:0 12px;width:100%;font-size:32px}
+table.t th{text-align:left;color:#fff;background:var(--navy);padding:14px 20px;font-size:28px}
+table.t th:first-child{border-radius:14px 0 0 14px}table.t th:last-child{border-radius:0 14px 14px 0}
+table.t td{background:#fff;padding:16px 20px;font-weight:600}
+table.t td:first-child{border-radius:14px 0 0 14px;font-weight:800;color:var(--navy)}table.t td:last-child{border-radius:0 14px 14px 0}
+
+/* scene */
+.scene{position:absolute;left:0;right:0;top:120px;height:640px;overflow:hidden;
+  background:linear-gradient(#EAF3FB 0%,#F7FBFF 78%,#dfe8d8 78%,#d3dfcb 100%)}
+.actor{position:absolute;translate:-50% -100%;transition:left .9s ease-in-out,top .9s ease-in-out,opacity .5s;display:flex;flex-direction:column;align-items:center}
+.actor.gone{opacity:0}
+.actor .lbl{font-size:24px;font-weight:800;color:var(--navy);background:rgba(255,255,255,.85);padding:2px 12px;border-radius:10px;margin-top:2px;white-space:nowrap}
+.actor .emo{line-height:1}
+.bubble{position:absolute;bottom:calc(100% + 6px);left:50%;translate:-30% 0;background:#fff;border:4px solid var(--navy);
+  border-radius:24px;padding:12px 22px;font-size:32px;font-weight:700;width:max-content;max-width:560px;line-height:1.15;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.12);
+  animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.bubble:after{content:"";position:absolute;left:24%;bottom:-22px;border:12px solid transparent;border-top:14px solid var(--navy)}
+.bubble.r{translate:-75% 0}.bubble.r:after{left:70%}
+.bubble.think{border-style:dashed;border-radius:40px;background:#f6f9ff}
+.bubble.think:after{display:none}
+.caption{position:absolute;left:0;right:0;bottom:50px;height:90px;display:flex;align-items:center;justify-content:center;
+  font-size:40px;font-weight:800;color:#fff;background:var(--navy);padding:0 40px;text-align:center}
+.caption span{animation:pop .4s}
+.fx-shake{animation:shake .5s 3}
+.fx-bounce{animation:bounce .6s 2}
+.fx-pulse{animation:pulse .7s 3}
+.fx-spin{animation:spin 1s 2 linear}
+.wave-arm{transform-origin:0px -115px;animation:wave .6s infinite alternate}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-36px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wave{from{transform:rotate(-10deg)}to{transform:rotate(18deg)}}
+
+/* teacher panel */
+#teacher{position:absolute;left:0;right:0;bottom:0;max-height:62%;background:rgba(10,22,34,.96);color:#e8f1f9;z-index:100;
+  padding:22px 40px 30px;font-size:26px;display:none;overflow:auto;border-top:6px solid var(--gold)}
+#teacher.on{display:block}
+#teacher h4{margin:0 0 12px;font-size:24px;color:var(--gold);letter-spacing:1px;display:flex;justify-content:space-between}
+#teacher ul{margin:0;padding:0;list-style:none}
+#teacher li{padding:8px 0 8px 46px;position:relative;cursor:pointer;line-height:1.3}
+#teacher li:before{content:"☐";position:absolute;left:4px;font-size:30px;top:2px}
+#teacher li.ok{color:#7f95a8;text-decoration:line-through}
+#teacher li.ok:before{content:"☑";color:#6fd08c;text-decoration:none}
+#teacher .late{color:#ff8a80}.time-ok{color:#8be0a4}
+#teacher .keys{margin-top:14px;font-size:19px;color:#7f95a8}
+
+/* overview */
+#ov{position:absolute;inset:0;background:rgba(10,22,34,.97);z-index:120;display:none;padding:40px;overflow:auto}
+#ov.on{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-content:start}
+#ov div{background:#16314d;color:#fff;border-radius:12px;padding:14px 18px;font-size:22px;cursor:pointer}
+#ov div.cur{outline:4px solid var(--gold)}
+#ov div small{display:block;color:#9AB2C6;font-size:17px}
+
+.confetti{position:absolute;width:14px;height:22px;top:-30px;z-index:90;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(980px) rotate(720deg)}}
+
+/* cue sheet (print) */
+body.cues{overflow:auto;background:#fff}
+.cuesheet{max-width:980px;margin:30px auto;font-family:var(--font);color:#1a1a1a;font-size:16px}
+.cuesheet h1{color:var(--navy)}.cuesheet h3{margin:18px 0 4px;color:var(--blue);font-size:18px}
+.cuesheet .m{color:#888;font-size:14px}
+.cuesheet ul{margin:4px 0 0 0}
+@media print{.cuesheet h3{break-after:avoid}}
+.dark .chip{background:var(--gold)!important;color:var(--navy)}
+
+/* image */
+.imgwrap{display:flex;gap:30px;align-items:center}
+.imgwrap figure.img{margin:0;flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.imgwrap figure img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(12,43,74,.12)}
+.imgwrap figcaption{font-size:26px;color:var(--grey);margin-top:12px;text-align:center}
+.imgwrap.side figure.img{flex:0 0 62%}
+.imgwrap .pts{flex:1;display:flex;flex-direction:column;gap:16px}
+.imgwrap .pts .item{padding:16px 20px}
+
+.actor.txt{z-index:5}
+.actor.txt .emo{background:rgba(247,250,253,.88);padding:2px 16px;border-radius:14px}
+.caption.long{font-size:32px}.caption.xlong{font-size:27px}
+
+/* animated diagrams */
+.dgwrap{position:absolute;inset:0}
+svg.dg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg.dg .edge,svg.dg .arc{opacity:0;transition:opacity .25s}
+svg.dg .edge.on,svg.dg .arc.on{opacity:1}
+svg.dg .dot{opacity:0;transition:opacity .4s .9s}
+svg.dg .dot.on{opacity:1}
+.dnode{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:18px;
+  color:#fff;padding:8px 14px;box-shadow:0 6px 16px rgba(12,43,74,.18);line-height:1.12;font-size:28px}
+.dnode .t{font-size:1em;font-weight:800}.dnode .s{font-size:.72em;margin-top:5px;opacity:.92;font-weight:600}
+.dnode.pill{border-radius:999px}.dnode.circle{border-radius:50%}
+.dnode.store{background:#fff;color:var(--dark);border-radius:0;border:5px solid;border-right:none;box-shadow:none}
+.dnode.ext{background:#fff;color:var(--dark);border-radius:4px;border:5px solid}
+.dnode.person,.dnode.note{background:transparent!important;color:var(--navy);box-shadow:none}
+.dnode.now{box-shadow:0 0 0 6px var(--gold),0 10px 24px rgba(0,0,0,.22)}
+.elabel{position:absolute;translate:-50% -50%;background:#fff;border-radius:10px;padding:2px 12px;font-size:22px;font-weight:700;color:var(--grey);
+  width:max-content;max-width:300px;text-align:center;line-height:1.2;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.elabel.L{translate:-100% -50%;text-align:right}.elabel.R{translate:0 -50%;text-align:left}
+.dcenter{position:absolute;translate:-50% -50%;font-size:30px;font-weight:800;color:var(--navy);text-align:center;max-width:440px;line-height:1.2}
+/* teacher script */
+#teacher .tnow{font-size:30px;color:#fff;background:#1d3a57;border-left:8px solid var(--gold);padding:12px 18px;border-radius:10px;margin-bottom:14px;line-height:1.35}
+.cuesheet .scr p{margin:4px 0;line-height:1.45}.cuesheet .scr{background:#f4f7fb;border-left:5px solid #F4B400;padding:6px 14px;margin:6px 0}
+/* presenter window */
+body.presenter{overflow:auto;background:#0b1622;color:#e8f1f9;font-family:var(--font)}
+.pv{max-width:960px;margin:0 auto;padding:22px}
+.pv-top{display:flex;justify-content:space-between;font-size:20px;color:#9AB2C6;font-weight:700;gap:20px}
+.pv-top .late{color:#ff8a80}.pv-top .ok{color:#8be0a4}
+.pv-step{margin-top:14px;font-size:18px;color:var(--gold);font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.pv-now{margin-top:8px;font-size:34px;line-height:1.4;background:#14304d;border-left:10px solid var(--gold);padding:18px 24px;border-radius:12px;min-height:90px}
+.pv-now b,.pv-next b{color:var(--gold)}
+.pv-next{margin-top:14px;font-size:22px;color:#c9d6e2;line-height:1.35}
+.pv-h{margin-top:22px;font-size:18px;color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.pv ul{list-style:none;padding:0;margin:8px 0}.pv li{padding:7px 0 7px 40px;position:relative;font-size:21px;line-height:1.35;cursor:pointer}
+.pv li:before{content:"☐";position:absolute;left:4px;font-size:26px;top:2px}.pv li.ok{color:#7f95a8;text-decoration:line-through}
+.pv li.ok:before{content:"☑";color:#6fd08c}
+.pv-btn{margin-top:16px;display:flex;gap:16px}.pv-btn button{flex:1;font-size:26px;padding:16px;border-radius:12px;border:none;background:#185FA5;color:#fff;cursor:pointer;font-weight:800}
+.pv .dim{color:#7f95a8}
+.pv-now .auto{display:inline-block;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:#2a4a6b;color:#9AB2C6;padding:2px 8px;border-radius:6px;margin-right:10px;vertical-align:middle}
+
+#pblock{display:none;position:fixed;left:50%;top:30px;translate:-50% 0;z-index:9999;background:#fff;color:#0C2B4A;
+  border:3px solid #C62828;border-radius:14px;padding:18px 24px;font:18px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #0005;max-width:640px}
+#pblock button{font:inherit;margin:10px 6px 4px 0;padding:8px 16px;border-radius:8px;border:0;background:#185FA5;color:#fff;cursor:pointer}
+#pblock #pbx{background:#888}#pblock .dim{font-size:14px;opacity:.7}
+</style></head>
+<body><div id="viewport"><div id="stage">
+<div id="foot"><span id="cnt"></span><span id="dots"></span></div><div id="prog"></div>
+<div id="teacher"></div><div id="ov"></div>
+</div></div>
+<script>/* IT 242 · Unit 2 · S9 + S10 — Scheduling, then controlling the plan (50 min).
+   Source: Unit 2 session material, S9 + S10. On-screen text is brief;
+   full explanations are in simple spoken-English presenter scripts. */
+
+const C=window.COL||{navy:'#0C2B4A',blue:'#185FA5',teal:'#0F6E56',amber:'#854F0B',coral:'#993C1D',green:'#1E8E3E',purple:'#5B3FA0'};
+window.DECK={meta:{id:'it242-u2-s9-10',title:'IT 242 · U2 S9 + S10 — Schedule it. Then keep it honest.',
+  short:'IT 242 · Unit 2 · S9 + S10',sub:'PERT, CPM & Project Management Software · 50 min',min:50},
+slides:[
+
+/* ================= HOOK + AGENDA (4 min) ================= */
+{type:'title',kicker:'IT 242 · Unit 2 · S9 + S10',title:'Schedule it.<br>Then keep it honest.',sub:'PERT, CPM & Project Management Software',emoji:'🗓️',min:0.5,
+ say:['Today connects two sessions: first calculate a realistic schedule; then use software to maintain it.','The running case throughout is the fictional Model College Student Information System (SIS).'],
+ script:['Welcome. In the first half, we will calculate activity durations and find which tasks control the finish date. In the second half, we will put that same logic into ProjectLibre and track whether the project is still on schedule.']},
+
+{type:'scene',title:'“About 14 weeks” — or two months late?',chap:'Hook',cc:'c4',min:3,
+ actors:{
+  pm:{x:260,y:520,color:C.blue,mood:'neutral',pose:'think',acc:'glasses',label:'Fewa Tech PM'},
+  accountant:{x:1120,y:520,color:C.teal,mood:'worried',pose:'hands',label:'Accountant'},
+  calendar:{kind:'emoji',e:'🗓️',x:750,y:475,size:125,label:'SIS schedule'},
+  fourteen:{kind:'text',e:'About 14 weeks?',x:430,y:70,size:38,color:'#185FA5'},
+  risk:{kind:'text',e:'eSewa approval: 2 months',x:1170,y:70,size:34,color:'#C62828',hidden:true},
+  question:{kind:'text',e:'Which tasks can slip?',x:800,y:125,size:38,color:'#0F6E56',hidden:true}},
+ beats:[
+  {cap:'Fewa Tech estimates the Admission & Fees module at about 14 weeks.',do:[['say','pm','About 14 weeks for fees.'],['show','calendar'],['show','fourteen']]},
+  {cap:'The accountant points out the eSewa merchant-approval delay.',do:[['say','accountant','Approval took two months.'],['show','risk'],['mood','pm','worried']]},
+  {cap:'The PM must price uncertainty into the schedule.',do:[['show','question'],['pose','pm','think']]},
+  {cap:'Some tasks have spare time; others control go-live.',do:[['say','pm','Which slips move go-live?'],['mood','accountant','confused']]}],
+ say:['Fewa Tech says the Admission & Fees module takes about 14 weeks. The accountant warns that eSewa merchant approval alone took a cooperative two months.','Ask students which number belongs in the plan, and whether every activity can slip without affecting go-live.','A spread of estimates is uncertainty. PERT gives us a disciplined way to price it; CPM shows which tasks can move and which cannot.'],
+ script:[
+  'Picture Fewa Tech planning the Model College SIS. The team says the Admission and Fees module will take “about 14 weeks.” Ask the class: would you put 14 into the schedule, or something bigger? Take two quick responses.',
+  'The accountant adds an important warning: eSewa merchant approval alone took a cooperative two months. That is evidence that the optimistic estimate may be unsafe. A schedule must reflect plausible risk, not just hope.',
+  'Now ask: if one activity slips by a week, does the go-live date always move? Students often assume yes. Today we will calculate the spare time, called slack, before deciding.',
+  'Some activities can slip without changing the finish date; a critical activity has no spare time. First we calculate with PERT and CPM. Then we use project software to keep the plan current.']},
+
+{type:'reveal',title:'Today’s route',chap:'Agenda',cc:'c5',cols:4,min:1.5,
+ q:'Two connected sessions. What comes first?',
+ items:[{e:'📐',t:'PERT estimates',s:'Three guesses → one duration'},{e:'🧭',t:'CPM & slack',s:'Find the finish-controlling path'},{e:'🖥️',t:'PM software',s:'Enter logic and resources'},{e:'📊',t:'Baseline & tracking',s:'Compare plan with reality'}],
+ punch:'Calculate the plan → control the plan.',
+ say:['S9 covers PERT, forward and backward passes, slack, the critical path and schedule changes.','S10 uses the same schedule in ProjectLibre: workflow, resources, baseline and progress tracking.'],
+ script:[
+  'Today we merge two sessions into one class. Ask: before software can keep a schedule under control, what must we have first? Take one answer: we need a calculated, trustworthy plan.',
+  'We begin with PERT estimates. PERT turns three guesses for an uncertain activity into one expected duration.',
+  'Next, CPM calculates early and late dates. Slack tells us which tasks can move, and the critical path identifies the sequence that controls project duration.',
+  'Then we move from hand calculations to project management software. The software stores tasks, durations, dependencies, resources and costs.',
+  'Finally, we save an approved baseline and track actual progress against it, so we can see early whether go-live is slipping.',
+  'The punchline: calculate the plan, then control it. Software can only keep a plan honest if the numbers we feed it were worked out properly first.']},
+
+/* ================= S9: PERT + CPM ================= */
+{type:'reveal',title:'PERT: price uncertainty',chap:'S9 · PERT',cc:'c1',min:2,
+ q:'Which estimate should carry the most weight?',
+ items:[{e:'☀️',t:'Optimistic (o)',s:'Everything goes right · weight 1'},{e:'🎯',t:'Realistic (r)',s:'Most likely · weight 4'},{e:'🌧️',t:'Pessimistic (p)',s:'Bad luck, no disaster · weight 1'}],
+ punch:'te = (o + 4r + p) / 6',
+ say:['DEFINITION (word for word): PERT (Program Evaluation and Review Technique) estimates each activity\'s duration from three guesses — optimistic (o), realistic/most likely (r) and pessimistic (p) — and combines them into an expected time: te = (o + 4r + p) / 6.','o means everything goes right; p means bad luck but no disaster; r is the most likely case.','The realistic estimate gets weight 4; the extremes get weight 1 each, for total weight 6. A long pessimistic tail pulls te above r.','Spread σ = (p − o) / 6: the wider the range, the less certain the estimate. Ask people doing the work for estimates and use past projects as evidence.'],
+ script:[
+  'Ask: when a task has uncertainty, should we simply choose the middle of three guesses? Let students answer before revealing the three estimates.',
+  'Optimistic, or o, means everything goes right. It is the shortest reasonable duration and receives weight one.',
+  'Realistic, or r, is the most likely duration under normal conditions. PERT gives this estimate weight four because it is the central expectation.',
+  'Pessimistic, or p, means bad luck but no disaster, such as eSewa approval dragging on. It also receives weight one, so the three weights add up to six.',
+  'Put it together: te, the expected time, equals o plus four r plus p, divided by six. Because r carries four of the six weights, te stays close to the most likely value, but a long pessimistic tail still pulls it upward. The spread, sigma equals p minus o over six, tells us how uncertain the estimate is.']},
+
+{type:'big',emoji:'🧮',min:1,reveal:true,lines:['te = (o + 4r + p) / 6',{t:'Realistic estimate gets 4× weight.',small:true}],
+ say:['For activity E, o = 11, r = 14, p = 23 weeks.','Worked calculation: (11 + 4×14 + 23) / 6 = (11 + 56 + 23) / 6 = 90 / 6 = 15 weeks.','The schedule uses 15, not 14: the eSewa approval risk is priced in. σ = (23 − 11) / 6 = 2 weeks.'],
+ script:[
+  'Read the formula aloud: o plus four r plus p, over six. Think of it as one, four, one, over six. This single number, te, is what goes into the schedule.',
+  'Why four times? The most likely case is what usually happens, so it should dominate; the extremes still count, so risk is not ignored. For activity E, Admission, Fees and Notices, the estimates are 11, 14 and 23 weeks, so 14 is counted four times.']},
+
+{type:'reveal',title:'Activity E: calculate it',chap:'S9 · PERT worked example',cc:'c1',cols:3,min:1.5,
+ q:'What expected time does the formula produce?',
+ items:[{e:'➕',t:'11 + 56 + 23',s:'Weighted total = 90'},{e:'➗',t:'90 ÷ 6',s:'Divide by total weight'},{e:'✅',t:'15 weeks',s:'Plan for 15, not 14'}],
+ punch:'σ = (23 − 11) / 6 = 2 weeks',
+ say:['Step 1: write te = (o + 4r + p) / 6.','Step 2: substitute E: (11 + 4×14 + 23) / 6.','Step 3: calculate (11 + 56 + 23) / 6 = 90 / 6 = 15 weeks.','Step 4: calculate uncertainty: σ = (23 − 11) / 6 = 2 weeks.'],
+ script:[
+  'Ask the class to calculate E before anything is revealed: optimistic 11, realistic 14, pessimistic 23 weeks. Give them thirty seconds with the formula.',
+  'The weighted total is 11 plus 56 plus 23, which equals 90. Notice that the realistic estimate contributes 56 because 14 is multiplied by four.',
+  'Divide 90 by six, the total weight: one plus four plus one. Dividing by the total weight turns the weighted sum back into weeks.',
+  'The expected duration is 15 weeks, so the plan says 15 rather than the hopeful 14. That extra week prices in the eSewa approval risk the accountant warned us about.',
+  'The standard deviation is 23 minus 11, divided by six: two weeks. A wider range means a less certain estimate.']},
+
+{type:'table',title:'PERT estimates: all ten SIS activities',chap:'S9 · Worked example',cc:'c1',min:2,
+ head:['Activity','o / r / p','te (weeks)'],
+ rows:[
+ ['A 2/3/4 · B 5/6/13','—','3 · 7'],
+ ['C 4/5/6 · D 2/4/6','—','5 · 4'],
+ ['E 11/14/23 · F 9/12/15','—','15 · 12'],
+ ['G 3/5/13 · H 4/5/12','—','6 · 6'],
+ ['I 2/3/4 · J 1/2/3','—','3 · 2']],
+ say:['The ten PERT expected durations are A 3, B 7, C 5, D 4, E 15, F 12, G 6, H 6, I 3 and J 2 weeks.','B, G and H have te greater than r because their pessimistic tails are long: exam season, messy Excel data and integration bugs.','For the critical path A, B, C, E, H, J, the variances add to 7.89 and sigma is approximately 2.8 weeks. This optional calculation gives about 76% likelihood of finishing within 40 weeks; promising exactly 38 weeks is about a 50% promise.'],
+ script:[
+  'This table groups the ten SIS activities into five pairs. Each pair shows o/r/p estimates and the resulting expected durations.',
+  'A has estimates 2, 3 and 4, giving 3 weeks. B has 5, 6 and 13, giving 7 weeks. B\'s te is above its realistic 6 because exam season can stretch requirements work a long way.',
+  'C has 4, 5 and 6, giving 5 weeks. D has 2, 4 and 6, giving 4 weeks.',
+  'E has 11, 14 and 23, giving 15 weeks. F has 9, 12 and 15, giving 12 weeks.',
+  'G has 3, 5 and 13, giving 6 weeks. H has 4, 5 and 12, giving 6 weeks. Like B, both have te above r because their pessimistic tails are long: messy Excel data for G and integration bugs for H.',
+  'I has 2, 3 and 4, giving 3 weeks. J has 1, 2 and 3, giving 2 weeks. These ten te values are the durations CPM will now schedule.']},
+
+{type:'myth',title:'PERT misconception',chap:'S9 · PERT',cc:'c1',min:0.5,
+ myth:'PERT is the simple average of o, r and p.',
+ fact:'No. r is weighted 4×; each extreme is weighted 1×.',
+ say:['For B, the simple average of 5, 6 and 13 is 8; PERT gives 7 because the realistic value is weighted four times.','Using only r ignores risk and produces plans that are always late.'],
+ script:[
+  'A common mistake is to calculate the simple average of the three estimates. Ask the class whether that is the PERT formula.',
+  'It is not. For B, the simple average of 5, 6 and 13 is 8, but PERT gives 7 because the realistic value receives four times the weight of either extreme. Using only r also ignores risk.']},
+
+{type:'exam',title:'Exam line · PERT',chap:'S9 · Exam-ready answer',cc:'c1',min:0.5,
+ q:'Define PERT and explain its estimate.',
+ a:'**PERT** estimates an activity\'s duration from three values: **optimistic (o), realistic or most likely (r), and pessimistic (p)**. The expected time is **te = (o + 4r + p)/6**, a weighted average that gives the realistic estimate four times the weight of each extreme. The standard deviation **(p − o)/6** measures uncertainty. Using te instead of a single guess builds realistic caution into the schedule.',
+ say:['Preserve the definition, formula, weighting and standard-deviation measure in exam answers.'],
+ script:[
+  'Exam question: define PERT and explain its estimate. Give students a moment to identify the three values and the formula.',
+  'The model answer names optimistic, realistic or most likely, and pessimistic estimates. It gives the formula te equals o plus four r plus p, divided by six. The realistic estimate is weighted four times, and standard deviation, p minus o divided by six, measures uncertainty.']},
+
+{type:'reveal',title:'CPM: two passes, opposite directions',chap:'S9 · CPM',cc:'c2',min:2,
+ q:'At a merge, which predecessor or successor controls the date?',
+ items:[{e:'➡️',t:'Forward: MAX EF',s:'Wait for every predecessor'},{e:'⬅️',t:'Backward: MIN LS',s:'Meet the most urgent successor'},{e:'➕',t:'EF = ES + duration',s:'Earliest finish'},{e:'➖',t:'LS = LF − duration',s:'Latest start'}],
+ punch:'Forward = earliest. Backward = latest.',
+ say:['DEFINITION (word for word): The Critical Path Method (CPM) computes, for every activity, the earliest and latest times it can start and finish without delaying the project. A forward pass (left to right) gives the earliest times; a backward pass (right to left) gives the latest times.','Forward: ES = largest EF of all predecessors (0 at the start); EF = ES + duration. Project duration = the largest EF of all activities.','Backward: LF = smallest LS of all successors (= project duration at the end); LS = LF − duration.','Merge rule: going forward take the MAX; going backward take the MIN. Forward uses max because all predecessors must finish; backward uses min because the activity must meet its most urgent successor.'],
+ script:[
+  'CPM, the Critical Path Method, computes the earliest and latest times each activity can start and finish without delaying the project. Ask: if a task depends on two earlier tasks, can it start when only one is finished? Take answers.',
+  'Forward pass runs left to right. At a merge, ES is the largest EF among predecessors, or zero at the start, because the task must wait for every predecessor. In the SIS, E needs C, finishing at 15, and D, finishing at 14, so E starts at week 15.',
+  'Backward pass runs right to left. At a merge, LF is the smallest LS among successors, or the project duration for the last activity, because the activity must finish in time for its most urgent successor. C feeds E, F and G with latest starts 15, 18 and 30, so C must finish by week 15.',
+  'Earliest finish is simply earliest start plus duration. A starts at 0 and lasts 3 weeks, so it finishes at 3. The largest EF of all activities is the project duration: 38 weeks for the SIS.',
+  'Latest start is latest finish minus duration. J has LF 38 and lasts 2 weeks, so it must start by week 36 at the latest.',
+  'Forward gives the earliest dates; backward gives the latest. Memory hook: forward take MAX, backward take MIN. Reverse them and your dates will be wrong.']},
+
+{type:'diagram',title:'CPM: follow the logic around the loop',chap:'S9 · CPM',cc:'c2',min:1.5,
+ nodes:[
+ {id:'f',x:250,y:300,w:230,h:105,t:'Forward pass',s:'ES = max EF',c:'#185FA5',shape:'box'},
+ {id:'e',x:590,y:300,w:230,h:105,t:'Earliest dates',s:'EF = ES + duration',c:'#0F6E56',shape:'box'},
+ {id:'b',x:930,y:300,w:230,h:105,t:'Backward pass',s:'LF = min LS',c:'#854F0B',shape:'box'},
+ {id:'l',x:1270,y:300,w:230,h:105,t:'Latest dates',s:'LS = LF − duration',c:'#5B3FA0',shape:'box'}],
+ edges:[{f:'f',t:'e',label:'left to right'},{f:'e',t:'b',label:'project finish'},{f:'b',t:'l',label:'right to left'},{f:'l',t:'f',label:'compare dates',curve:-120}],
+ steps:[['f'],['f>e','e'],['e>b','b'],['b>l','l'],['l>f']],
+ note:'Slack = LS − ES (or LF − EF)',
+ say:['A CPM activity node places ES, duration and EF on the top row; LS, slack and LF on the bottom row.','Forward pass fills ES and EF. Backward pass fills LS and LF. Slack is LS − ES, equivalently LF − EF.','The material visual uses activity F: top row 15 | 12 | 27; bottom row 18 | 3 | 30. F can start at week 15 but may wait until week 18, so slack is 3.'],
+ script:[
+  'The first box is the forward pass. We move from left to right through the network to calculate earliest dates.',
+  'Earliest dates are calculated with ES equal to the maximum predecessor EF, and EF equal to ES plus duration.',
+  'After finding the project finish, we move backward. The backward pass calculates the latest dates without delaying that finish.',
+  'For latest dates, LF is the minimum LS of successors, and LS is LF minus duration.',
+  'Compare earliest and latest dates. Slack equals LS minus ES, or LF minus EF. For activity F, the top row is 15, 12, 27; the bottom row is 18, 3, 30. It can wait three weeks.',
+  'The note is the calculation to remember: slack equals LS minus ES, or LF minus EF. Both give the same number because start and finish move together; if your two answers differ, you have made an arithmetic mistake.']},
+
+{type:'reveal',title:'Slack: how much can a task move?',chap:'S9 · Slack & critical path',cc:'c3',min:1.5,
+ q:'Which kind of slack protects the whole project?',
+ items:[{e:'⏱️',t:'Total slack',s:'Delay without delaying project'},{e:'➡️',t:'Free slack',s:'Delay without delaying next task'},{e:'🚫',t:'Negative slack',s:'Plan already misses deadline'}],
+ punch:'Slack = LS − ES = LF − EF',
+ say:['DEFINITION (word for word): Slack (float) is how long an activity can be delayed without delaying the whole project: slack = LS − ES. Activities with zero slack form the critical path — the longest path through the network, whose length is the project duration.','Any delay on a critical activity delays go-live by the same amount. A non-critical activity can slip up to its slack without affecting the finish date.','Free slack is the delay possible without delaying even the next activity’s earliest start. The critical path can change if a slack activity slips past its slack.','Negative slack means the plan already misses the deadline: LS − ES is less than zero.'],
+ script:[
+  'Slack, also called float, is how long an activity can be delayed without delaying the whole project. Ask: which kind of slack protects the whole project? Take a guess before we look.',
+  'Total slack measures delay possible without delaying the whole project. In the SIS, F has three weeks of total slack: it can start anywhere from week 15 to week 18 and go-live stays at 38.',
+  'Free slack is stricter: it measures delay possible without delaying even the next activity’s earliest start. Use it when you do not want to disturb the team waiting for your output.',
+  'Negative slack means the plan already misses its deadline: LS minus ES is less than zero. It is a warning to act, by adding people or renegotiating the date, before the work even starts.',
+  'The formula: slack equals LS minus ES, which equals LF minus EF. Watch out: if a task slips beyond its slack, it becomes critical and the critical path can change.']},
+
+{type:'big',emoji:'🔴',min:1,reveal:true,lines:['Critical = zero slack.',{t:'Longest path. Project duration.',small:true}],
+ say:['The SIS critical path is A → B → C → E → H → J = 3 + 7 + 5 + 15 + 6 + 2 = 38 weeks.','G has 15 weeks of slack; D has only 1 week and is near-critical.','Critical does not mean most important or most difficult. It means zero spare time. Data migration may be hard and vital but is not critical in this network.'],
+ script:[
+  'Read the rule: critical means zero slack. Any delay on a critical activity delays go-live by the same amount. Critical does not mean most important or most difficult: G, data migration, is hard and vital, yet it has 15 weeks of slack.',
+  'The critical path is the longest path through the network, and its length equals the project duration. For the SIS, the path is A, B, C, E, H and J. Add 3, 7, 5, 15, 6 and 2: the result is 38 weeks. The path is not fixed; delays can create a different one.']},
+
+{type:'table',title:'SIS: slack tells the PM what to watch',chap:'S9 · Slack & critical path',cc:'c3',min:2,
+ head:['Activity','Slack','1-week delay'],
+ rows:[
+ ['A, B, C, E, H, J','0','Go-live +1 week'],
+ ['D · UI design','1','Uses all slack'],
+ ['F · Exam & portal','3','No finish-date change'],
+ ['I · Training','3','No finish-date change'],
+ ['G · Migration','15','No finish-date change']],
+ say:['DEFINITION: The critical path is the sequence of activities with zero slack; it is the longest path through the network and its length equals the minimum project duration.','The SIS slack values are A 0, B 0, C 0, D 1, E 0, F 3, G 15, H 0, I 3 and J 0 weeks.','Protect zero-slack activities; watch D closely; use F, I and G slack as a reserve of people and time.','For the slack comparison: critical/zero slack = LS − ES = 0; total slack delays the project; free slack delays no next activity; negative slack means the deadline is already missed.'],
+ script:[
+  'This table turns slack into management decisions. For each activity, ask the class: if it slips by one week, what happens to go-live?',
+  'A, B, C, E, H and J have zero slack, so a one-week delay to any of them moves go-live by one week, to week 39. The PM protects them: book the exam chief\'s time early for B, keep the senior developer full-time on C, and start eSewa approval in week 1 for E.',
+  'D, UI design, has one week of slack. A one-week delay uses all of it, so go-live stays at 38 but there is no spare time left. D is near-critical: watch it closely.',
+  'F, exam, results and portal, has three weeks of slack. A one-week delay does not change the project finish, and F can even lend a developer to E for two weeks.',
+  'I, user training, also has three weeks of slack. Training can be moved around Holi without changing go-live.',
+  'G, data migration, has fifteen weeks of slack. It can be done in a quiet period as low priority. The lesson: protect critical tasks, watch D, and use non-critical slack as a reserve of people and time.']},
+
+{type:'table',title:'SIS CPM result: ten activities',chap:'S9 · Worked example',cc:'c2',min:2,
+ head:['Activity','ES–EF','LS–LF / slack'],
+ rows:[
+ ['A 0–3','0–3','slack 0'],
+ ['B 3–10','3–10','slack 0'],
+ ['C 10–15 · D 10–14','C 10–15 · D 11–15','0 · 1'],
+ ['E 15–30 · F 15–27','E 15–30 · F 18–30','0 · 3'],
+ ['G 15–21 · H 30–36','G 30–36 · H 30–36','15 · 0'],
+ ['I 30–33 · J 36–38','I 33–36 · J 36–38','3 · 0']],
+ say:['Forward pass steps: A 0–3; B 3–10; C 10–15; D 10–14; E starts at max(15,14)=15 and finishes 30; F 15–27; G 15–21; H starts at max(30,27)=30 and finishes 36; I 30–33; J starts at max(21,36,33)=36 and finishes 38.','Project duration is the largest EF: 38 weeks.','Backward pass: J LF 38, LS 36; H LF 36, LS 30; I LF 36, LS 33; G LF 36, LS 30; F LF 30, LS 18; E LF=min(30,33)=30, LS 15; D LF 15, LS 11; C LF=min(15,18,30)=15, LS 10; B LF=min(10,11)=10, LS 3; A LF 3, LS 0.','Slack = LS − ES: A0, B0, C0, D1, E0, F3, G15, H0, I3, J0. Critical path A-B-C-E-H-J, total 38 weeks. Backward merge uses MIN, not MAX.'],
+ script:[
+  'This compact table groups the ten SIS activities. It shows early dates, late dates and slack from the two CPM passes.',
+  'A runs from 0 to 3 in both passes, so its slack is zero.',
+  'B runs from 3 to 10 in both passes, so its slack is zero.',
+  'C runs 10 to 15 in both passes and has zero slack. D runs 10 to 14 early and 11 to 15 late, giving one week of slack.',
+  'E runs 15 to 30 in both passes, so zero slack. F runs 15 to 27 early and 18 to 30 late, giving three weeks.',
+  'G runs 15 to 21 early and 30 to 36 late, giving 15 weeks of slack. H runs 30 to 36 in both passes, so zero slack.',
+  'I has three weeks of slack; J has zero. The zero-slack chain is A-B-C-E-H-J and the project lasts 38 weeks.']},
+
+{type:'myth',title:'CPM misconception',chap:'S9 · CPM',cc:'c2',min:0.5,
+ myth:'Backward pass also takes the largest value.',
+ fact:'No. Take the MINIMUM successor LS — the most urgent one.',
+ say:['If students use max for C, they get LF 30 and hide that C is critical.','The critical path is not the most expensive or most difficult path; it is the longest, zero-slack path.'],
+ script:[
+  'Ask whether the backward pass should also use the largest successor value. This is a common calculation error.',
+  'No. Backward, take the smallest LS among successors because the activity must finish in time for the most urgent successor. Using the maximum for C would give LF 30 and hide that C is critical.']},
+
+{type:'exam',title:'Exam line · CPM & critical path',chap:'S9 · Exam-ready answer',cc:'c2',min:0.5,
+ q:'Explain CPM, slack and the critical path.',
+ a:'**CPM** computes earliest and latest times for each activity. Forward: **ES = maximum EF of predecessors** (0 for the first) and **EF = ES + duration**; the largest EF is project duration. Backward: **LF = minimum LS of successors** (project duration for the last) and **LS = LF − duration**. **Slack = LS − ES = LF − EF.** The **critical path** is the longest, zero-slack sequence; a delay to any critical activity delays the project.',
+ say:['The exam response should include the two passes, MAX/MIN rules, slack formula and zero-slack longest path.'],
+ script:[
+  'Exam question: explain CPM, slack and the critical path. Ask students what calculation rule they must not reverse.',
+  'The model answer explains the forward pass using maximum predecessor EF, and the backward pass using minimum successor LS. It defines slack as LS minus ES, and the critical path as the longest sequence with zero slack. A delay to any critical activity delays the project.']},
+
+{type:'reveal',title:'What if D slips three weeks?',chap:'S9 · What-if analysis',cc:'c3',min:1.5,
+ q:'D has 1 week of slack. What happens after a 3-week slip?',
+ items:[{e:'🧮',t:'3 − 1 = 2',s:'One week absorbed; two remain'},{e:'📅',t:'Go-live: week 40',s:'Baseline was week 38'},{e:'🔴',t:'New path: A-B-D-E-H-J',s:'D becomes critical'}],
+ punch:'Delay to project = slip − slack (if positive)',
+ say:['D grows from 4 to 7 weeks. Its one week of slack absorbs one week; the remaining two delay the project.','New forward dates: D 10–17; E starts max(C15,D17)=17 and ends 32; H 32–38; I 32–35; J 38–40.','The new zero-slack chain is A-B-D-E-H-J. C gains 2 weeks of slack.','If G slips 3 weeks, its 15 weeks of slack absorb it and finish remains 38. If F slips 3 weeks, it uses its 3 weeks and becomes critical but finish remains 38.'],
+ script:[
+  'Ask students to predict the effect of D taking seven weeks instead of four. D currently has one week of slack.',
+  'The three-week slip uses one week of slack. The remaining two weeks push the successor, so the project finish moves by two weeks, not three.',
+  'Check it with a forward pass. D now runs from week 10 to 17. E must wait for both C at 15 and D at 17, so E runs 17 to 32. H runs 32 to 38, I 32 to 35, and J 38 to 40. Go-live moves from week 38 to week 40.',
+  'The new critical path is A-B-D-E-H-J: D has become critical, and C, which used to be critical, now has two weeks of slack.',
+  'Compare G and F. G can slip three weeks inside its 15 weeks of slack, so go-live stays at 38. F can slip three weeks inside its three weeks of slack; it becomes critical, but the finish date still stays 38.']},
+
+{type:'table',title:'PERT and CPM work together',chap:'S9 · Wrap-up',cc:'c3',min:1,
+ head:['Question','PERT','CPM'],
+ rows:[
+ ['Main purpose','Estimate uncertain time','Schedule activities'],
+ ['Input','o / r / p','Durations + links'],
+ ['Output','te and σ','Dates, slack, path'],
+ ['SIS result','10 durations','A-B-C-E-H-J · 38 wk']],
+ say:['PERT answers how long will it probably take? CPM answers which activities cannot slip?','PERT supplied all ten SIS durations; CPM found A-B-C-E-H-J and the 38-week duration.','In practice they are combined and called PERT/CPM: PERT gives durations, CPM schedules them.'],
+ script:[
+  'Ask students: are PERT and CPM competing methods, or partners? Take a quick answer.',
+  'Main purpose: PERT estimates uncertain time; it answers how long will this probably take? CPM schedules activities; it answers which activities cannot slip?',
+  'Input: PERT needs three estimates per activity, o, r and p. CPM needs a duration for each activity plus the dependency links between them.',
+  'Output: PERT gives te and sigma. CPM gives early and late dates, slack and the critical path. Notice that PERT\'s output, te, becomes CPM\'s input.',
+  'In the SIS, PERT produced the ten activity durations, and CPM used them to find the critical path A-B-C-E-H-J and a 38-week project. That is why in practice they are combined and called PERT/CPM.']},
+
+/* ================= BRIDGE + S10 SOFTWARE ================= */
+{type:'big',emoji:'➡️',min:0.5,reveal:true,lines:['We know the schedule.',{t:'Now let software calculate and track it.',small:true}],
+ say:['S9 calculated the schedule by hand. S10 uses project management software to store tasks, durations, dependencies, resources and costs, calculate the schedule and track progress.'],
+ script:[
+  'We have calculated the SIS schedule: 38 weeks, with a critical path and slack values. But Fewa Tech has 120 tasks and something changes every week. Nobody recomputes CPM by hand every Friday.',
+  'That leads directly to S10: the software handles the arithmetic, while the project manager supplies correct logic and keeps the plan honest.']},
+
+{type:'reveal',title:'What does PM software do?',chap:'S10 · PM software',cc:'c4',min:1.5,
+ q:'Who supplies the project logic?',
+ items:[{e:'🧑‍💼',t:'Project manager',s:'Tasks, estimates and links'},{e:'🖥️',t:'Software',s:'Dates, Gantt, network, slack'},{e:'🔁',t:'What-if analysis',s:'Change duration; recalculate'},{e:'📈',t:'Progress control',s:'Resources, baseline, reports'}],
+ punch:'Garbage in, garbage Gantt out.',
+ say:['DEFINITION (word for word): Project management software stores a project\'s tasks, durations, dependencies, resources and costs, and automatically calculates the schedule — Gantt chart, network diagram, ES/EF/LS/LF, slack and critical path — then tracks progress against the approved plan.','The PM enters logic; software computes dates and critical path. Changing one duration updates dependent dates instantly.','It adds resources, costs, calendars and reports. Desktop schedulers include ProjectLibre and MS Project; agile boards include Jira and Trello. ProjectLibre is free and used in the lab.','The software does not make the plan. Wrong links, such as forgetting E needs D, produce a confident but wrong critical path.'],
+ script:[
+  'Ask: does project software decide what the project should do, or does the project manager? Take two answers.',
+  'The project manager supplies the logic: the tasks, the estimates and the links between them. Only the PM knows, for example, that E needs both C and D.',
+  'The software stores tasks, durations, dependencies, resources and costs. It automatically calculates the Gantt chart, network diagram, early and late dates, slack and critical path.',
+  'Change one duration and every dependent date updates instantly. This is what-if analysis: type 7 weeks for D and the software shows go-live at week 40, the same answer we worked out by hand.',
+  'The software also controls progress: it manages resources, costs and calendars, keeps the approved baseline and produces reports. ProjectLibre is free and is our lab tool.',
+  'Remember the warning: garbage in, garbage Gantt out. If the team forgets that E depends on D, the software calculates a wrong critical path very confidently.']},
+
+{type:'table',title:'Choose the right planning tool',chap:'S10 · Tool comparison',cc:'c4',min:1.5,
+ head:['Tool','Strength','Best fit'],
+ rows:[
+ ['ProjectLibre','Free; Gantt + network + CPM','Lab; MS Project-style plans'],
+ ['MS Project','Paid; Gantt + CPM','Large firms, donor projects'],
+ ['GanttProject','Free; simpler Gantt + path','Quick student plans'],
+ ['Jira','Boards and sprints; limited CPM','Scrum teams'],
+ ['Trello / ClickUp','Kanban; Gantt add-ons','Small teams, task lists'],
+ ['Excel / Sheets','Manual only','Tiny projects; error-prone']],
+ say:['ProjectLibre is free, open source and runs on Windows, Mac and Linux; it provides Gantt, network and critical path views.','MS Project is paid and an industry standard for large firms and donor-funded projects. GanttProject is free and simpler.','Jira supports boards and sprints but has limited CPM. Trello and ClickUp are Kanban tools with Gantt add-ons. Excel and Google Sheets require manual calculations.','Fewa Tech uses ProjectLibre for the 38-week contract plan and Jira for two-week sprints inside E and F.'],
+ script:[
+  'Ask students which tool they have seen used for planning. This table compares the tools by strength and best fit.',
+  'ProjectLibre is free, open source and available on Windows, Mac and Linux. It provides Gantt, network and critical path views, so it is used in Lab 1 for MS Project-style plans.',
+  'Microsoft Project is paid and an industry standard for large firms and donor-funded projects, which often ask for plans in this format.',
+  'GanttProject is free and simpler: a Gantt chart with a critical path, good enough for a quick student plan.',
+  'Jira supports boards and sprints but has limited critical-path management, so it suits Scrum teams planning two weeks at a time.',
+  'Trello and ClickUp are Kanban tools, with Gantt available through add-ons. They work well for small teams managing task lists.',
+  'Excel and Google Sheets are usually available but rely on manual scheduling and are error-prone. Fewa Tech uses ProjectLibre for the full 38-week plan and Jira for two-week sprints inside E and F.']},
+
+{type:'flow',title:'The 8-step PM software workflow',chap:'S10 · Workflow',cc:'c4',min:2,
+ steps:[
+ {e:'🗓️',t:'1 · Calendar',s:'Start date + holidays'},
+ {e:'🧱',t:'2 · Tasks / WBS',s:'Summary + work packages'},
+ {e:'⏱️',t:'3 · Durations',s:'PERT te values'},
+ {e:'🔗',t:'4 · Dependencies',s:'Predecessor links'},
+ {e:'👥',t:'5 · Resources',s:'People, costs, rates'},
+ {e:'📌',t:'6 · Baseline',s:'Approved plan snapshot'},
+ {e:'📊',t:'7 · Track',s:'Actuals + % complete'},
+ {e:'📄',t:'8 · Report',s:'Variance + forecast'}],
+ hi:7,note:'Steps 1–4 build the schedule; 5–8 control it.',
+ say:['DEFINITION: Every scheduling tool follows the same workflow: set the project calendar, enter the tasks (the WBS), give durations, link the dependencies, add resources and costs, save a baseline, track actual progress, and report.','Steps 1–4 build the schedule; the critical path appears as soon as tasks are linked. Summary tasks mirror the WBS; leaf tasks are work packages.','Set the calendar first: holidays such as Dashain–Tihar change every date after them.','Save the baseline only after the sponsor approves the plan; never re-save it silently.'],
+ script:[
+  'Every scheduling tool, ProjectLibre or MS Project, follows the same eight-step workflow. Ask: if you opened ProjectLibre today, what would you enter first? Take a guess.',
+  'First set the project calendar: the start date and holidays. Working days affect every calculated date; Dashain–Tihar shifts every date after it.',
+  'Second, enter tasks using the WBS. Summary tasks are indented, and the leaf tasks are the work packages.',
+  'Third, enter durations. For the SIS, use the PERT expected times: 3, 7, 5, 4, 15, 12, 6, 6, 3 and 2 weeks.',
+  'Fourth, link dependencies. In the SIS, E depends on both C and D. The critical path appears as soon as tasks are linked.',
+  'Fifth, define and assign resources and costs. This lets the software identify over-allocation and calculate cost.',
+  'Sixth, save a baseline only after the principal or sponsor approves the plan. It is the reference point for later comparison.',
+  'Seventh, enter actual progress and percentage complete each week. The software recalculates the forecast.',
+  'Eighth, report the Gantt, network, critical path, variance and cost to the sponsor.',
+  'Notice the split: steps one to four build the schedule, and steps five to eight control it. Report is highlighted because that is where control becomes visible: variance and forecast tell the principal early whether go-live is at risk.']},
+
+{type:'myth',title:'Workflow misconception',chap:'S10 · Workflow',cc:'c4',min:0.5,
+ myth:'Type fixed start dates for every task.',
+ fact:'Enter durations and links; let the software calculate dates.',
+ say:['Fixed dates break dependency logic: if C slips, a task with a typed date may not move.','Use date constraints only for genuine fixed events, such as “go-live not before 1 Chaitra”.','The SIS example: enter “C;D” as E’s predecessors. ProjectLibre then shows week 38 and critical tasks A, B, C, E, H and J.'],
+ script:[
+  'Ask students why typing a fixed start date for every task might be dangerous.',
+  'It breaks the logic. If C slips, a task with a manually typed date may not move with it. Enter durations and links, and let the software calculate dates. Use constraints only for genuine fixed events.']},
+
+{type:'reveal',title:'Resources, cost and levelling',chap:'S10 · Resources',cc:'c4',min:1.5,
+ q:'A developer is assigned full-time to E and F. What does software flag?',
+ items:[{e:'👤',t:'Resource',s:'People, equipment, money'},{e:'📋',t:'Resource sheet',s:'Type, availability, rate'},{e:'🔴',t:'Over-allocation',s:'200% in the same week'},{e:'⚖️',t:'Levelling',s:'Move non-critical work within slack'}],
+ punch:'Level with slack first.',
+ say:['DEFINITION (word for word): A resource is anyone or anything needed to do the work — people, equipment, money. Assigning resources to tasks lets the software compute cost and spot over-allocation: a person given more work than their available time in some week.','Resource sheet fields include name, type (work/material/cost), max units and rate. 100% max units means full-time.','Assigning a resource to a task gives that task a cost; the software adds costs by WBS. A developer assigned full-time to E and F in the same week is at 200% and flagged red.','Levelling delays or reassigns non-critical work using slack. Usually level first; hire for over-allocation on the critical path.'],
+ script:[
+  'Ask: a developer is assigned full-time to both E and F. What will the software flag? Hold the answer while we build the vocabulary.',
+  'A resource is anyone or anything needed to do the work: people, equipment or money. In the SIS, that means the analyst, the developers and the tester, but also the server and the receipt printer.',
+  'A resource sheet records the name, type, maximum units and rate. One hundred percent maximum units means full-time availability. When a resource is assigned to a task, the software calculates that task’s cost and rolls costs up through the WBS.',
+  'If one developer is assigned full-time to both E and F in the same week, the allocation is 200 percent and the software flags it red. That is over-allocation: more work than the person’s available time.',
+  'Levelling delays or reassigns non-critical work within its slack, so nobody is above 100 percent and go-live does not move.',
+  'Level with slack first, because it is free: using F’s or G’s spare time costs nothing, while hiring costs money. Hiring or extra help is needed only when the over-allocation is on the critical path.']},
+
+{type:'table',title:'SIS: level work without moving go-live',chap:'S10 · Resources',cc:'c4',min:1.5,
+ head:['Over-allocation','Levelling fix','Effect'],
+ rows:[
+ ['Dev 1 on E + F','Dev 1 on E; Dev 3 on F','No delay'],
+ ['Analyst on B + D','D starts week 11','Uses D slack 1'],
+ ['Dev 4 on F + G','Move G to weeks 22–27','No delay'],
+ ['Tester on H + sprint tests','Finish sprint tests before H','No delay'],
+ ['Senior dev on C + E','Add help or accept delay','Go-live +1 wk'],
+ ['IT coordinator 30%; UAT 80%','Free her from timetable duty','No delay']],
+ say:['Dev 4 assigned to F and G from week 15 appears at 200%. G has 15 weeks of slack, so move G to weeks 22–27; go-live remains week 38.','Other fixes: separate Dev 1 across E and F; move D to week 11 using its one week of slack; finish sprint tests before H.','If the senior developer is needed on C and E in the same week, neither has slack: go-live may move one week or extra help is needed.','The resource sheet includes PM 50%, analyst 100%, senior developer 100%, developers 1–4 at 100% each, tester 100%, IT coordinator 30%, and server/receipt printer as material or cost.','SIS one-time cost totals NPR 28 lakh: planning study 50,000; development contract 20,00,000; data conversion 1,50,000; training 1,50,000; server 3,50,000; site preparation 1,00,000.'],
+ script:[
+  'This table shows how to solve over-allocation without changing the finish date wherever slack allows it.',
+  'Dev 1 is assigned to E and F at the same time. Assign Dev 1 to E and Dev 3 to F; the schedule does not move.',
+  'The analyst is needed for B sign-off and D in week 10. Move D to week 11, using its one week of slack.',
+  'Dev 4 is on F and G from week 15. Move G to weeks 22 to 27; G has 15 weeks of slack, so go-live stays at 38.',
+  'The tester is double-booked on H and sprint tests. Finish sprint tests before H begins.',
+  'The senior developer is on C and E in week 15, but neither task has slack. The choices are extra help or accepting a one-week delay. Levelling with slack is free; levelling critical work is not.',
+  'The IT coordinator is planned at 30 percent, but UAT needs 80 percent of her time. Free her from timetable duty for those weeks: no delay, but the lesson is to plan her time earlier.']},
+
+{type:'exam',title:'Exam line · Resources',chap:'S10 · Exam-ready answer',cc:'c4',min:0.5,
+ q:'Explain resources, over-allocation and levelling.',
+ a:'**Resources** are the people, equipment and materials needed to carry out tasks. PM software keeps a resource sheet (name, type, availability, rate), assigns resources to tasks and computes costs. It flags **over-allocation** when a resource is assigned more work than its availability; **resource levelling** resolves this by delaying non-critical tasks within their slack or reassigning work.',
+ say:['Include the resource definition, resource sheet, cost calculation, over-allocation and levelling in the answer.'],
+ script:[
+  'Exam question: explain resources, over-allocation and levelling. Ask students to name the information stored in a resource sheet.',
+  'The model answer defines resources as people, equipment and materials. The software records name, type, availability and rate, assigns resources to tasks and computes cost. It flags over-allocation when assigned work exceeds availability. Levelling delays non-critical work within slack or reassigns it.']},
+
+{type:'reveal',title:'Baseline, actual, forecast, variance',chap:'S10 · Tracking',cc:'c5',min:1.5,
+ q:'Which value is frozen after approval?',
+ items:[{e:'📌',t:'Baseline',s:'Approved plan snapshot'},{e:'🧾',t:'Actual',s:'What really happened'},{e:'🔮',t:'Forecast',s:'Expected finish if trends hold'},{e:'↔️',t:'Variance',s:'Forecast / actual − baseline'}],
+ punch:'Baseline = promise. Actual = reality.',
+ say:['DEFINITION (word for word): A baseline is a saved snapshot of the approved plan — dates, durations and costs. During executing, actual progress is entered and the software compares it with the baseline, showing variance and a forecast finish date.','Baseline is the promise; actual is what happened; forecast is what will happen if trends continue. Positive finish variance means late.','Enter actual start/finish and percentage complete weekly; software re-forecasts successors. Tracking Gantt shows baseline bars (grey) under actual bars.','Only change the baseline by an approved decision. If it is re-saved casually, variance is always zero and the plan can never appear late.'],
+ script:[
+  'Ask: which value should stay fixed so that we can measure performance honestly? The answer is the approved baseline.',
+  'A baseline is a saved snapshot of the approved plan: dates, durations and costs. It is the promise. For the SIS, the principal signs the plan at week 3 and the PM saves it with go-live at week 38.',
+  'Actual is what really happened. Each week the PM enters actual start and finish dates and percentage complete for every task.',
+  'Forecast is the expected finish if current trends continue. From the actuals, the software recalculates the dates of every successor task.',
+  'Variance is the difference between forecast or actual and the baseline. A positive finish variance means late. The tracking Gantt shows grey baseline bars under the actual or forecast bars, so slips are visible at a glance.',
+  'Baseline is the promise, actual is the reality. Do not update the baseline every time the plan changes; only an approved decision can re-baseline. Otherwise variance becomes zero and the plan can never be shown as late.']},
+
+{type:'table',title:'Week 20: plan versus reality',chap:'S10 · Tracking example',cc:'c5',min:2,
+ head:['Activity','Baseline','Week 20 / forecast'],
+ rows:[
+ ['C · Design','10–15','Finished at 16 (+1)'],
+ ['E · Fees','15–30','20% done; finish 32'],
+ ['F · Exam','15–27','33% done; finish 28'],
+ ['G · Migration','15–21','50% done; finish 23'],
+ ['H · Integration','30–36','32–38'],
+ ['I · Training','30–33','32–35'],
+ ['J · Go-live','36–38','38–40 (+2)']],
+ say:['At week 3 the principal signs the plan and the PM saves the baseline: go-live week 38.','At week 20, A, B and D finished on time. C took six weeks, from week 10 to 16, one week late. E, F and G started at week 16.','E is 20% of 15 weeks: 3 weeks of work done, 12 remain; finish forecast 20 + 12 = 32. F is 33% of 12: 4 done, 8 remain; finish 28. G is 50% of 6: 3 done, 3 remain; finish 23.','H starts at max(32,28)=32 and finishes 38. I runs 32–35. J starts at max(23,38,35)=38 and finishes 40.','Forecast go-live is week 40, two weeks later than baseline 38: one week from C overrun and one week from E slow progress. G lateness is absorbed by slack.','Recovery: crash E by moving a developer from F, and/or fast-track H by testing finished parts of E early. Report to the principal now. Do not re-save baseline unless the principal approves a new date.'],
+ script:[
+  'The baseline was approved in week three: go-live at week 38. Now look at the status at the end of week 20.',
+  'C, database and system design, was planned for weeks 10 to 15 but finished at week 16. That is one week late.',
+  'E started at week 16 and is 20 percent complete. Twenty percent of 15 weeks is 3 weeks of work, leaving 12. From week 20, its forecast finish is week 32.',
+  'F is 33 percent complete. That is four of its 12 weeks done, leaving eight; its forecast finish is week 28, one week after its baseline 27.',
+  'G is 50 percent complete: three of its six weeks done, three remain, so its forecast finish is week 23 instead of 21.',
+  'H needs E and F. It starts at the later date, week 32, and finishes at 38 instead of 36.',
+  'I, user training, starts after E, so it moves from weeks 30 to 33 to weeks 32 to 35.',
+  'J needs G, H and I. The latest of those finishes is week 38, so J runs 38 to 40. Forecast go-live is week 40, two weeks later than the baseline. That variance comes from C’s one-week overrun and E’s slow progress. G’s lateness is absorbed by its slack. The PM should move a developer from F to E, consider testing finished parts of E early, and tell the principal now. Do not re-save the baseline without approval.']},
+
+{type:'myth',title:'Tracking misconception',chap:'S10 · Tracking',cc:'c5',min:0.5,
+ myth:'Update the baseline whenever the plan changes.',
+ fact:'Only re-baseline after an approved decision; update actuals weekly.',
+ say:['If the baseline is changed casually, variance is always zero and the project can never appear late.','Actuals and forecasts change every week; baseline changes only with sponsor approval.','A plan nobody updates for a month always looks on time. Tracking is only as honest as its weekly update rule and task owner.'],
+ script:[
+  'Ask whether the baseline should be re-saved every time a task changes.',
+  'No. If the baseline changes casually, variance is always zero and the plan can never be late. Actuals and forecasts change every week; the baseline changes only after an approved decision.']},
+
+{type:'exam',title:'Exam line · Baseline & tracking',chap:'S10 · Exam-ready answer',cc:'c5',min:0.5,
+ q:'Define a baseline and explain progress tracking.',
+ a:'A **baseline** is a saved copy of the approved project plan (dates, durations and costs) against which performance is measured. During execution, actual start and finish dates and **percent complete** are recorded; the software recalculates forecast dates and shows **variances** from the baseline, often in a tracking Gantt chart. Tracking lets the project manager detect slippage early and take corrective action.',
+ say:['Include what is frozen, which actuals are recorded, how forecasts and variances are calculated, and why tracking matters.'],
+ script:[
+  'Exam question: define a baseline and explain progress tracking. Give students a moment to identify what must be saved.',
+  'The model answer defines the baseline as a saved copy of the approved plan: dates, durations and costs. During execution, actual dates and percent complete are recorded. The software recalculates forecast dates and shows variance in a tracking Gantt so the PM can detect slippage early and take corrective action.']},
+
+{type:'poll',title:'Quick check 1 · PERT',chap:'Check for understanding',cc:'c5',min:1,
+ q:'o = 4, r = 7, p = 16 weeks. What is te?',
+ opts:['7 weeks','8 weeks','9 weeks','27 weeks'],ans:1,
+ why:'(4 + 4×7 + 16) / 6 = 48 / 6 = 8.',
+ say:['Ask students to calculate before revealing.','Correct answer: 8 weeks. Substitute into te = (o + 4r + p) / 6: (4 + 28 + 16) / 6 = 48 / 6 = 8.'],
+ script:[
+  'Ask the class to calculate the expected time: optimistic 4, realistic 7, pessimistic 16. Give them a few seconds before revealing.',
+  'The correct answer is 8 weeks. Four plus four times seven plus sixteen equals 48; divide by six.']},
+
+{type:'poll',title:'Quick check 2 · Backward pass',chap:'Check for understanding',cc:'c5',min:1,
+ q:'LF is the ___ LS of an activity’s successors.',
+ opts:['Largest','Smallest','Average','Sum'],ans:1,
+ why:'The activity must finish in time for its most urgent successor.',
+ say:['Ask students to choose before revealing.','Correct answer: smallest. The backward pass uses MIN because the activity must meet the most urgent successor.'],
+ script:[
+  'Ask: in the backward pass, is LF based on the largest or smallest successor LS? Vote now.',
+  'The correct answer is smallest. The activity must finish in time for its most urgent successor.']},
+
+{type:'poll',title:'Quick check 3 · Software workflow',chap:'Check for understanding',cc:'c5',min:1,
+ q:'When does the critical path appear in PM software?',
+ opts:['After adding resources','After entering durations and task links','After entering costs','After saving baseline'],ans:1,
+ why:'CPM needs durations and dependencies; resources and baseline are later workflow steps.',
+ say:['Ask students to choose before revealing.','Correct answer: after durations and task links are entered. CPM needs activity durations and dependencies; resources, costs and baseline are later steps.'],
+ script:[
+  'Ask: when does the critical path appear in project software? Choose from the four options.',
+  'It appears as soon as durations and task links are entered. CPM needs durations and dependencies; resources, costs and the baseline are not prerequisites for calculating the path.']},
+
+{type:'big',emoji:'💬',min:1,reveal:true,lines:['Why use Gantt + Jira?',{t:'Two-week sprints live inside a 38-week plan.',small:true}],
+ say:['Discussion: Fewa Tech uses ProjectLibre and Jira. Why might a Scrum team still need a Gantt chart?','Jira plans the next two weeks for the team. The principal’s contract needs the whole 38 weeks: milestones, payment instalments, training, go-live dates and activities that cannot slip. Sprints live inside activities E and F of the Gantt.'],
+ script:[
+  'Ask the class: Fewa Tech uses ProjectLibre and Jira. Why might a Scrum team still need a Gantt chart? Give pairs 30 seconds to discuss.',
+  'Jira plans the next two weeks for the team. The principal’s contract needs the whole 38 weeks: milestones, payment instalments, training and go-live dates, and which activities cannot slip. The sprints live inside activities E and F of the Gantt.']},
+
+{type:'big',emoji:'🇳🇵',min:2,reveal:true,lines:['A plan is a professional deliverable.',{t:'Gantt + tracking report = evidence of control.',small:true}],
+ say:['Nepali software houses, banks and INGOs ask for MS Project or ProjectLibre plans in proposals and progress reports.','Lab 1 creates a portfolio piece: a resource-loaded, baselined plan. A printed Gantt and tracking report show an interviewer that the student can schedule and control a project.'],
+ script:[
+  'This is not just a classroom exercise. Nepali software houses, banks and INGOs ask for MS Project or ProjectLibre plans in proposals and progress reports.',
+  'Lab 1 gives you a portfolio piece: a real, resource-loaded, baselined plan. Taking a printed Gantt and tracking report to an interview demonstrates that you can schedule and control a project.']},
+
+{type:'timer',secs:120,label:'Pair task · choose a Model College project',min:2,
+ task:[{e:'🏫',t:'Choose: sports week, library automation or biometric attendance.'},{e:'🧱',t:'Name the first three WBS work packages.'},{e:'🔗',t:'Suggest one dependency and one possible risk.'}],
+ say:['Students choose a small Model College project: annual sports week, library automation or biometric attendance module.','They will create a WBS with 8–12 work packages, PERT estimates (o/r/p) and predecessors.','In ProjectLibre they enter durations and links, assign 3–5 resources, level over-allocation and save a baseline.','Submission: WBS, PERT table, Gantt and network screenshots, critical path and duration, and one what-if answer. A good submission has matching hand/software critical paths, an owner for every work package, and uses delay = slip − slack.'],
+ script:[
+  'Work in pairs for two minutes. Choose one small Model College project: annual sports week, library automation or biometric attendance module. Name the first three work packages, then identify one dependency and one possible risk.']},
+
+{type:'big',emoji:'🧭',min:0.5,reveal:true,lines:['The software calculates.',{t:'The PM owns the logic, people and decisions.',small:true}],
+ say:['PM software computes dates, slack and critical path from the tasks, durations and links entered by the PM.','The workflow is calendar → tasks/WBS → durations → links → resources → baseline → track → report.','Resources reveal over-allocation; level with slack first. Baseline versus actual shows variance early enough to act.','Next: Unit 4 — Planning: identifying and selecting projects, feasibility (is NPR 28 lakh worth it?) and the baseline project plan. The official syllabus has no Unit 3, so Unit 4 follows Unit 2 directly.'],
+ script:[
+  'The software calculates: dates, slack and the critical path, from the tasks, durations and links we enter. Remember the workflow: calendar, tasks and WBS, durations, links, resources, baseline, tracking and reporting.',
+  'But the project manager owns the logic, the people and the decisions. The tool cannot rescue wrong links; resource assignments reveal over-allocation, and you level with slack first; baseline versus actual reveals variance early enough to act. Next is Unit 4, Planning: selecting projects, feasibility, including whether NPR 28 lakh is worth it, and the baseline project plan. The syllabus has no Unit 3, so Unit 4 follows directly.']}
+]};
+</script>
+<script>/* IT 242 interactive teaching deck — engine.
+   Keys: → / Space / PageDown / click = next step · ← / PageUp = back · T = teacher panel ·
+   G = overview · F = fullscreen · A = autoplay a scene · Home/End.  ?cues = printable teacher cue sheet. */
+(function(){
+const COL={navy:'#0C2B4A',blue:'#185FA5',teal:'#0F6E56',amber:'#854F0B',coral:'#993C1D',grey:'#55606B',
+  green:'#1E8E3E',red:'#C62828',gold:'#F4B400',purple:'#5B3FA0'};
+window.COL=COL;
+const D=window.DECK, S=D.slides;
+const $=(s,r=document)=>r.querySelector(s);
+const h=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+// tiny markup: **bold**  `code`  ~~strike~~
+const md=s=>String(s==null?'':s)
+  .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/~~(.+?)~~/g,'<s>$1</s>')
+  .replace(/\n/g,'<br>');
+
+/* ---------------- stick figure ---------------- */
+const POSE={
+  stand:  {L:[[-18,-92],[-24,-66]], R:[[18,-92],[24,-66]]},
+  wave:   {L:[[-18,-92],[-24,-66]], R:[[28,-132],[36,-166]], wave:1},
+  up:     {L:[[-26,-140],[-36,-172]], R:[[26,-140],[36,-172]]},
+  point:  {L:[[-18,-92],[-24,-66]], R:[[34,-118],[68,-124]]},
+  pointL: {L:[[-34,-118],[-68,-124]], R:[[18,-92],[24,-66]]},
+  shrug:  {L:[[-30,-104],[-44,-130]], R:[[30,-104],[44,-130]]},
+  facepalm:{L:[[-18,-92],[-24,-66]], R:[[30,-106],[12,-150]]},
+  think:  {L:[[-18,-92],[-24,-66]], R:[[28,-98],[8,-136]]},
+  type:   {L:[[-4,-88],[34,-86]], R:[[14,-88],[50,-84]]},
+  hold:   {L:[[-4,-92],[34,-104]], R:[[12,-92],[44,-108]], hand:[44,-112]},
+  hands:  {L:[[-30,-100],[-50,-108]], R:[[30,-100],[50,-108]]}, // explaining, palms out
+  sit:    {L:[[-4,-88],[34,-86]], R:[[14,-88],[50,-84]], sit:1}
+};
+const MOUTH={
+  happy:'<path d="M-9,-146 Q0,-136 9,-146" />',
+  big:'<path d="M-10,-147 Q0,-132 10,-147 Z" fill="#fff"/>',
+  sad:'<path d="M-9,-139 Q0,-149 9,-139" />',
+  neutral:'<path d="M-8,-143 L8,-143" />',
+  shocked:'<circle cx="0" cy="-141" r="5" fill="#fff"/>',
+  angry:'<path d="M-9,-139 Q0,-147 9,-139" /><path d="M-13,-165 L-3,-160 M13,-165 L3,-160" />',
+  confused:'<path d="M-9,-143 Q-4,-148 0,-143 Q4,-138 9,-143" />',
+  worried:'<path d="M-9,-140 Q0,-146 9,-140" /><path d="M-12,-161 L-3,-165 M12,-161 L3,-165" />'
+};
+const MOOD_ALIAS={think:'neutral',thinking:'neutral',curious:'neutral',calm:'neutral',smile:'happy',smiling:'happy',
+  excited:'big',joy:'big',laugh:'big',surprised:'shocked',scared:'worried',nervous:'worried',upset:'sad',mad:'angry',puzzled:'confused'};
+const POSE_ALIAS={thinking:'think',celebrate:'up',explain:'hands',typing:'type',holding:'hold',sitting:'sit',standing:'stand',waving:'wave',pointing:'point'};
+function figSVG(a){
+  const c=a.color||COL.navy, s=a.scale||1.25, p=POSE[POSE_ALIAS[a.pose]||a.pose||'stand']||POSE.stand;
+  let m=MOOD_ALIAS[a.mood]||a.mood||'happy'; if(!MOUTH[m])m='happy';
+  const arm=(pts,cls)=>`<polyline class="${cls||''}" points="0,-115 ${pts.map(q=>q.join(',')).join(' ')}" />`;
+  let legs=p.sit?'<polyline points="0,-60 30,-58 30,-8"/><polyline points="0,-60 22,-60 22,-8"/>'
+                :'<line x1="0" y1="-60" x2="-20" y2="0"/><line x1="0" y1="-60" x2="20" y2="0"/>';
+  let acc='';
+  if(a.acc==='tie')acc=`<path d="M0,-128 L-6,-112 L0,-92 L6,-112 Z" fill="${COL.coral}" stroke="none"/>`;
+  if(a.acc==='glasses')acc='<circle cx="-7" cy="-155" r="6" fill="none" stroke-width="3"/><circle cx="7" cy="-155" r="6" fill="none" stroke-width="3"/><line x1="-1" y1="-155" x2="1" y2="-155" stroke-width="3"/>';
+  if(a.acc==='cap')acc=`<path d="M-21,-163 Q0,-188 21,-163 Z" fill="${c}" stroke="none"/><rect x="-4" y="-168" width="34" height="6" rx="3" fill="${c}" stroke="none"/>`;
+  if(a.acc==='bun')acc=`<circle cx="0" cy="-176" r="9" fill="${c}" stroke="none"/>`;
+  const eyes=(m==='shocked')?'<circle cx="-7" cy="-156" r="3.6" fill="'+c+'"/><circle cx="7" cy="-156" r="3.6" fill="'+c+'"/>'
+     :'<circle cx="-7" cy="-155" r="2.8" fill="'+c+'"/><circle cx="7" cy="-155" r="2.8" fill="'+c+'"/>';
+  const sweat=a.sweat?'<path d="M26,-170 q6,10 0,14 q-6,-4 0,-14 Z" fill="#5fb0ff" stroke="none"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></path>':'';
+  const q=m==='confused'?`<text x="18" y="-178" font-size="30" font-weight="900" fill="${c}" stroke="none">?</text>`:'';
+  const hold=a.hold?`<text x="${(p.hand||[44,-112])[0]}" y="${(p.hand||[44,-112])[1]}" font-size="40" text-anchor="middle" stroke="none">${a.hold}</text>`:'';
+  return `<svg viewBox="-75 -205 150 212" width="${150*s}" height="${212*s}" style="overflow:visible">
+   <g fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="-152" r="21" fill="#fff"/>${acc}${eyes}
+    <g stroke-width="4">${MOUTH[m]||MOUTH.happy}</g>${q}
+    <line x1="0" y1="-131" x2="0" y2="-60"/>${legs}
+    ${arm(p.L)}${arm(p.R,p.wave?'wave-arm':'')}${sweat}
+   </g>${hold}</svg>`;
+}
+window.figSVG=figSVG;
+
+/* ---------------- slide types ---------------- */
+const T={};
+function header(el,d){
+  if(!d.title)return;
+  const hd=h('div','hdr');
+  if(d.chap)hd.appendChild(h('span','chip '+(d.cc||'c1'),md(d.chap)));
+  hd.appendChild(h('h2',null,md(d.title)));el.appendChild(hd);
+}
+const vis=(e,on)=>{e.classList.toggle('hide',!on);e.classList.toggle('show',on);};
+
+T.title={n:()=>1,build(el,d){el.classList.add('dark');
+  const w=h('div','title-wrap');w.appendChild(h('div','kicker',md(d.kicker)));w.appendChild(h('div','ttl',md(d.title)));
+  if(d.sub)w.appendChild(h('div','sub',md(d.sub)));el.appendChild(w);
+  if(d.emoji)el.appendChild(h('div','bigemoji pop',d.emoji));return()=>{};}};
+
+T.big={n:d=>d.reveal?d.lines.length:1,build(el,d){if(d.dark!==false)el.classList.add('dark');header(el,d);
+  const w=h('div','big');if(d.emoji)w.appendChild(h('div','em pop',d.emoji));
+  const ls=d.lines.map(l=>{const o=typeof l==='string'?{t:l}:l;const e=h('div','ln'+(o.small?' small':''),md(o.t));w.appendChild(e);return e;});
+  el.appendChild(w);
+  return st=>ls.forEach((e,i)=>vis(e,!d.reveal||i<=st));}};
+
+T.reveal={n:d=>d.items.length+1+(d.punch?1:0),build(el,d){header(el,d);
+  const b=h('div','body');if(d.q)b.appendChild(h('div','q',md(d.q)));
+  const g=h('div','grid'+(d.cols?' cols':''));g.style.gridTemplateColumns=`repeat(${d.cols||1},1fr)`;
+  const its=d.items.map(it=>{const e=h('div','item');if(it.c)e.style.borderColor=it.c;
+    e.innerHTML=(it.e?`<div class="e">${it.e}</div>`:'')+`<div><div class="t">${md(it.t)}</div>${it.s?`<div class="s">${md(it.s)}</div>`:''}</div>`;
+    g.appendChild(e);return e;});
+  b.appendChild(g);let p=null;if(d.punch){p=h('div','punch',md(d.punch));b.appendChild(p);}el.appendChild(b);
+  return st=>{its.forEach((e,i)=>vis(e,i<st));if(p)vis(p,st>d.items.length);};}};
+
+T.cards={n:d=>d.cards.length+1+(d.punch?1:0),build(el,d){header(el,d);
+  const b=h('div','body');const g=h('div','cards');const cols=d.cols||4;
+  g.style.gridTemplateColumns=`repeat(${cols},1fr)`;g.style.height=d.punch?'calc(100% - 120px)':'100%';
+  const cs=d.cards.map((c,i)=>{const e=h('div','card no-adv');
+    e.innerHTML=`<div class="in"><div class="f">${c.e?`<div class="e">${c.e}</div>`:''}<div class="t">${md(c.f)}</div><div class="hint">guess, then tap</div></div>
+      <div class="b" ${c.bc?`style="background:${c.bc}"`:''}><div class="s" style="margin:0 0 10px;font-weight:800;opacity:.75">${c.e||''} ${md(c.f)}</div><div class="t">${md(c.b)}</div>${c.s?`<div class="s">${md(c.s)}</div>`:''}</div></div>`;
+    e.onclick=ev=>{ev.stopPropagation();e.classList.toggle('flip');};g.appendChild(e);return e;});
+  b.appendChild(g);let p=null;if(d.punch){p=h('div','punch',md(d.punch));p.style.marginTop='24px';b.appendChild(p);}el.appendChild(b);
+  return st=>{cs.forEach((e,i)=>e.classList.toggle('flip',i<st));if(p)vis(p,st>d.cards.length);};}};
+
+T.sort={n:d=>2*d.items.length+1,build(el,d){header(el,d);
+  const b=h('div','body');const w=h('div','sortwrap');
+  const prompt=h('div','q',md(d.q||'Shout the answer, then reveal →'));prompt.style.textAlign='center';prompt.style.marginTop='6px';
+  const ctr=h('div','center-item');const bins=h('div','bins');const bm={};
+  d.bins.forEach(x=>{const e=h('div','bin');e.style.borderColor=x.c;e.style.background=x.c+'12';
+    e.appendChild(h('h3',null,md(x.t))).style.color=x.c;bins.appendChild(e);bm[x.id]=e;});
+  const chips=d.items.map(it=>{const c=h('div','chipitem',md(it.t)+(it.w?`<span class="w">${md(it.w)}</span>`:''));c.style.borderLeft='8px solid '+d.bins.find(x=>x.id===it.bin).c;return c;});
+  w.appendChild(prompt);w.appendChild(ctr);w.appendChild(bins);b.appendChild(w);el.appendChild(b);
+  return st=>{const k=Math.ceil(st/2)-1, inCenter=st%2===1;
+    chips.forEach((c,i)=>{if(i<k||(i===k&&!inCenter)){if(c.parentNode!==bm[d.items[i].bin]){bm[d.items[i].bin].appendChild(c);c.classList.add('pop');}}else c.remove();});
+    if(inCenter){ctr.style.display='';ctr.innerHTML=md(d.items[k].t)+'<span class="qm">'+md(d.ask||'Which one? 🤔')+'</span>';ctr.classList.remove('pop');void ctr.offsetWidth;ctr.classList.add('pop');}
+    else ctr.style.display='none';
+    prompt.style.visibility=st===0?'visible':'hidden';};}};
+
+T.poll={n:()=>2,build(el,d){header(el,d);
+  const b=h('div','body');b.appendChild(h('div','q',md(d.q)));const g=h('div','opts');
+  const os=d.opts.map((o,i)=>{const e=h('div','opt no-adv',`<span class="L">${'ABCD'[i]}</span><span>${md(o)}</span><span class="cnt"></span>`);
+    let n=0;e.onclick=ev=>{ev.stopPropagation();n+=ev.shiftKey?-1:1;if(n<0)n=0;e.querySelector('.cnt').textContent=n?('✋'+n):'';};
+    g.appendChild(e);return e;});
+  b.appendChild(g);const why=h('div','why',md('✅ '+d.why));b.appendChild(why);el.appendChild(b);
+  b.appendChild(h('div','tnote','Tap an option to count raised hands (Shift-tap to subtract) · → reveals the answer')).style.fontSize='22px';
+  return (st,fw)=>{os.forEach((e,i)=>{e.classList.toggle('right',st>0&&i===d.ans);e.classList.toggle('wrong',st>0&&i!==d.ans);});
+    vis(why,st>0);if(st>0&&fw)confetti(el);};}};
+
+T.tally={n:()=>1,build(el,d){header(el,d);
+  const b=h('div','body');if(d.q)b.appendChild(h('div','q',md(d.q)));const w=h('div','tally');const cnt=d.opts.map(()=>0);
+  const bars=d.opts.map((o,i)=>{const e=h('div','bar no-adv',`<div class="lab"><span>${o.e||''}</span><span>${md(o.t)}</span></div><div class="track"><div class="fill"></div></div><div class="n">0</div>`);
+    e.onclick=ev=>{ev.stopPropagation();cnt[i]=Math.max(0,cnt[i]+(ev.shiftKey?-1:1));upd();};w.appendChild(e);return e;});
+  function upd(){const mx=Math.max(5,...cnt);bars.forEach((e,i)=>{e.querySelector('.fill').style.width=(100*cnt[i]/mx)+'%';e.querySelector('.n').textContent=cnt[i];});}
+  b.appendChild(w);b.appendChild(h('div','tnote','Ask for hands, tap a bar once per hand (Shift-tap to undo).'));el.appendChild(b);return()=>{};}};
+
+T.timer={n:()=>1,build(el,d){header(el,d);
+  const b=h('div','body');const task=h('div','task');
+  d.task.forEach((t,i)=>{const e=h('div','item');e.innerHTML=`<div class="e">${t.e||(i+1)+'.'}</div><div class="t">${md(t.t||t)}</div>`;task.appendChild(e);});
+  b.appendChild(task);const tm=h('div','timer no-adv');let left=d.secs,iv=null;
+  const fmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+  tm.innerHTML=`<div class="tt">${fmt(left)}</div><div class="tl">${md(d.label||'tap to start / pause')}</div>`;
+  tm.onclick=ev=>{ev.stopPropagation();if(iv){clearInterval(iv);iv=null;tm.classList.remove('run');return;}
+    if(left<=0){left=d.secs;tm.classList.remove('done');}
+    tm.classList.add('run');iv=setInterval(()=>{left--;tm.querySelector('.tt').textContent=fmt(Math.max(left,0));
+      if(left<=0){clearInterval(iv);iv=null;tm.classList.remove('run');tm.classList.add('done');beep();}},1000);};
+  b.appendChild(tm);el.appendChild(b);el._cleanup=()=>{if(iv)clearInterval(iv);};return()=>{};}};
+
+T.flow={n:d=>d.steps.length+1+(d.hi!=null?1:0)+(d.note&&d.hi==null?1:0),build(el,d){header(el,d);
+  const b=h('div','body vc');if(d.q)b.appendChild(h('div','q',md(d.q)));const f=h('div','flow');const ss=[],ar=[];
+  d.steps.forEach((s,i)=>{if(i){const a=h('div','farrow','➜');f.appendChild(a);ar.push(a);}
+    const e=h('div','fstep');if(s.c)e.style.borderTopColor=s.c;
+    e.innerHTML=`<div class="e">${s.e||''}</div><div class="t">${md(s.t)}</div>${s.s?`<div class="s">${md(s.s)}</div>`:''}`;f.appendChild(e);ss.push(e);});
+  b.appendChild(f);let lp=null;if(d.loop){lp=h('div','loopback',md(d.loop));b.appendChild(lp);}
+  let nt=null;if(d.note){nt=h('div','note',md(d.note));b.appendChild(nt);}el.appendChild(b);
+  const N=d.steps.length;
+  return st=>{ss.forEach((e,i)=>{vis(e,i<st);e.classList.toggle('hi',d.hi===i&&st>N);e.classList.toggle('dim',d.hi!=null&&d.hi!==i&&st>N);});
+    ar.forEach((a,i)=>vis(a,i+1<st));if(lp)vis(lp,st>=N);if(nt)vis(nt,st>N);};}};
+
+T.orbit={n:d=>d.items.length+(d.groups?1:0)+(d.final?1:0)+1,build(el,d){header(el,d);
+  const b=h('div','body');const o=h('div','orbit');const N=d.items.length,R=d.r||210;
+  o.appendChild(h('div','ocenter',md(d.center)));
+  const ns=d.items.map((it,i)=>{const a=-Math.PI/2+2*Math.PI*i/N;const e=h('div','onode');
+    e.style.left=(Math.cos(a)*R*1.45)+'px';e.style.top=(Math.sin(a)*R)+'px';
+    e.innerHTML=`<div class="e">${it.e}</div><div class="t">${md(it.t)}</div>`;o.appendChild(e);return e;});
+  b.appendChild(o);let lg=null,fn=null;
+  if(d.groups){lg=h('div','legend');Object.values(d.groups).forEach(g=>lg.appendChild(h('span',null,`<i style="background:${g.c}"></i>${md(g.t)}`)));b.appendChild(lg);}
+  if(d.final){fn=h('div','final',md(d.final));b.appendChild(fn);}el.appendChild(b);
+  return st=>{const grp=d.groups&&st>N;ns.forEach((e,i)=>{vis(e,i<st);e.style.borderColor=grp?d.groups[d.items[i].g].c:'var(--blue)';
+      e.style.background=grp?d.groups[d.items[i].g].c+'18':'#fff';});
+    if(lg)vis(lg,grp);if(fn)vis(fn,st>N+(d.groups?1:0));};}};
+
+T.myth={n:()=>2,build(el,d){header(el,d);
+  const w=h('div','myth');const m=h('div','mcard m',`<span class="tag">❌ MYTH</span>“${md(d.myth)}”`);
+  const st=h('div','stamp','BUSTED');m.appendChild(st);const f=h('div','mcard f',`<span class="tag">✅ FACT</span>${md(d.fact)}`);
+  w.appendChild(m);w.appendChild(f);el.appendChild(w);
+  return s=>{vis(st,s>0);vis(f,s>0);};}};
+
+T.exam={n:()=>2,build(el,d){header(el,d);
+  const w=h('div','exam');w.appendChild(h('div',null,'<span class="badge">📝 WRITE THIS IN THE EXAM</span>'));
+  w.appendChild(h('div','eq',md(d.q)));const a=h('div','ea',md(d.a));w.appendChild(a);el.appendChild(w);
+  return s=>vis(a,s>0);}};
+
+T.table={n:d=>d.rows.length+1,build(el,d){header(el,d);
+  const b=h('div','body');if(d.q)b.appendChild(h('div','q',md(d.q)));const t=h('table','t');
+  t.innerHTML='<tr>'+d.head.map(x=>`<th>${md(x)}</th>`).join('')+'</tr>';
+  const rs=d.rows.map(r=>{const tr=h('tr');tr.innerHTML=r.map(x=>`<td>${md(x)}</td>`).join('');t.appendChild(tr);return tr;});
+  b.appendChild(t);el.appendChild(b);return st=>rs.forEach((r,i)=>vis(r,i<st));}};
+
+T.image={n:d=>(d.points||[]).length+1,build(el,d){header(el,d);
+  const b=h('div','body imgwrap'+(d.points&&d.points.length?' side':''));const fg=h('figure','img');
+  fg.innerHTML=`<img src="${d.src}" alt="">`+(d.cap?`<figcaption>${md(d.cap)}</figcaption>`:'');b.appendChild(fg);
+  const ps=(d.points||[]).map((x,i)=>{const e=h('div','item',`<div class="e" style="font-size:40px">${i+1}</div><div class="t" style="font-size:30px">${md(x)}</div>`);return e;});
+  if(ps.length){const c=h('div','pts');ps.forEach(e=>c.appendChild(e));b.appendChild(c);}el.appendChild(b);
+  return st=>ps.forEach((e,i)=>vis(e,i<st));}};
+
+/* ---------- animated diagrams: cycle (ring of phases) and diagram (boxes + arrows) ---------- */
+let uid=0;const PAL=['#185FA5','#0F6E56','#854F0B','#993C1D','#0C2B4A','#5B3FA0'];
+function markers(id,cols){return '<defs>'+[...new Set(cols)].map(c=>`<marker id="${id}${c.slice(1)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')+'</defs>';}
+function drawIn(p){try{const L=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+  p.getBoundingClientRect();p.style.transition='stroke-dashoffset .9s ease, opacity .2s';p.style.strokeDashoffset=0;
+  setTimeout(()=>{p.style.strokeDasharray='';p.style.strokeDashoffset='';},1000);}catch(e){}}
+function nodeHTML(n,c){const sh=n.shape||'box';
+  const inner=(sh==='person'?figSVG({color:c,mood:n.mood||'happy',pose:n.pose||'stand',acc:n.acc,scale:.55}):'')+
+    `<div class="t">${md(n.t||'')}</div>${n.s?`<div class="s">${md(n.s)}</div>`:''}`;
+  const st=`left:${n.x-n.w/2}px;top:${n.y-n.h/2}px;width:${n.w}px;height:${n.h}px;`+
+    (['store','ext'].includes(sh)?`border-color:${c};`:`background:${c};`)+(n.fs?`font-size:${n.fs}px;`:'');
+  return `<div class="dnode ${sh}" data-id="${n.id||''}" style="${st}">${inner}</div>`;}
+
+T.cycle={n:d=>d.items.length+2,build(el,d){header(el,d);
+  const b=h('div','body');if(d.q)b.appendChild(h('div','q',md(d.q)));const wrap=h('div','dgwrap');b.appendChild(wrap);
+  const W=1480,H=700,N=d.items.length,id='cy'+(uid++),ac=d.ac||'#55606B';
+  const cx=W/2,cy=d.q?410:350,rx=d.rx||(N>4?560:500),ry=d.ry||(d.q?205:250),bw=d.w||(N>5?250:290),bh=d.h||(N>5?110:125);
+  const ang=i=>(-90+360*i/N)*Math.PI/180,P=a=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)],gap=d.gap||(N>4?0.3:0.36);
+  let svg=`<svg class="dg" viewBox="0 0 ${W} ${H}">${markers(id,[ac])}`;
+  for(let i=0;i<N;i++){if(d.open&&i===N-1)break;const [x1,y1]=P(ang(i)+gap),[x2,y2]=P(ang(i+1)-gap);
+    svg+=`<path class="arc" d="M${x1},${y1} A${rx},${ry} 0 0 1 ${x2},${y2}" fill="none" stroke="${ac}" stroke-width="6" marker-end="url(#${id}${ac.slice(1)})"/>`;}
+  svg+=`<path id="${id}p" d="M${cx},${cy-ry} A${rx},${ry} 0 1 1 ${cx-0.01},${cy-ry}" fill="none" stroke="none"/>`;
+  if(!d.open)svg+=`<circle class="dot" r="14" fill="${COL.gold}" stroke="#fff" stroke-width="3"><animateMotion dur="${d.dur||7}s" repeatCount="indefinite"><mpath href="#${id}p"/></animateMotion></circle>`;
+  wrap.innerHTML=svg+'</svg>';
+  d.items.forEach((it,i)=>{const [x,y]=P(ang(i));wrap.insertAdjacentHTML('beforeend',nodeHTML(Object.assign({x,y,w:bw,h:bh},it),it.c||PAL[i%PAL.length]));});
+  let ctr=null;if(d.center){ctr=h('div','dcenter',md(d.center));ctr.style.left=cx+'px';ctr.style.top=cy+'px';wrap.appendChild(ctr);}
+  el.appendChild(b);const ns=[...wrap.querySelectorAll('.dnode')],arcs=[...wrap.querySelectorAll('.arc')],dot=wrap.querySelector('.dot');
+  return (st,fw)=>{ns.forEach((e,i)=>{vis(e,i<st);e.classList.toggle('now',i===st-1&&st<=N);});
+    arcs.forEach((a,i)=>{const on=i+1<st;if(on&&!a.classList.contains('on')&&fw)drawIn(a);a.classList.toggle('on',on);});
+    if(dot)dot.classList.toggle('on',st>N);if(ctr)vis(ctr,st>N);};}};
+
+T.diagram={n:d=>(d.steps?d.steps.length:d.nodes.length)+(d.note?1:0),build(el,d){header(el,d);
+  const b=h('div','body');const wrap=h('div','dgwrap');b.appendChild(wrap);const W=1480,H=700,id='dg'+(uid++);
+  const N={};d.nodes.forEach((n,i)=>N[n.id]=Object.assign({w:260,h:110,shape:'box',_c:n.c||PAL[i%PAL.length]},n));
+  const steps=d.steps||d.nodes.map(n=>[n.id]);const listed=new Set(steps.flat());
+  const clip=(n,tx,ty)=>{const dx=tx-n.x,dy=ty-n.y;if(!dx&&!dy)return[n.x,n.y];
+    if(n.shape==='circle'){const r=Math.min(n.w,n.h)/2,L=Math.hypot(dx,dy);return[n.x+dx/L*r,n.y+dy/L*r];}
+    const t=Math.min((n.w/2+4)/Math.abs(dx||1e-9),(n.h/2+4)/Math.abs(dy||1e-9));return[n.x+dx*t,n.y+dy*t];};
+  const cols=(d.edges||[]).map(e=>e.c||'#55606B');let svg=`<svg class="dg" viewBox="0 0 ${W} ${H}">${markers(id,cols.length?cols:['#55606B'])}`;
+  const E=(d.edges||[]).map((e,k)=>{const a=N[e.f],z=N[e.t];if(!a||!z)return null;const eid=e.id||(e.f+'>'+e.t),c=e.c||'#55606B';
+    const mx=(a.x+z.x)/2,my=(a.y+z.y)/2,dx=z.x-a.x,dy=z.y-a.y,L=Math.hypot(dx,dy)||1,cv=e.curve||0,qx=mx-dy/L*cv,qy=my+dx/L*cv;
+    const [x1,y1]=clip(a,cv?qx:z.x,cv?qy:z.y),[x2,y2]=clip(z,cv?qx:a.x,cv?qy:a.y);
+    const pd=cv?`M${x1},${y1} Q${qx},${qy} ${x2},${y2}`:`M${x1},${y1} L${x2},${y2}`,mk=`url(#${id}${c.slice(1)})`;
+    svg+=`<path id="${id}e${k}" class="edge" d="${pd}" fill="none" stroke="${c}" stroke-width="5" ${e.dash?'stroke-dasharray="12 10"':''} marker-end="${mk}" ${e.both?`marker-start="${mk}"`:''}/>`;
+    if(e.flow!==false&&!e.dash)svg+=`<circle class="dot" r="9" fill="${COL.gold}" stroke="#fff" stroke-width="2"><animateMotion dur="${Math.max(1.4,L/240).toFixed(1)}s" repeatCount="indefinite"><mpath href="#${id}e${k}"/></animateMotion></circle>`;
+    const nx=cv?-dy/L*Math.sign(cv):0,ny=cv?dx/L*Math.sign(cv):0;return {eid,e,k,lx:(cv?(mx+qx)/2:mx)+nx*18,ly:(cv?(my+qy)/2:my)+ny*18,side:nx<-0.35?'L':nx>0.35?'R':''};}).filter(Boolean);
+  wrap.innerHTML=svg+'</svg>';
+  d.nodes.forEach(n=>wrap.insertAdjacentHTML('beforeend',nodeHTML(N[n.id],N[n.id]._c)));
+  E.forEach(x=>{if(x.e.label){const l=h('div','elabel'+(x.side?' '+x.side:''),md(x.e.label));l.style.left=x.lx+'px';l.style.top=x.ly+'px';l.dataset.id=x.eid;wrap.appendChild(l);}});
+  let nt=null;if(d.note){nt=h('div','punch',md(d.note));nt.style.cssText+='position:absolute;left:0;right:0;bottom:0;margin:0';wrap.appendChild(nt);}
+  el.appendChild(b);const paths=[...wrap.querySelectorAll('.edge')],dots=[...wrap.querySelectorAll('.dot')];
+  return (st,fw)=>{const k=Math.min(st,steps.length-1),shown=new Set(steps.slice(0,k+1).flat()),now=new Set(steps[k]||[]);
+    wrap.querySelectorAll('.dnode').forEach(e=>{vis(e,shown.has(e.dataset.id));e.classList.toggle('now',now.has(e.dataset.id)&&st<steps.length);});
+    E.forEach((x,i)=>{const on=listed.has(x.eid)?shown.has(x.eid):(shown.has(x.e.f)&&shown.has(x.e.t));const p=wrap.querySelector('#'+id+'e'+x.k);
+      if(on&&!p.classList.contains('on')&&fw&&!x.e.dash)drawIn(p);p.classList.toggle('on',on);
+      const dt=p.nextElementSibling;if(dt&&dt.classList.contains('dot'))dt.classList.toggle('on',on);
+      const l=wrap.querySelector(`.elabel[data-id="${x.eid}"]`);if(l)vis(l,on);});
+    if(nt)vis(nt,st>=steps.length);};}};
+
+/* scene: actors + beats. Each beat clears speech bubbles, then applies its actions.
+   actions: ['say',id,text] ['think',id,text] ['mood',id,m] ['pose',id,p] ['move',id,x,y] ['show',id] ['hide',id]
+            ['hold',id,emoji] ['sweat',id,bool] ['fx',id,'shake|bounce|pulse|spin'] ['label',id,text] ['emo',id,emoji] */
+T.scene={n:d=>d.beats.length,build(el,d){header(el,d);
+  const sc=h('div','scene');if(d.bg)sc.style.background=d.bg;const cap=h('div','caption');el.appendChild(sc);el.appendChild(cap);
+  const nodes={};
+  Object.entries(d.actors).forEach(([id,a])=>{const e=h('div','actor');sc.appendChild(e);nodes[id]=e;});
+  function stateAt(k){const st={};Object.entries(d.actors).forEach(([id,a])=>st[id]=Object.assign({hidden:false},a,{bub:null}));
+    for(let i=0;i<=k;i++){Object.values(st).forEach(a=>a.bub=null);(d.beats[i].do||[]).forEach(ac=>{const [op,id,v,w]=ac,a=st[id];if(!a)return;
+      if(op==='say')a.bub={t:v,k:'say'};else if(op==='think')a.bub={t:v,k:'think'};else if(op==='mood')a.mood=v;else if(op==='pose')a.pose=v;
+      else if(op==='move'){a.x=v;if(w!=null)a.y=w;}else if(op==='show')a.hidden=false;else if(op==='hide')a.hidden=true;
+      else if(op==='hold')a.hold=v;else if(op==='sweat')a.sweat=v;else if(op==='label')a.label=v;else if(op==='emo')a.e=v;});}
+    return st;}
+  function render(k,fw){const st=stateAt(k);
+    Object.entries(st).forEach(([id,a])=>{const e=nodes[id];
+      const inner=(a.kind==='emoji')?`<div class="emo" style="font-size:${a.size||110}px">${a.e}</div>`
+        :(a.kind==='text')?`<div class="emo" style="font-size:${a.size||40}px;font-weight:800;color:${a.color||COL.navy};white-space:nowrap">${md(a.e)}</div>`
+        :figSVG(a);
+      const key=inner+'|'+(a.label||'');
+      if(e._key!==key){e.innerHTML=inner+(a.label?`<div class="lbl">${md(a.label)}</div>`:'');e._key=key;}
+      e.querySelectorAll('.bubble').forEach(x=>x.remove());
+      if(a.bub){const bb=h('div','bubble'+(a.bub.k==='think'?' think':'')+(a.x>1000?' r':''),md(a.bub.t));
+        if(a.bubSize)bb.style.fontSize=a.bubSize+'px';e.appendChild(bb);}
+      e.classList.toggle('gone',!!a.hidden);e.classList.toggle('txt',a.kind==='text');
+      // position: x = centre, y = feet
+      e.style.left=a.x+'px';e.style.top=a.y+'px';
+    });
+    const bt=d.beats[k];cap.innerHTML=bt.cap?`<span>${md(bt.cap)}</span>`:'';cap.style.display=bt.cap?'flex':'none';const L=(bt.cap||'').length;cap.classList.toggle('long',L>60&&L<=95);cap.classList.toggle('xlong',L>95);
+    if(fw)(bt.do||[]).forEach(ac=>{if(ac[0]==='fx'){const e=nodes[ac[1]];const cl='fx-'+ac[2];e.classList.remove(cl);void e.offsetWidth;e.classList.add(cl);
+      setTimeout(()=>e.classList.remove(cl),2200);}});
+  }
+  // first paint without transition
+  Object.values(nodes).forEach(e=>e.style.transition='none');render(0,false);
+  setTimeout(()=>Object.values(nodes).forEach(e=>e.style.transition=''),60);
+  return (st,fw)=>render(st,fw);}};
+
+/* ---------------- effects ---------------- */
+function confetti(el){const cs=[COL.gold,COL.blue,COL.teal,COL.coral,'#7cc4ff'];
+  for(let i=0;i<60;i++){const c=h('div','confetti');c.style.left=Math.random()*1600+'px';c.style.background=cs[i%5];
+    c.style.animationDelay=(Math.random()*.6)+'s';el.appendChild(c);setTimeout(()=>c.remove(),2600);}}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator();
+  const g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start(a.currentTime+t);o.stop(a.currentTime+t+.22);});}catch(e){}}
+
+const scriptAt=(d,st)=>{const x=d.script;if(!x)return '';if(Array.isArray(x))return x[Math.min(st,x.length-1)]&&st<x.length?x[st]:'';return st===0?x:'';};
+/* when a slide has no written script, build a cue from the slide content itself */
+const plain=x=>String(x==null?'':x).replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/\*\*/g,'').trim();
+function autoScript(d,st){const P=plain,sub=(t,x)=>P(t)+(x?' — '+P(x):'');try{switch(d.type){
+  case 'title':return `Introduce the session: ${P(d.title)}. ${P(d.sub)}`;
+  case 'big':{const l=d.reveal?d.lines[st]:d.lines.map(x=>x.t||x).join(' ');return `Say it slowly and pause: “${P(l&&(l.t||l))}”`;}
+  case 'scene':{const b=d.beats[st];const said=(b.do||[]).filter(x=>x[0]==='say'||x[0]==='think').map(x=>`${P((d.actors[x[1]]||{}).label||x[1])}: “${P(x[2])}”`);
+    return `Tell the story: ${P(b.cap)}${said.length?' — '+said.join(' · '):''}`+(st===d.beats.length-1?' → Ask the class: what went wrong / what is the lesson?':'');}
+  case 'reveal':{const N=d.items.length;if(st===0)return d.q?`Ask the class: ${P(d.q)} — take 2–3 answers, then reveal.`:`Introduce: ${P(d.title)}.`;
+    if(st<=N){const it=d.items[st-1];return `Reveal and explain: ${sub(it.t,it.s)}.`;}return `Land the key line: ${P(d.punch)}`;}
+  case 'cards':{const N=d.cards.length;if(st===0)return 'Students guess each card before you flip it (tap a card, or click to flip in order).';
+    if(st<=N){const c=d.cards[st-1];return `Ask: “${P(c.f)}?” → Flip: ${sub(c.b,c.s)}.`;}return `Land the key line: ${P(d.punch)}`;}
+  case 'sort':{if(st===0)return `Explain the game: ${P(d.q||'class shouts the answer, then I reveal')}. Bins: ${d.bins.map(b=>P(b.t)).join(' / ')}.`;
+    const it=d.items[Math.ceil(st/2)-1];return st%2?`Ask: “${P(it.t)}” — ${P(d.ask||'which bin?')} Let them shout.`
+      :`Answer: ${P(d.bins.find(b=>b.id===it.bin).t)}${it.w?' — '+P(it.w):''}. Explain why in one sentence.`;}
+  case 'poll':return st===0?`Read the question: ${P(d.q)} — hands up for A, B, C, D (tap to count).`:`Answer: ${'ABCD'[d.ans]} — ${P(d.opts[d.ans])}. Why: ${P(d.why)}`;
+  case 'tally':return `Ask: ${P(d.q||d.title)} — hands up for each, tap once per hand. Ask 1–2 students to tell their story.`;
+  case 'timer':return `Give the task (${Math.round(d.secs/60)} min): ${d.task.map(t=>P(t.t||t)).join(' · ')} — tap the timer to start; walk around; then take 3 answers.`;
+  case 'flow':{const N=d.steps.length;if(st===0)return `Introduce the sequence: ${P(d.title)}.`;if(st<=N){const x=d.steps[st-1];return `Step ${st}: ${sub(x.t,x.s)}.`;}
+    return d.hi!=null?`Point to “${P(d.steps[d.hi].t)}”. ${P(d.note)}`:`Land it: ${P(d.note)}`;}
+  case 'orbit':{const N=d.items.length;if(st===0)return `Centre: ${P(d.center)} — let's add its parts one by one.`;if(st<=N)return `Add: ${P(d.items[st-1].t)} — give one Model College example.`;
+    if(d.groups&&st===N+1)return `Group them: ${Object.values(d.groups).map(g=>P(g.t)).join(' vs ')}.`;return `Land it: ${P(d.final)}`;}
+  case 'cycle':{const N=d.items.length;if(st===0)return `Introduce the cycle: ${P(d.title)}.`;if(st<=N){const x=d.items[st-1];return `Phase ${st}: ${sub(x.t,x.s)}.`;}
+    return `Close the loop — it repeats. ${P(d.center)}`;}
+  case 'diagram':{const steps=d.steps||d.nodes.map(n=>[n.id]);if(st>=steps.length)return `Land it: ${P(d.note)}`;
+    const ns=steps[st].map(id=>d.nodes.find(n=>n.id===id)).filter(Boolean),es=(d.edges||[]).filter(e=>steps[st].includes(e.id||(e.f+'>'+e.t))&&e.label);
+    return 'Point to: '+[...ns.map(n=>sub(n.t,n.s)),...es.map(e=>'arrow “'+P(e.label)+'”')].join(' · ');}
+  case 'myth':return st===0?`Ask: who believes this? “${P(d.myth)}” — hands up.`:`Bust it: ${P(d.fact)}`;
+  case 'exam':return st===0?`Ask: how would you answer “${P(d.q)}” in the exam? Give 30 seconds.`:'Reveal the model answer; underline the key words; students copy it.';
+  case 'table':return st===0?`Introduce the table: ${d.head.map(P).join(' · ')}.`:`Row ${st}: ${d.rows[st-1].map(P).join(' — ')}.`;
+  case 'image':return st===0?`Show the picture: ${P(d.cap||d.title)}.`:`Point ${st}: ${P(d.points[st-1])}.`;
+ }}catch(e){}return '';}
+const titleOf=s=>String(s.title||s.q||(s.lines&&(s.lines[0].t||s.lines[0]))||s.type).replace(/<br>/g,' ');
+/* ---------------- cue sheet / teacher script (?cues) ---------------- */
+if(!window.STUDENT&&/[?&]cues/.test(location.search)){document.body.className='cues';
+  let t=0,html=`<div class="cuesheet"><h1>${md(D.meta.title)} — teacher script</h1><p>${md(D.meta.sub||'')} · Planned ${S.reduce((a,s)=>a+(s.min||0),0).toFixed(0)} min · ▶ = click</p>`;
+  S.forEach((s,i)=>{const t0=t;t+=s.min||0;
+    html+=`<h3>${i+1}. ${md(titleOf(s))}</h3><div class="m">${s.type} · min ${Math.round(t0)}–${Math.round(t)}</div>`;
+    {const n=T[s.type].n(s),L=s.script?(Array.isArray(s.script)?s.script:[s.script]):Array.from({length:n},(_,k)=>autoScript(s,k));html+='<div class="scr">'+L.map((x,k)=>x?`<p>${k?'<b>▶</b> ':''}${md(x)}</p>`:'').join('')+'</div>';}
+    if(s.say&&s.say.length)html+='<div class="m">Must cover:</div><ul>'+s.say.map(x=>`<li>${md(x)}</li>`).join('')+'</ul>';});
+  document.body.innerHTML=html+'</div>';return;}
+
+/* ---------------- presenter window (?presenter) — opened with P, shown on the teacher's laptop ---------------- */
+if(!window.STUDENT&&/[?&]presenter/.test(location.search)){document.body.className='presenter';
+  let st={cur:0,step:0,t0:null},tk={};const key='ticks:'+D.meta.id,PS=[];S.reduce((a,s,i)=>{PS[i]=a;return a+(s.min||0);},0);
+  const send=cmd=>{try{window.opener&&window.opener.postMessage({deck:D.meta.id,cmd},'*');}catch(e){}};
+  function render(){try{tk=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+    const d=S[st.cur],n=T[d.type].n(d),el2=st.t0?(Date.now()-st.t0)/60000:0,plan=PS[st.cur],late=st.t0&&el2>plan+(d.min||0)+1;
+    const nx=st.step<n-1?(scriptAt(d,st.step+1)||autoScript(d,st.step+1)||'(next click on this slide)'):(st.cur<S.length-1?`New slide ${st.cur+2}: ${titleOf(S[st.cur+1])}`:'End of session');
+    const t=tk[st.cur]||{};
+    document.body.innerHTML=`<div class="pv"><div class="pv-top"><span>Slide ${st.cur+1}/${S.length} · ${md(titleOf(d))}</span>
+      <span class="${late?'late':'ok'}">⏱ ${el2.toFixed(1)} min · plan ${plan.toFixed(0)}–${(plan+(d.min||0)).toFixed(0)}</span></div>
+      <div class="pv-step">click ${st.step+1} of ${n}</div>
+      <div class="pv-now">${scriptAt(d,st.step)?md(scriptAt(d,st.step)):'<span class="auto">auto cue</span>'+md(autoScript(d,st.step))}</div>
+      <div class="pv-next"><b>NEXT ▸</b> ${md(nx)}</div>
+      <div class="pv-h">Must cover on this slide (tap to tick)</div><ul>${(d.say||[]).map((x,j)=>`<li data-j="${j}" class="${t[j]?'ok':''}">${md(x)}</li>`).join('')}</ul>
+      <div class="pv-btn"><button id="pb">◀ back</button><button id="nb">next ▶</button></div>
+      <div class="dim" style="font-size:14px;margin-top:10px">Keep this window on your laptop; the slides window goes on the projector. ← → also work here.</div></div>`;
+    document.getElementById('pb').onclick=()=>send('prev');document.getElementById('nb').onclick=()=>send('next');
+    document.querySelectorAll('li[data-j]').forEach(li=>li.onclick=()=>{tk[st.cur]=tk[st.cur]||{};tk[st.cur][li.dataset.j]=!tk[st.cur][li.dataset.j];
+      try{localStorage.setItem(key,JSON.stringify(tk));}catch(e){}render();});}
+  addEventListener('message',e=>{const m=e.data;if(m&&m.deck===D.meta.id&&m.state){st=m.state;render();}});
+  addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();send('next');}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();send('prev');}});
+  setInterval(render,10000);render();send('hello');return;}
+
+/* ---------------- runtime ---------------- */
+const stage=$('#stage');let cur=0,step=0,inst=null,el=null,t0=null,ticks={},auto=null;
+try{ticks=JSON.parse(localStorage.getItem('ticks:'+D.meta.id)||'{}');}catch(e){}
+const plannedStart=[];S.reduce((a,s,i)=>{plannedStart[i]=a;return a+(s.min||0);},0);
+const nOf=i=>T[S[i].type].n(S[i]);
+
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${k})`;}
+addEventListener('resize',fit);fit();
+
+function show(i,s,fw){if(el){if(el._cleanup)el._cleanup();el.remove();}
+  cur=Math.max(0,Math.min(S.length-1,i));const d=S[cur];el=h('div','slide');stage.insertBefore(el,$('#foot'));
+  inst=T[d.type].build(el,d);step=s==='end'?nOf(cur)-1:(s||0);inst(step,fw);chrome();history.replaceState(null,'','#'+(cur+1));}
+function go(st,fw){step=st;inst(step,fw);chrome();}
+function next(){stopAuto();if(!t0)t0=Date.now();if(step<nOf(cur)-1)go(step+1,true);else if(cur<S.length-1)show(cur+1,0,true);}
+function prev(){stopAuto();if(step>0)go(step-1,false);else if(cur>0)show(cur-1,'end',false);}
+let pw=null;function pushState(){try{if(pw&&!pw.closed)pw.postMessage({deck:D.meta.id,state:{cur,step,t0}},'*');}catch(e){}}
+function chrome(){const N=nOf(cur);$('#dots').innerHTML=N>1?Array.from({length:N},(_,i)=>`<i class="${i<=step?'on':''}"></i>`).join(''):'';
+  $('#cnt').textContent=`${D.meta.short||''}  ·  ${cur+1} / ${S.length}`;$('#prog').style.width=(100*(cur+1)/S.length)+'%';teacher();pushState();}
+
+function teacher(){const p=$('#teacher');if(!p.classList.contains('on'))return;const d=S[cur];
+  const el2=t0?(Date.now()-t0)/60000:0,plan=plannedStart[cur],late=t0&&el2>plan+(d.min||0)+1;
+  try{ticks=JSON.parse(localStorage.getItem('ticks:'+D.meta.id)||'{}');}catch(e){}
+  const tk=ticks[cur]||{},sc=scriptAt(d,step)||autoScript(d,step);
+  let html=(sc?`<div class="tnow">▶ ${md(sc)}</div>`:'')+`<h4><span>🎙 SAY THIS — slide ${cur+1}: ${md(d.title||'')}</span><span class="${late?'late':'time-ok'}">⏱ plan ${plan.toFixed(0)}–${(plan+(d.min||0)).toFixed(0)} min · now ${el2.toFixed(1)} min</span></h4><ul>`;
+  (d.say||[]).forEach((x,j)=>html+=`<li data-j="${j}" class="${tk[j]?'ok':''}">${md(x)}</li>`);html+='</ul>';
+  if(cur===S.length-1){const miss=[];S.forEach((s,i)=>(s.say||[]).forEach((x,j)=>{if(!(ticks[i]||{})[j])miss.push(`${i+1}: ${x}`);}));
+    html+=`<h4 style="margin-top:18px"><span>⚠ Not ticked this session (${miss.length})</span></h4><ul>`+miss.slice(0,40).map(x=>`<li>${md(x)}</li>`).join('')+'</ul>';}
+  html+='<div class="keys">P presenter window (laptop) · Tap a point to tick it · T hide · G overview · F fullscreen · A autoplay scene · ←/→ step</div>';
+  p.innerHTML=html;p.querySelectorAll('li[data-j]').forEach(li=>li.onclick=ev=>{ev.stopPropagation();const j=li.dataset.j;
+    ticks[cur]=ticks[cur]||{};ticks[cur][j]=!ticks[cur][j];try{localStorage.setItem('ticks:'+D.meta.id,JSON.stringify(ticks));}catch(e){}teacher();});}
+setInterval(()=>{if($('#teacher').classList.contains('on')&&t0)teacher();},15000);
+
+function overview(){const o=$('#ov');o.classList.toggle('on');if(!o.classList.contains('on'))return;
+  o.innerHTML=S.map((s,i)=>`<div data-i="${i}" class="${i===cur?'cur':''}"><small>${i+1} · ${s.type}${s.chap?' · '+s.chap:''}</small>${md(s.title||(s.lines&&(s.lines[0].t||s.lines[0]))||s.q||'')}</div>`).join('');
+  o.querySelectorAll('div').forEach(x=>x.onclick=ev=>{ev.stopPropagation();o.classList.remove('on');show(+x.dataset.i,0,true);});}
+function stopAuto(){if(auto){clearInterval(auto);auto=null;}}
+function autoplay(ms){stopAuto();auto=setInterval(()=>{if(step<nOf(cur)-1)go(step+1,true);else stopAuto();},ms||(S[cur].auto||3200));}
+/* presenter window: if the browser blocks the pop-up, say so and offer a button (a click is always allowed) */
+const presURL=()=>location.href.split('#')[0].split('?')[0]+'?presenter';
+function openPresenter(){let w=null;try{w=window.open(presURL(),'it242presenter','width=1000,height=780');}catch(e){}
+  if(w){pw=w;try{w.focus();}catch(e){}setTimeout(pushState,600);setTimeout(pushState,1500);return;}
+  let m=$('#pblock');if(!m){m=h('div','no-adv');m.id='pblock';document.body.appendChild(m);}
+  m.innerHTML=`<b>The browser blocked the presenter window.</b><br>Click the button, or allow pop-ups for this file (icon at the right of the address bar).<br>
+    <button id="pbgo">Open presenter window</button> <button id="pbx">close</button>
+    <div class="dim">Or open this link on the laptop: <a href="${presURL()}" target="it242presenter">presenter</a></div>`;
+  m.style.display='block';$('#pbgo').onclick=e=>{e.stopPropagation();m.style.display='none';openPresenter();};
+  $('#pbx').onclick=e=>{e.stopPropagation();m.style.display='none';};}
+window.DECKAPI={show,next,prev,autoplay,nOf:()=>nOf(cur),openPresenter};
+
+addEventListener('keydown',e=>{const k=e.key;
+  if(['ArrowRight',' ','PageDown','Enter'].includes(k)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
+  else if(window.STUDENT&&'tTpP'.includes(k)){}
+  else if(k==='t'||k==='T'){$('#teacher').classList.toggle('on');teacher();}
+  else if(k==='g'||k==='G')overview();
+  else if(k==='p'||k==='P')openPresenter();
+  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(k==='a'||k==='A'){auto?stopAuto():autoplay();}
+  else if(k==='Home')show(0,0);else if(k==='End')show(S.length-1,0);});
+addEventListener('message',e=>{const m=e.data;if(!m||m.deck!==D.meta.id)return;if(m.cmd==='next')next();else if(m.cmd==='prev')prev();else if(m.cmd==='hello'){if(!pw)pw=e.source;pushState();}});
+stage.addEventListener('click',e=>{if(e.target.closest('.no-adv,#teacher,#ov'))return;next();});
+const hm=(location.hash||'').slice(1).split('.'),start=parseInt(hm[0])||1;
+show(start-1,0,false);if(hm[1]){const n=nOf(cur);go(hm[1]==='e'?n-1:Math.min(n-1,parseInt(hm[1])||0),true);}
+})();
+</script>
+</body></html>

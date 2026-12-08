@@ -38,11 +38,12 @@ slides:[
  punch:'Calculate the plan → control the plan.',
  say:['S9 covers PERT, forward and backward passes, slack, the critical path and schedule changes.','S10 uses the same schedule in ProjectLibre: workflow, resources, baseline and progress tracking.'],
  script:[
-  'Here is the route for our combined class. We begin by estimating uncertain activity durations with PERT.',
+  'Today we merge two sessions into one class. Ask: before software can keep a schedule under control, what must we have first? Take one answer: we need a calculated, trustworthy plan.',
+  'We begin with PERT estimates. PERT turns three guesses for an uncertain activity into one expected duration.',
   'Next, CPM calculates early and late dates. Slack tells us which tasks can move, and the critical path identifies the sequence that controls project duration.',
   'Then we move from hand calculations to project management software. The software stores tasks, durations, dependencies, resources and costs.',
-  'Finally, we save an approved baseline and track actual progress against it.',
-  'The punchline: calculate a trustworthy plan first, then keep it honest.']},
+  'Finally, we save an approved baseline and track actual progress against it, so we can see early whether go-live is slipping.',
+  'The punchline: calculate the plan, then control it. Software can only keep a plan honest if the numbers we feed it were worked out properly first.']},
 
 /* ================= S9: PERT + CPM ================= */
 {type:'reveal',title:'PERT: price uncertainty',chap:'S9 · PERT',cc:'c1',min:2,
@@ -54,13 +55,14 @@ slides:[
   'Ask: when a task has uncertainty, should we simply choose the middle of three guesses? Let students answer before revealing the three estimates.',
   'Optimistic, or o, means everything goes right. It is the shortest reasonable duration and receives weight one.',
   'Realistic, or r, is the most likely duration under normal conditions. PERT gives this estimate weight four because it is the central expectation.',
-  'Pessimistic, or p, means bad luck but no disaster. It receives weight one. The formula gives us te, the expected time, and the spread sigma measures uncertainty.']},
+  'Pessimistic, or p, means bad luck but no disaster, such as eSewa approval dragging on. It also receives weight one, so the three weights add up to six.',
+  'Put it together: te, the expected time, equals o plus four r plus p, divided by six. Because r carries four of the six weights, te stays close to the most likely value, but a long pessimistic tail still pulls it upward. The spread, sigma equals p minus o over six, tells us how uncertain the estimate is.']},
 
 {type:'big',emoji:'🧮',min:1,reveal:true,lines:['te = (o + 4r + p) / 6',{t:'Realistic estimate gets 4× weight.',small:true}],
  say:['For activity E, o = 11, r = 14, p = 23 weeks.','Worked calculation: (11 + 4×14 + 23) / 6 = (11 + 56 + 23) / 6 = 90 / 6 = 15 weeks.','The schedule uses 15, not 14: the eSewa approval risk is priced in. σ = (23 − 11) / 6 = 2 weeks.'],
  script:[
-  'Read the formula aloud: one, four, one, over six. The realistic estimate receives four times the weight of either extreme.',
-  'Now calculate activity E, Admission, Fees and Notices. The optimistic estimate is 11 weeks, realistic is 14, and pessimistic is 23. Substitute those values: 11 plus four times 14 plus 23, all divided by six.']},
+  'Read the formula aloud: o plus four r plus p, over six. Think of it as one, four, one, over six. This single number, te, is what goes into the schedule.',
+  'Why four times? The most likely case is what usually happens, so it should dominate; the extremes still count, so risk is not ignored. For activity E, Admission, Fees and Notices, the estimates are 11, 14 and 23 weeks, so 14 is counted four times.']},
 
 {type:'reveal',title:'Activity E: calculate it',chap:'S9 · PERT worked example',cc:'c1',cols:3,min:1.5,
  q:'What expected time does the formula produce?',
@@ -68,9 +70,10 @@ slides:[
  punch:'σ = (23 − 11) / 6 = 2 weeks',
  say:['Step 1: write te = (o + 4r + p) / 6.','Step 2: substitute E: (11 + 4×14 + 23) / 6.','Step 3: calculate (11 + 56 + 23) / 6 = 90 / 6 = 15 weeks.','Step 4: calculate uncertainty: σ = (23 − 11) / 6 = 2 weeks.'],
  script:[
-  'Ask the class to calculate E before revealing the first step. We are using the optimistic, realistic and pessimistic estimates in that order.',
+  'Ask the class to calculate E before anything is revealed: optimistic 11, realistic 14, pessimistic 23 weeks. Give them thirty seconds with the formula.',
   'The weighted total is 11 plus 56 plus 23, which equals 90. Notice that the realistic estimate contributes 56 because 14 is multiplied by four.',
-  'Divide 90 by six. The expected duration is 15 weeks, so the plan says 15 rather than the hopeful 14.',
+  'Divide 90 by six, the total weight: one plus four plus one. Dividing by the total weight turns the weighted sum back into weeks.',
+  'The expected duration is 15 weeks, so the plan says 15 rather than the hopeful 14. That extra week prices in the eSewa approval risk the accountant warned us about.',
   'The standard deviation is 23 minus 11, divided by six: two weeks. A wider range means a less certain estimate.']},
 
 {type:'table',title:'PERT estimates: all ten SIS activities',chap:'S9 · Worked example',cc:'c1',min:2,
@@ -84,11 +87,11 @@ slides:[
  say:['The ten PERT expected durations are A 3, B 7, C 5, D 4, E 15, F 12, G 6, H 6, I 3 and J 2 weeks.','B, G and H have te greater than r because their pessimistic tails are long: exam season, messy Excel data and integration bugs.','For the critical path A, B, C, E, H, J, the variances add to 7.89 and sigma is approximately 2.8 weeks. This optional calculation gives about 76% likelihood of finishing within 40 weeks; promising exactly 38 weeks is about a 50% promise.'],
  script:[
   'This table groups the ten SIS activities into five pairs. Each pair shows o/r/p estimates and the resulting expected durations.',
-  'A has estimates 2, 3 and 4, giving 3 weeks. B has 5, 6 and 13, giving 7 weeks.',
+  'A has estimates 2, 3 and 4, giving 3 weeks. B has 5, 6 and 13, giving 7 weeks. B\'s te is above its realistic 6 because exam season can stretch requirements work a long way.',
   'C has 4, 5 and 6, giving 5 weeks. D has 2, 4 and 6, giving 4 weeks.',
   'E has 11, 14 and 23, giving 15 weeks. F has 9, 12 and 15, giving 12 weeks.',
-  'G has 3, 5 and 13, giving 6 weeks. H has 4, 5 and 12, giving 6 weeks.',
-  'I has 2, 3 and 4, giving 3 weeks. J has 1, 2 and 3, giving 2 weeks. B, G and H have te above r because their pessimistic tails are long.']},
+  'G has 3, 5 and 13, giving 6 weeks. H has 4, 5 and 12, giving 6 weeks. Like B, both have te above r because their pessimistic tails are long: messy Excel data for G and integration bugs for H.',
+  'I has 2, 3 and 4, giving 3 weeks. J has 1, 2 and 3, giving 2 weeks. These ten te values are the durations CPM will now schedule.']},
 
 {type:'myth',title:'PERT misconception',chap:'S9 · PERT',cc:'c1',min:0.5,
  myth:'PERT is the simple average of o, r and p.',
@@ -112,10 +115,12 @@ slides:[
  punch:'Forward = earliest. Backward = latest.',
  say:['DEFINITION (word for word): The Critical Path Method (CPM) computes, for every activity, the earliest and latest times it can start and finish without delaying the project. A forward pass (left to right) gives the earliest times; a backward pass (right to left) gives the latest times.','Forward: ES = largest EF of all predecessors (0 at the start); EF = ES + duration. Project duration = the largest EF of all activities.','Backward: LF = smallest LS of all successors (= project duration at the end); LS = LF − duration.','Merge rule: going forward take the MAX; going backward take the MIN. Forward uses max because all predecessors must finish; backward uses min because the activity must meet its most urgent successor.'],
  script:[
-  'Ask: if a task depends on two earlier tasks, can it start when only one is finished? No. The forward pass must wait for the later predecessor.',
-  'Forward pass runs left to right. ES is the largest EF among predecessors, or zero at the start. EF equals ES plus duration. The largest EF gives project duration.',
-  'Backward pass runs right to left. LF is the smallest LS among successors, or the project duration at the end. LS equals LF minus duration.',
-  'Remember the merge rule: forward take MAX; backward take MIN. The forward task waits for all predecessors, while the backward task must finish in time for its most urgent successor.']},
+  'CPM, the Critical Path Method, computes the earliest and latest times each activity can start and finish without delaying the project. Ask: if a task depends on two earlier tasks, can it start when only one is finished? Take answers.',
+  'Forward pass runs left to right. At a merge, ES is the largest EF among predecessors, or zero at the start, because the task must wait for every predecessor. In the SIS, E needs C, finishing at 15, and D, finishing at 14, so E starts at week 15.',
+  'Backward pass runs right to left. At a merge, LF is the smallest LS among successors, or the project duration for the last activity, because the activity must finish in time for its most urgent successor. C feeds E, F and G with latest starts 15, 18 and 30, so C must finish by week 15.',
+  'Earliest finish is simply earliest start plus duration. A starts at 0 and lasts 3 weeks, so it finishes at 3. The largest EF of all activities is the project duration: 38 weeks for the SIS.',
+  'Latest start is latest finish minus duration. J has LF 38 and lasts 2 weeks, so it must start by week 36 at the latest.',
+  'Forward gives the earliest dates; backward gives the latest. Memory hook: forward take MAX, backward take MIN. Reverse them and your dates will be wrong.']},
 
 {type:'diagram',title:'CPM: follow the logic around the loop',chap:'S9 · CPM',cc:'c2',min:1.5,
  nodes:[
@@ -133,7 +138,7 @@ slides:[
   'After finding the project finish, we move backward. The backward pass calculates the latest dates without delaying that finish.',
   'For latest dates, LF is the minimum LS of successors, and LS is LF minus duration.',
   'Compare earliest and latest dates. Slack equals LS minus ES, or LF minus EF. For activity F, the top row is 15, 12, 27; the bottom row is 18, 3, 30. It can wait three weeks.',
-  'The node note is the calculation to remember: slack = LS − ES (or LF − EF).']},
+  'The note is the calculation to remember: slack equals LS minus ES, or LF minus EF. Both give the same number because start and finish move together; if your two answers differ, you have made an arithmetic mistake.']},
 
 {type:'reveal',title:'Slack: how much can a task move?',chap:'S9 · Slack & critical path',cc:'c3',min:1.5,
  q:'Which kind of slack protects the whole project?',
@@ -141,18 +146,17 @@ slides:[
  punch:'Slack = LS − ES = LF − EF',
  say:['DEFINITION (word for word): Slack (float) is how long an activity can be delayed without delaying the whole project: slack = LS − ES. Activities with zero slack form the critical path — the longest path through the network, whose length is the project duration.','Any delay on a critical activity delays go-live by the same amount. A non-critical activity can slip up to its slack without affecting the finish date.','Free slack is the delay possible without delaying even the next activity’s earliest start. The critical path can change if a slack activity slips past its slack.','Negative slack means the plan already misses the deadline: LS − ES is less than zero.'],
  script:[
-  'Ask: how long can an activity be delayed without delaying the project? That amount is called slack or float.',
-  'Total slack measures delay possible without delaying the whole project. Its formula is LS minus ES, or LF minus EF.',
-  'Free slack is stricter: it measures delay possible without delaying even the next activity’s earliest start.',
-  'Negative slack means the plan already misses its deadline. If a task with slack slips beyond that allowance, it can become critical and the critical path can change.']},
+  'Slack, also called float, is how long an activity can be delayed without delaying the whole project. Ask: which kind of slack protects the whole project? Take a guess before we look.',
+  'Total slack measures delay possible without delaying the whole project. In the SIS, F has three weeks of total slack: it can start anywhere from week 15 to week 18 and go-live stays at 38.',
+  'Free slack is stricter: it measures delay possible without delaying even the next activity’s earliest start. Use it when you do not want to disturb the team waiting for your output.',
+  'Negative slack means the plan already misses its deadline: LS minus ES is less than zero. It is a warning to act, by adding people or renegotiating the date, before the work even starts.',
+  'The formula: slack equals LS minus ES, which equals LF minus EF. Watch out: if a task slips beyond its slack, it becomes critical and the critical path can change.']},
 
 {type:'big',emoji:'🔴',min:1,reveal:true,lines:['Critical = zero slack.',{t:'Longest path. Project duration.',small:true}],
  say:['The SIS critical path is A → B → C → E → H → J = 3 + 7 + 5 + 15 + 6 + 2 = 38 weeks.','G has 15 weeks of slack; D has only 1 week and is near-critical.','Critical does not mean most important or most difficult. It means zero spare time. Data migration may be hard and vital but is not critical in this network.'],
  script:[
-  'Read the rule: critical means zero slack. The critical path is the longest path through the network, and its length equals the project duration.',
-  'For the SIS, the path is A, B, C, E, H and J. Add 3, 7, 5, 15, 6 and 2: the result is 38 weeks.',
-  'G, data migration, has 15 weeks of slack. D has only one week, so it is near-critical and deserves close attention.',
-  'Critical does not mean most important or most difficult. It means there is no spare time. The critical path is not fixed; delays can create a different one.']},
+  'Read the rule: critical means zero slack. Any delay on a critical activity delays go-live by the same amount. Critical does not mean most important or most difficult: G, data migration, is hard and vital, yet it has 15 weeks of slack.',
+  'The critical path is the longest path through the network, and its length equals the project duration. For the SIS, the path is A, B, C, E, H and J. Add 3, 7, 5, 15, 6 and 2: the result is 38 weeks. The path is not fixed; delays can create a different one.']},
 
 {type:'table',title:'SIS: slack tells the PM what to watch',chap:'S9 · Slack & critical path',cc:'c3',min:2,
  head:['Activity','Slack','1-week delay'],
@@ -164,11 +168,12 @@ slides:[
  ['G · Migration','15','No finish-date change']],
  say:['DEFINITION: The critical path is the sequence of activities with zero slack; it is the longest path through the network and its length equals the minimum project duration.','The SIS slack values are A 0, B 0, C 0, D 1, E 0, F 3, G 15, H 0, I 3 and J 0 weeks.','Protect zero-slack activities; watch D closely; use F, I and G slack as a reserve of people and time.','For the slack comparison: critical/zero slack = LS − ES = 0; total slack delays the project; free slack delays no next activity; negative slack means the deadline is already missed.'],
  script:[
-  'This table shows the practical meaning of slack. A one-week delay to any zero-slack activity moves go-live by one week.',
-  'D has one week of slack. A one-week delay uses all of it, so there is no spare time left.',
-  'F has three weeks of slack. A one-week delay does not change the project finish; a developer can potentially be borrowed from F.',
+  'This table turns slack into management decisions. For each activity, ask the class: if it slips by one week, what happens to go-live?',
+  'A, B, C, E, H and J have zero slack, so a one-week delay to any of them moves go-live by one week, to week 39. The PM protects them: book the exam chief\'s time early for B, keep the senior developer full-time on C, and start eSewa approval in week 1 for E.',
+  'D, UI design, has one week of slack. A one-week delay uses all of it, so go-live stays at 38 but there is no spare time left. D is near-critical: watch it closely.',
+  'F, exam, results and portal, has three weeks of slack. A one-week delay does not change the project finish, and F can even lend a developer to E for two weeks.',
   'I, user training, also has three weeks of slack. Training can be moved around Holi without changing go-live.',
-  'G, data migration, has fifteen weeks of slack. It can be scheduled in a quiet period. The PM should protect critical tasks, watch D, and use non-critical slack as a reserve.']},
+  'G, data migration, has fifteen weeks of slack. It can be done in a quiet period as low priority. The lesson: protect critical tasks, watch D, and use non-critical slack as a reserve of people and time.']},
 
 {type:'table',title:'SIS CPM result: ten activities',chap:'S9 · Worked example',cc:'c2',min:2,
  head:['Activity','ES–EF','LS–LF / slack'],
@@ -213,8 +218,8 @@ slides:[
  script:[
   'Ask students to predict the effect of D taking seven weeks instead of four. D currently has one week of slack.',
   'The three-week slip uses one week of slack. The remaining two weeks push the successor, so the project finish moves by two weeks, not three.',
-  'D now runs from week 10 to 17. E must wait for both C at 15 and D at 17, so E runs 17 to 32. H runs 32 to 38, I 32 to 35, and J 38 to 40.',
-  'Go-live moves from week 38 to week 40. The new critical path is A-B-D-E-H-J, and C now has two weeks of slack.',
+  'Check it with a forward pass. D now runs from week 10 to 17. E must wait for both C at 15 and D at 17, so E runs 17 to 32. H runs 32 to 38, I 32 to 35, and J 38 to 40. Go-live moves from week 38 to week 40.',
+  'The new critical path is A-B-D-E-H-J: D has become critical, and C, which used to be critical, now has two weeks of slack.',
   'Compare G and F. G can slip three weeks inside its 15 weeks of slack, so go-live stays at 38. F can slip three weeks inside its three weeks of slack; it becomes critical, but the finish date still stays 38.']},
 
 {type:'table',title:'PERT and CPM work together',chap:'S9 · Wrap-up',cc:'c3',min:1,
@@ -227,9 +232,10 @@ slides:[
  say:['PERT answers how long will it probably take? CPM answers which activities cannot slip?','PERT supplied all ten SIS durations; CPM found A-B-C-E-H-J and the 38-week duration.','In practice they are combined and called PERT/CPM: PERT gives durations, CPM schedules them.'],
  script:[
   'Ask students: are PERT and CPM competing methods, or partners? Take a quick answer.',
-  'PERT estimates uncertain activity durations using three estimates. CPM schedules those durations through the dependency network.',
-  'In the SIS, PERT produced the ten activity durations. CPM used them to find the critical path A-B-C-E-H-J and a 38-week project.',
-  'In practice they are combined and often called PERT/CPM. PERT gives the durations; CPM schedules them.']},
+  'Main purpose: PERT estimates uncertain time; it answers how long will this probably take? CPM schedules activities; it answers which activities cannot slip?',
+  'Input: PERT needs three estimates per activity, o, r and p. CPM needs a duration for each activity plus the dependency links between them.',
+  'Output: PERT gives te and sigma. CPM gives early and late dates, slack and the critical path. Notice that PERT\'s output, te, becomes CPM\'s input.',
+  'In the SIS, PERT produced the ten activity durations, and CPM used them to find the critical path A-B-C-E-H-J and a 38-week project. That is why in practice they are combined and called PERT/CPM.']},
 
 /* ================= BRIDGE + S10 SOFTWARE ================= */
 {type:'big',emoji:'➡️',min:0.5,reveal:true,lines:['We know the schedule.',{t:'Now let software calculate and track it.',small:true}],
@@ -244,10 +250,12 @@ slides:[
  punch:'Garbage in, garbage Gantt out.',
  say:['DEFINITION (word for word): Project management software stores a project\'s tasks, durations, dependencies, resources and costs, and automatically calculates the schedule — Gantt chart, network diagram, ES/EF/LS/LF, slack and critical path — then tracks progress against the approved plan.','The PM enters logic; software computes dates and critical path. Changing one duration updates dependent dates instantly.','It adds resources, costs, calendars and reports. Desktop schedulers include ProjectLibre and MS Project; agile boards include Jira and Trello. ProjectLibre is free and used in the lab.','The software does not make the plan. Wrong links, such as forgetting E needs D, produce a confident but wrong critical path.'],
  script:[
-  'Ask: does project software decide what the project should do, or does the project manager? The PM supplies the logic.',
-  'The software stores tasks, durations, dependencies, resources and costs. It automatically calculates the Gantt chart, network diagram, early and late dates, slack and critical path, then tracks progress against the approved plan.',
-  'Change one duration and dependent dates update instantly. This is what-if analysis. The software also manages resources, costs, calendars and reports.',
-  'ProjectLibre is free and is the lab tool. Remember the warning: garbage in, garbage Gantt out. If the team forgets that E depends on D, the software calculates the wrong schedule very confidently.']},
+  'Ask: does project software decide what the project should do, or does the project manager? Take two answers.',
+  'The project manager supplies the logic: the tasks, the estimates and the links between them. Only the PM knows, for example, that E needs both C and D.',
+  'The software stores tasks, durations, dependencies, resources and costs. It automatically calculates the Gantt chart, network diagram, early and late dates, slack and critical path.',
+  'Change one duration and every dependent date updates instantly. This is what-if analysis: type 7 weeks for D and the software shows go-live at week 40, the same answer we worked out by hand.',
+  'The software also controls progress: it manages resources, costs and calendars, keeps the approved baseline and produces reports. ProjectLibre is free and is our lab tool.',
+  'Remember the warning: garbage in, garbage Gantt out. If the team forgets that E depends on D, the software calculates a wrong critical path very confidently.']},
 
 {type:'table',title:'Choose the right planning tool',chap:'S10 · Tool comparison',cc:'c4',min:1.5,
  head:['Tool','Strength','Best fit'],
@@ -261,9 +269,11 @@ slides:[
  say:['ProjectLibre is free, open source and runs on Windows, Mac and Linux; it provides Gantt, network and critical path views.','MS Project is paid and an industry standard for large firms and donor-funded projects. GanttProject is free and simpler.','Jira supports boards and sprints but has limited CPM. Trello and ClickUp are Kanban tools with Gantt add-ons. Excel and Google Sheets require manual calculations.','Fewa Tech uses ProjectLibre for the 38-week contract plan and Jira for two-week sprints inside E and F.'],
  script:[
   'Ask students which tool they have seen used for planning. This table compares the tools by strength and best fit.',
-  'ProjectLibre is free, open source and available on Windows, Mac and Linux. It provides Gantt, network and critical path views, so it is used in Lab 1.',
-  'Microsoft Project is paid and an industry standard for large firms and donor-funded projects. GanttProject is free and simpler.',
-  'Jira supports boards and sprints but has limited critical-path management. Trello and ClickUp are Kanban tools, with Gantt available through add-ons.',
+  'ProjectLibre is free, open source and available on Windows, Mac and Linux. It provides Gantt, network and critical path views, so it is used in Lab 1 for MS Project-style plans.',
+  'Microsoft Project is paid and an industry standard for large firms and donor-funded projects, which often ask for plans in this format.',
+  'GanttProject is free and simpler: a Gantt chart with a critical path, good enough for a quick student plan.',
+  'Jira supports boards and sprints but has limited critical-path management, so it suits Scrum teams planning two weeks at a time.',
+  'Trello and ClickUp are Kanban tools, with Gantt available through add-ons. They work well for small teams managing task lists.',
   'Excel and Google Sheets are usually available but rely on manual scheduling and are error-prone. Fewa Tech uses ProjectLibre for the full 38-week plan and Jira for two-week sprints inside E and F.']},
 
 {type:'flow',title:'The 8-step PM software workflow',chap:'S10 · Workflow',cc:'c4',min:2,
@@ -279,14 +289,16 @@ slides:[
  hi:7,note:'Steps 1–4 build the schedule; 5–8 control it.',
  say:['DEFINITION: Every scheduling tool follows the same workflow: set the project calendar, enter the tasks (the WBS), give durations, link the dependencies, add resources and costs, save a baseline, track actual progress, and report.','Steps 1–4 build the schedule; the critical path appears as soon as tasks are linked. Summary tasks mirror the WBS; leaf tasks are work packages.','Set the calendar first: holidays such as Dashain–Tihar change every date after them.','Save the baseline only after the sponsor approves the plan; never re-save it silently.'],
  script:[
-  'This is the full workflow. First set the project calendar, because working days and holidays affect every calculated date.',
+  'Every scheduling tool, ProjectLibre or MS Project, follows the same eight-step workflow. Ask: if you opened ProjectLibre today, what would you enter first? Take a guess.',
+  'First set the project calendar: the start date and holidays. Working days affect every calculated date; Dashain–Tihar shifts every date after it.',
   'Second, enter tasks using the WBS. Summary tasks are indented, and the leaf tasks are the work packages.',
   'Third, enter durations. For the SIS, use the PERT expected times: 3, 7, 5, 4, 15, 12, 6, 6, 3 and 2 weeks.',
   'Fourth, link dependencies. In the SIS, E depends on both C and D. The critical path appears as soon as tasks are linked.',
   'Fifth, define and assign resources and costs. This lets the software identify over-allocation and calculate cost.',
   'Sixth, save a baseline only after the principal or sponsor approves the plan. It is the reference point for later comparison.',
   'Seventh, enter actual progress and percentage complete each week. The software recalculates the forecast.',
-  'Eighth, report the Gantt, network, critical path, variance and cost. Steps one to four build the schedule; steps five to eight support resources and control.']},
+  'Eighth, report the Gantt, network, critical path, variance and cost to the sponsor.',
+  'Notice the split: steps one to four build the schedule, and steps five to eight control it. Report is highlighted because that is where control becomes visible: variance and forecast tell the principal early whether go-live is at risk.']},
 
 {type:'myth',title:'Workflow misconception',chap:'S10 · Workflow',cc:'c4',min:0.5,
  myth:'Type fixed start dates for every task.',
@@ -302,11 +314,12 @@ slides:[
  punch:'Level with slack first.',
  say:['DEFINITION (word for word): A resource is anyone or anything needed to do the work — people, equipment, money. Assigning resources to tasks lets the software compute cost and spot over-allocation: a person given more work than their available time in some week.','Resource sheet fields include name, type (work/material/cost), max units and rate. 100% max units means full-time.','Assigning a resource to a task gives that task a cost; the software adds costs by WBS. A developer assigned full-time to E and F in the same week is at 200% and flagged red.','Levelling delays or reassigns non-critical work using slack. Usually level first; hire for over-allocation on the critical path.'],
  script:[
-  'Ask: what counts as a resource? A resource is anyone or anything needed to do the work — people, equipment or money.',
-  'A resource sheet records the name, type, maximum units and rate. One hundred percent maximum units means full-time availability.',
-  'When a resource is assigned to a task, the software can calculate that task’s cost and roll costs up through the WBS.',
-  'If one developer is assigned full-time to both E and F in the same week, the allocation is 200 percent and the software flags it red. That is over-allocation.',
-  'Levelling delays or reassigns non-critical work within its slack. The first response is usually to level, not immediately hire. Hiring is needed when over-allocation is on the critical path.']},
+  'Ask: a developer is assigned full-time to both E and F. What will the software flag? Hold the answer while we build the vocabulary.',
+  'A resource is anyone or anything needed to do the work: people, equipment or money. In the SIS, that means the analyst, the developers and the tester, but also the server and the receipt printer.',
+  'A resource sheet records the name, type, maximum units and rate. One hundred percent maximum units means full-time availability. When a resource is assigned to a task, the software calculates that task’s cost and rolls costs up through the WBS.',
+  'If one developer is assigned full-time to both E and F in the same week, the allocation is 200 percent and the software flags it red. That is over-allocation: more work than the person’s available time.',
+  'Levelling delays or reassigns non-critical work within its slack, so nobody is above 100 percent and go-live does not move.',
+  'Level with slack first, because it is free: using F’s or G’s spare time costs nothing, while hiring costs money. Hiring or extra help is needed only when the over-allocation is on the critical path.']},
 
 {type:'table',title:'SIS: level work without moving go-live',chap:'S10 · Resources',cc:'c4',min:1.5,
  head:['Over-allocation','Levelling fix','Effect'],
@@ -324,7 +337,8 @@ slides:[
   'The analyst is needed for B sign-off and D in week 10. Move D to week 11, using its one week of slack.',
   'Dev 4 is on F and G from week 15. Move G to weeks 22 to 27; G has 15 weeks of slack, so go-live stays at 38.',
   'The tester is double-booked on H and sprint tests. Finish sprint tests before H begins.',
-  'The senior developer is on C and E in week 15, but neither task has slack. The choices are extra help or accepting a one-week delay. Levelling with slack is free; levelling critical work is not.']},
+  'The senior developer is on C and E in week 15, but neither task has slack. The choices are extra help or accepting a one-week delay. Levelling with slack is free; levelling critical work is not.',
+  'The IT coordinator is planned at 30 percent, but UAT needs 80 percent of her time. Free her from timetable duty for those weeks: no delay, but the lesson is to plan her time earlier.']},
 
 {type:'exam',title:'Exam line · Resources',chap:'S10 · Exam-ready answer',cc:'c4',min:0.5,
  q:'Explain resources, over-allocation and levelling.',
@@ -341,10 +355,11 @@ slides:[
  say:['DEFINITION (word for word): A baseline is a saved snapshot of the approved plan — dates, durations and costs. During executing, actual progress is entered and the software compares it with the baseline, showing variance and a forecast finish date.','Baseline is the promise; actual is what happened; forecast is what will happen if trends continue. Positive finish variance means late.','Enter actual start/finish and percentage complete weekly; software re-forecasts successors. Tracking Gantt shows baseline bars (grey) under actual bars.','Only change the baseline by an approved decision. If it is re-saved casually, variance is always zero and the plan can never appear late.'],
  script:[
   'Ask: which value should stay fixed so that we can measure performance honestly? The answer is the approved baseline.',
-  'A baseline is a saved snapshot of the approved plan: dates, durations and costs. It is the promise. Actual is what really happened.',
-  'Forecast is the expected finish if current trends continue. Variance is the difference between forecast or actual and baseline. A positive finish variance means late.',
-  'Enter actual start and finish dates and percentage complete weekly. The software recalculates successor dates and displays baseline bars under actual or forecast bars in the tracking Gantt.',
-  'Do not update the baseline every time the plan changes. Only an approved decision can re-baseline. Otherwise variance becomes zero and the plan can never be shown as late.']},
+  'A baseline is a saved snapshot of the approved plan: dates, durations and costs. It is the promise. For the SIS, the principal signs the plan at week 3 and the PM saves it with go-live at week 38.',
+  'Actual is what really happened. Each week the PM enters actual start and finish dates and percentage complete for every task.',
+  'Forecast is the expected finish if current trends continue. From the actuals, the software recalculates the dates of every successor task.',
+  'Variance is the difference between forecast or actual and the baseline. A positive finish variance means late. The tracking Gantt shows grey baseline bars under the actual or forecast bars, so slips are visible at a glance.',
+  'Baseline is the promise, actual is the reality. Do not update the baseline every time the plan changes; only an approved decision can re-baseline. Otherwise variance becomes zero and the plan can never be shown as late.']},
 
 {type:'table',title:'Week 20: plan versus reality',chap:'S10 · Tracking example',cc:'c5',min:2,
  head:['Activity','Baseline','Week 20 / forecast'],
@@ -361,10 +376,11 @@ slides:[
   'The baseline was approved in week three: go-live at week 38. Now look at the status at the end of week 20.',
   'C, database and system design, was planned for weeks 10 to 15 but finished at week 16. That is one week late.',
   'E started at week 16 and is 20 percent complete. Twenty percent of 15 weeks is 3 weeks of work, leaving 12. From week 20, its forecast finish is week 32.',
-  'F is 33 percent complete. That is four of its 12 weeks done, leaving eight; its forecast finish is week 28. G is 50 percent complete: three weeks done, three remain, so its forecast finish is week 23.',
-  'H needs E and F. It starts at the later date, week 32, and finishes at 38. I runs 32 to 35.',
-  'J needs G, H and I. The latest of those finishes is week 38, so J runs 38 to 40. Forecast go-live is week 40, two weeks later than the baseline.',
-  'The two-week variance comes from C’s one-week overrun and E’s slow progress. G’s lateness is absorbed by its slack. The PM should move a developer from F to E, consider testing finished parts of E early, and tell the principal now. Do not re-save the baseline without approval.']},
+  'F is 33 percent complete. That is four of its 12 weeks done, leaving eight; its forecast finish is week 28, one week after its baseline 27.',
+  'G is 50 percent complete: three of its six weeks done, three remain, so its forecast finish is week 23 instead of 21.',
+  'H needs E and F. It starts at the later date, week 32, and finishes at 38 instead of 36.',
+  'I, user training, starts after E, so it moves from weeks 30 to 33 to weeks 32 to 35.',
+  'J needs G, H and I. The latest of those finishes is week 38, so J runs 38 to 40. Forecast go-live is week 40, two weeks later than the baseline. That variance comes from C’s one-week overrun and E’s slow progress. G’s lateness is absorbed by its slack. The PM should move a developer from F to E, consider testing finished parts of E early, and tell the principal now. Do not re-save the baseline without approval.']},
 
 {type:'myth',title:'Tracking misconception',chap:'S10 · Tracking',cc:'c5',min:0.5,
  myth:'Update the baseline whenever the plan changes.',
@@ -430,7 +446,6 @@ slides:[
 {type:'big',emoji:'🧭',min:0.5,reveal:true,lines:['The software calculates.',{t:'The PM owns the logic, people and decisions.',small:true}],
  say:['PM software computes dates, slack and critical path from the tasks, durations and links entered by the PM.','The workflow is calendar → tasks/WBS → durations → links → resources → baseline → track → report.','Resources reveal over-allocation; level with slack first. Baseline versus actual shows variance early enough to act.','Next: Unit 4 — Planning: identifying and selecting projects, feasibility (is NPR 28 lakh worth it?) and the baseline project plan. The official syllabus has no Unit 3, so Unit 4 follows Unit 2 directly.'],
  script:[
-  'The final message is that software calculates, but the project manager owns the logic, resources and decisions. The tool cannot rescue incorrect tasks or dependencies.',
-  'Remember the workflow: calendar, tasks and WBS, durations, links, resources, baseline, tracking and reporting. Resource assignments reveal over-allocation; level with slack first. Baseline versus actual reveals variance early enough to act.',
-  'Next is Unit 4, Planning: identifying and selecting projects, feasibility — including whether NPR 28 lakh is worth it — and the baseline project plan. The official syllabus has no Unit 3, so Unit 4 follows Unit 2 directly.']}
+  'The software calculates: dates, slack and the critical path, from the tasks, durations and links we enter. Remember the workflow: calendar, tasks and WBS, durations, links, resources, baseline, tracking and reporting.',
+  'But the project manager owns the logic, the people and the decisions. The tool cannot rescue wrong links; resource assignments reveal over-allocation, and you level with slack first; baseline versus actual reveals variance early enough to act. Next is Unit 4, Planning: selecting projects, feasibility, including whether NPR 28 lakh is worth it, and the baseline project plan. The syllabus has no Unit 3, so Unit 4 follows directly.']}
 ]};
