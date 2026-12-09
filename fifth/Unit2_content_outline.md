@@ -26,7 +26,7 @@ Sommerville, *Software Engineering* 10e · **DWR** = Dennis/Wixom/Roth, *SAD* 7e
 |---|---|---|---|---|
 | 1 | **Project management and PM activities** | VG ch3 (project, project manager, 4 phases: initiating · planning · executing · closing down; activity lists per phase) | SOM ch22 (PM activities, risk); DWR ch2 | Add the triple constraint (VG mentions scope/time/cost implicitly); add PM ↔ Scrum roles table because the case uses Scrum |
 | 2 | **Gantt chart and network diagram** | VG ch3 (Gantt vs network diagram, when to use each) | SOM ch23 (bar charts, activity networks) | Draw both for the SIS from ONE activity list; comparison table |
-| 3 | **Representing and scheduling project plans** | VG ch3 (WBS; estimating with PERT `(o+4r+p)/6`; CPM: ES/EF/LS/LF, slack, critical path) | SOM ch23 (scheduling, milestones) | Full forward/backward pass worked on the SIS; "what if X slips" problem; total vs free slack (beyond VG, labelled) |
+| 3 | **Representing and scheduling project plans** | VG ch3 (WBS; estimating with PERT `(o+4m+p)/6`; CPM: ES/EF/LS/LF, slack, critical path) | SOM ch23 (scheduling, milestones) | Full forward/backward pass worked on the SIS; "what if X slips" problem; total vs free slack (beyond VG, labelled) |
 | 4 | **Using project management software** | VG ch3 (MS Project walk-through: tasks, links, Gantt/network views, baseline) | ProjectLibre / GanttProject docs (free, used in lab) | Generic 8-step workflow mapped to ProjectLibre menus; resources, costs, baseline & tracking; this is **Lab practical 1** |
 
 **➕ BONUS (beyond the literal syllabus, folded in because the lab/exams need it):**
@@ -51,7 +51,7 @@ Sommerville, *Software Engineering* 10e · **DWR** = Dennis/Wixom/Roth, *SAD* 7e
 
 ### The SIS schedule model (verified with Python)
 
-| ID | Activity | o / r / p (wk) | te | Pred. | ES–EF | LS–LF | Slack |
+| ID | Activity | o / m / p (wk) | te | Pred. | ES–EF | LS–LF | Slack |
 |---|---|---|---|---|---|---|---|
 | A | Initiate & plan project | 2 / 3 / 4 | 3 | — | 0–3 | 0–3 | 0 |
 | B | Requirements determination | 5 / 6 / 13 | 7 | A | 3–10 | 3–10 | 0 |
@@ -104,11 +104,11 @@ Sommerville, *Software Engineering* 10e · **DWR** = Dennis/Wixom/Roth, *SAD* 7e
 ## S9 — Scheduling: PERT Estimates, CPM, Slack & the Critical Path
 **Hook:** Fewa Tech says the fees module takes "about 14 weeks"; the accountant says eSewa approval alone took 2 months. Which number goes in the plan — and which activities can't slip at all?
 **Concepts:**
-1. **PERT three-point estimate** — te = (o + 4r + p)/6; σ = (p − o)/6.
+1. **PERT three-point estimate** — te = (o + 4m + p)/6; σ = (p − o)/6.
 2. **CPM forward & backward pass** — ES/EF (max of predecessors' EF), LF/LS (min of successors' LS).
 3. **Slack & the critical path** — slack = LS − ES; zero-slack chain = longest path = project duration; total vs free slack.
 4. **PERT vs CPM** and schedule recovery (crash, fast-track, scope cut, move people from slack activities).
-**§7A:** o/r/p comparison · PERT table for SIS · ES/EF/LS/LF comparison · critical vs non-critical examples · total/free/zero slack · PERT vs CPM · what-if table (≥6) · recovery options payoff table.
+**§7A:** o/m/p comparison · PERT table for SIS · ES/EF/LS/LF comparison · critical vs non-critical examples · total/free/zero slack · PERT vs CPM · what-if table (≥6) · recovery options payoff table.
 **Visual:** node anatomy; solved CPM network; critical-path Gantt; what-if Gantt. · **Solved problems:** PERT expected times; full CPM forward/backward pass; critical path; "D slips 3 weeks". · **Activity:** result-publication mini network (days; critical P1-P2-P3-P6 = 11 days). · **Misconception:** "The critical path is the most important/hardest work."
 
 ## S10 — Using Project Management Software (Lab practical 1)

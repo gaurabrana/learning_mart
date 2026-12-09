@@ -768,7 +768,7 @@ in S9.
 
 - 🇳🇵 **Local example (walk through it):** The SIS network shows at once that **E has two incoming
   arrows (C and D)** and that **J has three (G, H, I).** Following the arrows from D: **D → E → H/I → J**,
-  so a delay in UI design can reach go-live, but a delay in data migration (G) only reaches J —
+  so a delay in UI design can reach go-live, but a delay in data migration (G) only meaches J —
   through a **short path with lots of spare time.**
 
 > ❌ **Common misconception:** *"The bigger or lower box takes longer / comes later."*
@@ -902,63 +902,65 @@ its dependencies tells the evaluator that the bidder has actually thought the wo
 
 #### Concept 1 — Estimating Durations: the PERT Three-Point Estimate `[THEORY]` `[~8 min]`
 
-[SLIDE] **te = (o + 4r + p) / 6 — "one, four, one, over six".**
+[SLIDE] **te = (o + 4m + p) / 6 — "one, four, one, over six".**
 
 > **Deliver:** Define it. **PERT (Program Evaluation and Review Technique) estimates each activity's
-> duration from three guesses — optimistic (o), realistic/most likely (r) and pessimistic (p) — and
-> combines them into an expected time: te = (o + 4r + p) / 6.** Then four points:
-> - **o = everything goes right; p = bad luck (but no disaster); r = the most likely case.**
-> - **The realistic estimate gets weight 4; the extremes 1 each → total weight 6.**
-> - **A long pessimistic tail pulls te above r** — PERT builds in realistic caution.
-> - **Spread σ = (p − o) / 6:** the wider the range, the less certain the estimate.
+> duration from three guesses — optimistic (o), most likely (m) and pessimistic (p) — and
+> combines them into an expected time: te = (o + 4m + p) / 6.** Then four points:
+> - **o = everything goes right; p = bad luck (but no disaster); m = the most likely case.**
+> - **The most-likely estimate gets weight 4; the extremes 1 each → total weight 6.**
+> - **A long pessimistic tail pulls te above m** — PERT builds in realistic caution.
+> - **Spread (range) = p − o; standard deviation σ = (p − o) / 6; variance σ² = ((p − o) / 6)²:** the wider the range, the less certain the estimate.
 >
 > Do E on the board: **(11 + 4×14 + 23) / 6 = (11 + 56 + 23) / 6 = 90 / 6 = 15 weeks.** So the hook's
 > answer is: the plan says **15**, not 14 — the eSewa risk is priced in.
 
 - 🇳🇵 **Local example (walk through it):** Requirements (**B**): Fewa Tech's analyst says **o = 5,
-  r = 6, p = 13 weeks** — p is high because the exam chief is busy during board exams.
+  m = 6, p = 13 weeks** — p is high because the exam chief is busy during board exams.
   **te = (5 + 24 + 13)/6 = 42/6 = 7 weeks.** The plan uses **7, not the hopeful 6:** the long tail of
   risk is priced in. All ten SIS durations (**3, 7, 5, 4, 15, 12, 6, 6, 3, 2**) were made this way.
 
-> ❌ **Common misconception:** *"te is just the average of o, r and p."*
-> ✅ **Correction:** "The simple average of 5, 6, 13 is **8**; PERT gives **7** because the realistic
-> value is weighted **4×.** Another trap: using **only r** — that ignores risk and produces plans that
+> ❌ **Common misconception:** *"te is just the average of o, m and p."*
+> ✅ **Correction:** "The simple average of 5, 6, 13 is **8**; PERT gives **7** because the most-likely
+> value is weighted **4×.** Another trap: using **only m** — that ignores risk and produces plans that
 > are always late."
 
 > 🎯 **Exam-ready answer:** "PERT estimates an activity's duration from three values: optimistic (o),
-> realistic or most likely (r), and pessimistic (p). The expected time is te = (o + 4r + p)/6, a
-> weighted average that gives the realistic estimate four times the weight of each extreme. The
+> most likely (m), and pessimistic (p). The expected time is te = (o + 4m + p)/6, a
+> weighted average that gives the most-likely estimate four times the weight of each extreme. The
 > standard deviation (p − o)/6 measures uncertainty. Using te instead of a single guess builds
 > realistic caution into the schedule."
 
 > 🎙️ Speaker note: ~8 min. Do E on the board: (11 + 56 + 23)/6 = 15. Key terms: PERT · optimistic ·
-> realistic (most likely) · pessimistic · expected time te · standard deviation σ.
+> most likely (m) · pessimistic · expected time te · standard deviation σ.
 
-**📊 Depth table — Optimistic vs realistic vs pessimistic — activity E (Fees module)**
+**📊 Depth table — Optimistic vs most likely vs pessimistic — activity E (Fees module)**
 
 | Estimate | Meaning | E: Admission, Fees & Notices | Weight |
 |---|---|---|---|
 | Optimistic (o) | Shortest time if all goes well | 11 wk — eSewa approval quick, no rework | 1 |
-| Realistic (r) | Most likely time | 14 wk — normal approvals, some rework | 4 |
+| Most likely (m) | Most likely time | 14 wk — normal approvals, some rework | 4 |
 | Pessimistic (p) | Longest reasonable time (no disaster) | 23 wk — approval 2 months late, staff leave | 1 |
 | Expected (te) | Weighted average | (11 + 4×14 + 23) / 6 = 90 / 6 = 15 wk | — |
+| Spread (range) | Best-to-worst gap | 23 − 11 = 12 wk | — |
 | Std. deviation (σ) | Uncertainty of the estimate | (23 − 11) / 6 = 2 wk | — |
+| Variance (σ²) | σ squared — variances add along a path | ((23 − 11) / 6)² = 2² = 4 | — |
 
-*ℹ️ Ask the people who will do the work for o, r and p — and ask about past projects (the cooperative's eSewa story is evidence for p).*
+*ℹ️ Ask the people who will do the work for o, m and p — and ask about past projects (the cooperative's eSewa story is evidence for p).*
 
 #### ✏️ SOLVED PROBLEM 1 — PERT expected times for all ten SIS activities `[EXAMPLE]` `[~6 min]`
 
 [SLIDE] **PERT expected times for all ten SIS activities**
 
-**Problem.** Fewa Tech gives o / r / p (weeks) for each activity: **A 2/3/4 · B 5/6/13 · C 4/5/6 ·
+**Problem.** Fewa Tech gives o / m / p (weeks) for each activity: **A 2/3/4 · B 5/6/13 · C 4/5/6 ·
 D 2/4/6 · E 11/14/23 · F 9/12/15 · G 3/5/13 · H 4/5/12 · I 2/3/4 · J 1/2/3.** Compute te for each.
 
 **Steps.**
-1. Write the formula: **te = (o + 4r + p) / 6.**
+1. Write the formula: **te = (o + 4m + p) / 6.**
 2. A = (2 + 12 + 4)/6 = 18/6 = **3** · B = (5 + 24 + 13)/6 = 42/6 = **7** · C = (4 + 20 + 6)/6 = 30/6 = **5.**
 3. D = (2 + 16 + 6)/6 = 24/6 = **4** · E = (11 + 56 + 23)/6 = 90/6 = **15** · F = (9 + 48 + 15)/6 = 72/6 = **12.**
 4. G = (3 + 20 + 13)/6 = 36/6 = **6** · H = (4 + 20 + 12)/6 = 36/6 = **6** · I = (2 + 12 + 4)/6 = **3** · J = (1 + 8 + 3)/6 = **2.**
-5. Notice **B, G, H: te > r**, because their pessimistic tails are long (exam season, messy Excel data, integration bugs).
+5. Notice **B, G, H: te > m**, because their pessimistic tails are long (exam season, messy Excel data, integration bugs).
 6. *(Going further)* σ on the critical path A, B, C, E, H, J: variances 0.11 + 1.78 + 0.11 + 4 + 1.78 + 0.11 = **7.89 → σ ≈ 2.8 wk.**
 
 **Worked answer.** te (weeks): **A 3 · B 7 · C 5 · D 4 · E 15 · F 12 · G 6 · H 6 · I 3 · J 2.** These are
@@ -972,7 +974,7 @@ promise.**
 
 **📊 Depth table — PERT table — the SIS (weeks)**
 
-| ID · Activity | o / r / p | te = (o+4r+p)/6 | σ = (p−o)/6 |
+| ID · Activity | o / m / p | te = (o+4m+p)/6 | σ = (p−o)/6 |
 |---|---|---|---|
 | A · Initiate & plan project | 2 / 3 / 4 | 18 / 6 = 3 | 0.33 |
 | B · Requirements determination | 5 / 6 / 13 | 42 / 6 = 7 | 1.33 |
@@ -1312,7 +1314,7 @@ then has zero slack. **Any critical activity slipping 3 weeks → week 41.**
 | Dimension | PERT | CPM |
 |---|---|---|
 | Origin | US Navy Polaris project, 1958 | DuPont chemical plants, 1957 |
-| Durations | Uncertain → three estimates (o, r, p) | Known → one estimate per activity |
+| Durations | Uncertain → three estimates (o, m, p) | Known → one estimate per activity |
 | Main output | Expected time te and its uncertainty σ | ES/EF/LS/LF, slack, critical path |
 | Best for | New, uncertain work (software, research) | Repeated, well-known work (construction) |
 | Question answered | How long will it PROBABLY take? | Which activities can't slip? |
@@ -1363,7 +1365,7 @@ then has zero slack. **Any critical activity slipping 3 weeks → week 41.**
 
 ### 🧠 CHECK FOR UNDERSTANDING `[QUIZ]` `[~5 min]`
 
-**MCQ 1.** o = 4, r = 7, p = 16 weeks. The PERT expected time is:
+**MCQ 1.** o = 4, m = 7, p = 16 weeks. The PERT expected time is:
 a) 7  b) ✅ **8**  c) 9  d) 27
 *(Why: (4 + 28 + 16) / 6 = 48 / 6 = 8.)*
 
@@ -1395,7 +1397,7 @@ next contract.
 ---
 
 ### 📝 SUMMARY & TAKEAWAYS `[~2 min]`
-1. **PERT:** te = (o + 4r + p) / 6 turns three guesses into one realistic duration; σ = (p − o) / 6 shows uncertainty.
+1. **PERT:** te = (o + 4m + p) / 6 turns three guesses into one realistic duration; σ = (p − o) / 6 shows uncertainty.
 2. **CPM:** forward pass (ES = max EF of predecessors) and backward pass (LF = min LS of successors); **slack = LS − ES.**
 3. **Critical path = zero-slack, longest path** (SIS: A-B-C-E-H-J, 38 wk). **Delay to project = slip − slack.**
 
@@ -1747,7 +1749,7 @@ unless the principal approves a new date.
 > **Run it:** Brief the lab task (students start it in the lab session):
 > 1. Choose a small project at Model College: e.g. **"Annual sports week"**, **"Library automation"**,
 >    or **"Biometric attendance module"** (the capstone data below).
-> 2. Write a **WBS with 8–12 work packages**, **PERT estimates (o/r/p)** and **predecessors.**
+> 2. Write a **WBS with 8–12 work packages**, **PERT estimates (o/m/p)** and **predecessors.**
 > 3. Enter it in **ProjectLibre:** durations, links, 3–5 resources; level any over-allocation; save the baseline.
 > 4. **Submit:** WBS, PERT table, Gantt + network screenshots, critical path and duration, one "what if X slips" answer.
 
@@ -1813,7 +1815,7 @@ Unit 2 directly.)*
 [SLIDE] **SIS add-on: biometric attendance module — plan it end to end**
 
 **Problem.** After go-live Model College wants a **biometric attendance module.** Activities (weeks,
-o/r/p, predecessors): **P** requirements 1/2/3 (—) · **Q** design screens 2/3/4 (P) · **R** buy &
+o/m/p, predecessors): **P** requirements 1/2/3 (—) · **Q** design screens 2/3/4 (P) · **R** buy &
 install devices 2/3/10 (P) · **S** develop module 4/6/8 (Q) · **T** integrate devices 2/3/4 (Q, R) ·
 **U** test & launch 1/2/3 (S, T).
 
@@ -1865,7 +1867,7 @@ principal), **planning** (this table), **executing** (track weekly), **closing**
 |---|---|
 | **Project & PM (S7)** | Project = temporary, unique, goal. Triple constraint: scope–time–cost (quality in middle). PM skills: leadership, management, customer relations, technical problem solving, conflict, team, risk & change. Phases: Initiating → Planning (baseline plan) → Executing (monitor, change control) → Closing down (contract, review). |
 | **WBS, Gantt, network (S8)** | WBS: hierarchy → work packages (100% rule, one owner). Dependencies FS (default), SS, FF, SF. Gantt = bars on a calendar (when/how long; tracking). Network (AON) = boxes + arrows (order/paths; CPM). Activity starts after the LATEST predecessor finishes. |
-| **PERT & CPM (S9)** | te = (o + 4r + p)/6 · σ = (p − o)/6. Forward: ES = max EF(pred), EF = ES + d. Backward: LF = min LS(succ), LS = LF − d. Slack = LS − ES. Critical path = zero slack = longest path. Delay to project = slip − slack. Free slack = min ES(succ) − EF. |
+| **PERT & CPM (S9)** | te = (o + 4m + p)/6 · σ = (p − o)/6. Forward: ES = max EF(pred), EF = ES + d. Backward: LF = min LS(succ), LS = LF − d. Slack = LS − ES. Critical path = zero slack = longest path. Delay to project = slip − slack. Free slack = min ES(succ) − EF. |
 | **SIS numbers** | A3 B7 C5 D4 E15 F12 G6 H6 I3 J2 wk. Critical A-B-C-E-H-J = 38 wk (end Chaitra 2083). Slack D1 F3 I3 G15. D +3 → 40 wk, new path A-B-D-E-H-J. One-time cost NPR 28 L (Fewa Tech contract 20 L). |
 | **PM software (S10)** | Calendar → tasks (WBS) → durations → links → resources → BASELINE → track → report. Over-allocation → level with slack. Variance = forecast − baseline. ProjectLibre (free), MS Project, GanttProject; Jira for sprints. |
 
@@ -1893,7 +1895,7 @@ principal), **planning** (this table), **executing** (track weekly), **closing**
 | **Milestone** | Zero-duration event marking a key point (◆). |
 | **Network diagram** | Nodes (activities) linked by dependency arrows. |
 | **Activity-on-node (AON)** | Network style where each box is an activity. |
-| **PERT** | Three-point estimate: te = (o + 4r + p)/6. |
+| **PERT** | Three-point estimate: te = (o + 4m + p)/6. |
 | **CPM** | Critical path method: early/late times, slack, critical path. |
 | **ES / EF** | Earliest start / earliest finish (forward pass). |
 | **LS / LF** | Latest start / latest finish (backward pass). |
@@ -1925,7 +1927,7 @@ principal), **planning** (this table), **executing** (track weekly), **closing**
    a) milestone  b) critical activity  c) summary task  d) work package
 6. Which chart is drawn to a time scale?
    a) network diagram  b) Gantt chart  c) WBS  d) activity-on-node diagram
-7. o = 2, r = 5, p = 14 weeks. The PERT expected time te is:
+7. o = 2, m = 5, p = 14 weeks. The PERT expected time te is:
    a) 5  b) 7  c) 6  d) 21
 8. In the forward pass, the ES of an activity with several predecessors (a merge activity) is the:
    a) largest EF of its predecessors  b) smallest EF of its predecessors  c) sum of its predecessors' EFs  d) LS of its successor

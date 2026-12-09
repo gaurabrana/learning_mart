@@ -292,6 +292,13 @@ body.presenter{overflow:auto;background:#0b1622;color:#e8f1f9;font-family:var(--
   border:3px solid #C62828;border-radius:14px;padding:18px 24px;font:18px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #0005;max-width:640px}
 #pblock button{font:inherit;margin:10px 6px 4px 0;padding:8px 16px;border-radius:8px;border:0;background:#185FA5;color:#fff;cursor:pointer}
 #pblock #pbx{background:#888}#pblock .dim{font-size:14px;opacity:.7}
+
+/* flows with more than 5 steps: two rows, smaller boxes */
+.flow.two{min-height:0;margin-top:14px}
+.flow.two .fstep{padding:16px 12px}.flow.two .fstep .e{font-size:54px}.flow.two .fstep .t{font-size:30px}.flow.two .fstep .s{font-size:22px}
+.flow.two .farrow{width:44px;font-size:40px}
+.flow.two+.flow.two{margin-top:22px}
+.flow.two .fstep.hi{transform:scale(1.04)}
 </style></head>
 <body><div id="viewport"><div id="stage">
 <div id="foot"><span id="cnt"></span><span id="dots"></span></div><div id="prog"></div>
@@ -451,11 +458,14 @@ T.timer={n:()=>1,build(el,d){header(el,d);
   b.appendChild(tm);el.appendChild(b);el._cleanup=()=>{if(iv)clearInterval(iv);};return()=>{};}};
 
 T.flow={n:d=>d.steps.length+1+(d.hi!=null?1:0)+(d.note&&d.hi==null?1:0),build(el,d){header(el,d);
-  const b=h('div','body vc');if(d.q)b.appendChild(h('div','q',md(d.q)));const f=h('div','flow');const ss=[],ar=[];
-  d.steps.forEach((s,i)=>{if(i){const a=h('div','farrow','➜');f.appendChild(a);ar.push(a);}
+  const b=h('div','body vc');if(d.q)b.appendChild(h('div','q',md(d.q)));const ss=[],ar=[];
+  const two=d.steps.length>5,cut=Math.ceil(d.steps.length/2);   // long flows wrap onto two rows
+  let f=h('div','flow'+(two?' two':''));const rows=[f];
+  d.steps.forEach((s,i)=>{if(two&&i===cut){f=h('div','flow two');rows.push(f);}
+    if(i){const a=h('div','farrow','➜');f.appendChild(a);ar.push(a);}
     const e=h('div','fstep');if(s.c)e.style.borderTopColor=s.c;
     e.innerHTML=`<div class="e">${s.e||''}</div><div class="t">${md(s.t)}</div>${s.s?`<div class="s">${md(s.s)}</div>`:''}`;f.appendChild(e);ss.push(e);});
-  b.appendChild(f);let lp=null;if(d.loop){lp=h('div','loopback',md(d.loop));b.appendChild(lp);}
+  rows.forEach(r=>b.appendChild(r));let lp=null;if(d.loop){lp=h('div','loopback',md(d.loop));b.appendChild(lp);}
   let nt=null;if(d.note){nt=h('div','note',md(d.note));b.appendChild(nt);}el.appendChild(b);
   const N=d.steps.length;
   return st=>{ss.forEach((e,i)=>{vis(e,i<st);e.classList.toggle('hi',d.hi===i&&st>N);e.classList.toggle('dim',d.hi!=null&&d.hi!==i&&st>N);});
@@ -677,7 +687,13 @@ addEventListener('resize',fit);fit();
 
 function show(i,s,fw){if(el){if(el._cleanup)el._cleanup();el.remove();}
   cur=Math.max(0,Math.min(S.length-1,i));const d=S[cur];el=h('div','slide');stage.insertBefore(el,$('#foot'));
-  inst=T[d.type].build(el,d);step=s==='end'?nOf(cur)-1:(s||0);inst(step,fw);chrome();history.replaceState(null,'','#'+(cur+1));}
+  inst=T[d.type].build(el,d);fitBody(el);step=s==='end'?nOf(cur)-1:(s||0);inst(step,fw);chrome();history.replaceState(null,'','#'+(cur+1));}
+/* if a slide's content is taller/wider than the screen (long lists, many steps), shrink it to fit — nothing is ever cut off */
+function fitBody(el){const b=el.querySelector(':scope > .body');if(!b||el.querySelector('.actor'))return;
+  const jc=b.style.justifyContent;b.style.justifyContent='flex-start';
+  const cw=b.clientWidth,ch=b.clientHeight,sw=b.scrollWidth,sh=b.scrollHeight;b.style.justifyContent=jc;
+  const k=Math.min(1,cw/sw,ch/sh);if(k>0.985)return;
+  Object.assign(b.style,{right:'auto',bottom:'auto',width:cw/k+'px',height:ch/k+'px',transformOrigin:'0 0',scale:String(k)});}
 function go(st,fw){step=st;inst(step,fw);chrome();}
 function next(){stopAuto();if(!t0)t0=Date.now();if(step<nOf(cur)-1)go(step+1,true);else if(cur<S.length-1)show(cur+1,0,true);}
 function prev(){stopAuto();if(step>0)go(step-1,false);else if(cur>0)show(cur-1,'end',false);}

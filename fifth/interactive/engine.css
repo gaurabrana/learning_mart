@@ -288,3 +288,10 @@ body.presenter{overflow:auto;background:#0b1622;color:#e8f1f9;font-family:var(--
   border:3px solid #C62828;border-radius:14px;padding:18px 24px;font:18px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #0005;max-width:640px}
 #pblock button{font:inherit;margin:10px 6px 4px 0;padding:8px 16px;border-radius:8px;border:0;background:#185FA5;color:#fff;cursor:pointer}
 #pblock #pbx{background:#888}#pblock .dim{font-size:14px;opacity:.7}
+
+/* flows with more than 5 steps: two rows, smaller boxes */
+.flow.two{min-height:0;margin-top:14px}
+.flow.two .fstep{padding:16px 12px}.flow.two .fstep .e{font-size:54px}.flow.two .fstep .t{font-size:30px}.flow.two .fstep .s{font-size:22px}
+.flow.two .farrow{width:44px;font-size:40px}
+.flow.two+.flow.two{margin-top:22px}
+.flow.two .fstep.hi{transform:scale(1.04)}

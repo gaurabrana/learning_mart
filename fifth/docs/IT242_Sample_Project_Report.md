@@ -555,12 +555,12 @@ deliverables: 1 Project management, 2 Requirements, 3 Design, 4 Development, 5 D
 ### Activities and PERT estimates
 
 The work packages were grouped into **10 schedule activities, A–J**. For each, Fewa Tech gave an
-optimistic (o), realistic (r) and pessimistic (p) estimate in weeks, and we computed the PERT
-expected time **te = (o + 4r + p) ÷ 6** and standard deviation **σ = (p − o) ÷ 6**.
+optimistic (o), most likely (m) and pessimistic (p) estimate in weeks, and we computed the PERT
+expected time **te = (o + 4m + p) ÷ 6** and standard deviation **σ = (p − o) ÷ 6**.
 
 **Table 2.8 — Activity list with PERT estimates (weeks)**
 
-| ID | Activity | WBS codes | o / r / p | te | σ | Predecessors |
+| ID | Activity | WBS codes | o / m / p | te | σ | Predecessors |
 |---|---|---|---|---|---|---|
 | A | Initiate & plan project | 1.1 | 2 / 3 / 4 | 3 | 0.33 | — |
 | B | Requirements determination | 2.1–2.3 | 5 / 6 / 13 | 7 | 1.33 | A |

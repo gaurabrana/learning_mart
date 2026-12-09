@@ -191,7 +191,7 @@ limits — a clear diagram is worth more than an extra page of text.
   - **Operational, schedule, legal and contractual, political:** a table with evidence and a verdict
     for each. Name the actual Nepali laws or contracts that apply.
   - A final overall verdict.
-- **2.4 Schedule** — WBS, activity table with PERT o/r/p and te, Gantt chart, network diagram, CPM
+- **2.4 Schedule** — WBS, activity table with PERT o/m/p and te, Gantt chart, network diagram, CPM
   table (ES, EF, LS, LF, slack), the **critical path stated in words with its length**, one what-if.
 
 ### Chapter 3 — System Analysis (15–20 pages)
@@ -269,7 +269,7 @@ sign-off sheet (if not in front matter).
 | Figures | Numbered by chapter (Figure 3.2), caption **below**, referred to in the text; exported as PNG from draw.io/ProjectLibre — never photographed off a screen |
 | Tables | Numbered by chapter (Table 3.2), caption **above**; no table split across pages if avoidable |
 | Diagram text | Readable when printed (at least 9 pt); one diagram per page if large |
-| Code / SQL | Monospace (Consolas or Courier New) 10 pt in a bordered box; only relevant statements |
+| Code / SQL | Monospace (Consolas or Courier New) 10 pt in a bordered box; only melevant statements |
 | Money and dates | NPR with Nepali grouping (28,00,000); state BS or AD clearly |
 | Screenshots | Cropped to the relevant part; labelled like figures |
 | Binding | Spiral or soft binding as the department requires; one copy per group plus a PDF |

@@ -179,7 +179,7 @@ breakdown structure (WBS), and read the Gantt chart. **Lecture link:** Unit 2, S
 
 > **Vocabulary:** **WBS** = the work split into a tree (project → deliverables → tasks). **Summary
 > task** = a heading row in ProjectLibre that groups tasks (a WBS deliverable). **Gantt chart** = one bar
-> per task, time running left to right. **PERT expected time** te = (o + 4r + p) ÷ 6 from optimistic,
+> per task, time running left to right. **PERT expected time** te = (o + 4m + p) ÷ 6 from optimistic,
 > most-likely and pessimistic estimates.
 
 ### Before you start
@@ -189,7 +189,7 @@ breakdown structure (WBS), and read the Gantt chart. **Lecture link:** Unit 2, S
 
 **1. Calculate the PERT durations first** (paper or spreadsheet), then check:
 
-| ID | Activity | o / r / p (weeks) | te = (o + 4r + p) ÷ 6 |
+| ID | Activity | o / m / p (weeks) | te = (o + 4m + p) ÷ 6 |
 |----|----------|-------------------|-----------------------|
 | A | Initiate & plan project | 2 / 3 / 4 | (2 + 12 + 4) ÷ 6 = **3** |
 | B | Requirements determination | 5 / 6 / 13 | (5 + 24 + 13) ÷ 6 = **7** |
@@ -266,7 +266,7 @@ knows how long each task is, but not **what must happen first** — that is Lab 
 - **Wrong row:** select its number and press **Delete**; **Insert** (Task tab) adds a row above.
 
 ### Now do it for your organisation
-List **8–12 activities** for building your organisation's system, estimate o/r/p in weeks, compute te,
+List **8–12 activities** for building your organisation's system, estimate o/m/p in weeks, compute te,
 and group them under 4–7 deliverables. Enter them in `L02/OWN_plan.pod` as above; screenshot the WBS
 and Gantt views.
 
