@@ -1,5 +1,5 @@
 # IT 242 — Software Design and Development · Lab Manual (Student Workbook)
-### BIM 5th Semester · 16 weekly practicals · **for complete beginners**
+### BIM 5th Semester · 16 labs on 7 lab days (between units) · **for complete beginners**
 
 > **Read this first.** This manual assumes you have **never** used project-management software,
 > never drawn a data flow diagram on a computer, and never built a database table. Every step tells
@@ -13,6 +13,12 @@
 > lecture slides. Every lab first does the work on Model College (a worked example you can check),
 > then you **do it again for your own organisation** — and that second version becomes a chapter of
 > your group's **project report**.
+
+> **How the labs run.** There is no separate lab period. The 16 labs are done on **7 lab days**, each one
+> normal class placed between units (see `LAB_PLAN.md`). On a lab day the teacher demos the Model College
+> steps and you follow on your laptop. Your group then does the **"Now do it for your organisation"** part
+> at home, and it is checked at the start of the next lab day. Labs marked "homework" in `LAB_PLAN.md`
+> are only shown briefly: follow this manual's steps on your own.
 
 ---
 
@@ -57,7 +63,7 @@ not program the SIS; the only code you type is a database script in Lab 11.
 
 ## How to use this manual with your lab report
 
-After **every** lab, save into that week's folder: (1) the **file** you made (`.pod`, `.drawio`,
+After **every** lab, save into that lab's folder: (1) the **file** you made (`.pod`, `.drawio`,
 `.ods`/`.xlsx`, `.sql`, Penpot link); (2) a **screenshot or exported PNG** of the Model College result
 **and** of your own organisation's result; (3) a **two-line note** in your own words. Take screenshots
 as you go — never try to recreate them at the end of the semester.
@@ -65,13 +71,13 @@ as you go — never try to recreate them at the end of the semester.
 **Screenshot:** Windows **Windows + Shift + S** (drag a box, then Ctrl + V into your notes); macOS
 **Cmd + Shift + 4** (the picture lands on the Desktop).
 
-**Group project.** Work in a **group of 3–4** with **one real organisation** chosen in Lab 1. The
+**Pair project.** Work in a **pair** with **one real organisation** chosen in Lab 1 from `IT242_LAB_GUIDE.md`. The
 section **"Now do it for your organisation"** in each lab says what to produce; by Lab 16 those pieces
 *are* your analysis-and-design report. Model answer: `IT242_Sample_Project_Report.md` (Model College
 SIS). Write-up instructions: `IT242_Project_Report_Guide.md`.
 
 **Assessment** (same split as IT 220): printed lab report **50%** · viva voce **40%** (you must explain
-your *own* diagrams and numbers) · regularity and weekly sign-offs **10%**.
+your *own* diagrams and numbers) · regularity and lab-day sign-offs **10%**.
 
 All Model College numbers are collected in **Appendix B** — keep it open while you work.
 
@@ -83,7 +89,7 @@ All Model College numbers are collected in **Appendix B** — keep it open while
 
 ---
 
-## Lab 1 (Week 1) — Set up the tools; form groups; choose your organisation
+## Lab 1 (Pre-work) — Set up the tools; form groups; choose your organisation
 
 **Goal:** Install every tool, check each one opens, form your group, and choose the real
 organisation your report will be about. **Lecture link:** Unit 1.
@@ -129,7 +135,7 @@ library (switched on in Part 4). Every tool in this lab is therefore free on bot
 **8. Screenshot.** Open ProjectLibre, draw.io and your spreadsheet together; one screenshot →
 `L01/tools_installed.png`.
 
-**9. Form your group and choose your organisation.** Choose a **real** organisation that (a) runs a
+**9. Form your pair and choose your organisation.** Pick **one option** from `IT242_LAB_GUIDE.md` (the two pairs take different options), then find a **real** organisation of that type that (a) runs a
 **manual or half-manual** process (registers, Excel, paper forms), (b) you can **visit or phone at least
 twice** (Labs 6 and 16), (c) has **one contact person**, and (d) is **small** (one office or department).
 Good: a saving & credit cooperative, a clinic pharmacy, a school library, a hostel, a hardware shop
@@ -159,7 +165,7 @@ Every tool opens without errors; phpMyAdmin loaded once; a one-page profile with
   **Open** → **Open**. **Windows SmartScreen:** **More info → Run anyway** (official downloads only).
 - **XAMPP MySQL won't turn green:** another program uses its port — restart the PC and start MySQL
   first (see IT 220 Lab 1). On a Mac, use **MAMP** (step 6) rather than XAMPP.
-- **No laptop:** pair with a group member; use `app.diagrams.net` on lab computers.
+- **No laptop:** share with your partner; use `app.diagrams.net` on lab computers.
 
 ### Now do it for your organisation
 Fill the right-hand column. Phone or visit your contact person this week for permission, and collect
@@ -172,7 +178,7 @@ design.
 
 ---
 
-## Lab 2 (Week 2) — ProjectLibre I — tasks, durations, WBS, Gantt chart
+## Lab 2 (Lab Day 1) — ProjectLibre I — tasks, durations, WBS, Gantt chart
 
 **Goal:** Enter the SIS project's 10 activities (A–J) with PERT durations, group them into a work
 breakdown structure (WBS), and read the Gantt chart. **Lecture link:** Unit 2, S7–S9.
@@ -276,7 +282,7 @@ and Gantt views.
 
 ---
 
-## Lab 3 (Week 3) — ProjectLibre II — dependencies, network diagram, critical path
+## Lab 3 (Lab Day 1) — ProjectLibre II — dependencies, network diagram, critical path
 
 **Goal:** Link the tasks, let ProjectLibre calculate the schedule, and check its critical path against
 your hand CPM. **Lecture link:** Unit 2, S9.
@@ -371,7 +377,7 @@ instantly — but only on the logic **you** typed, so you must be able to check 
 
 ---
 
-## Lab 4 (Week 4) — ProjectLibre III — resources, costs, baseline, tracking
+## Lab 4 (Lab Day 1) — ProjectLibre III — resources, costs, baseline, tracking
 
 **Goal:** Add people and the NPR 28 lakh budget, fix an over-allocated person, save a **baseline**, then
 track progress at week 20 to forecast the real go-live. **Lecture link:** Unit 2, S10.
@@ -495,7 +501,7 @@ week slip in Mangsir — early enough to act — instead of in Chaitra.
 
 ---
 
-## Lab 5 (Week 5) — Spreadsheet feasibility — NPV, ROI, break-even, weighted scoring
+## Lab 5 (Lab Day 2) — Spreadsheet feasibility — NPV, ROI, break-even, weighted scoring
 
 **Goal:** Prove (or disprove) the SIS is worth NPR 28 lakh: discount five years of costs and benefits,
 compute **NPV**, **ROI** and **break-even**, run a sensitivity test, and rank projects by **weighted
@@ -628,7 +634,7 @@ selection consistent — provided weights are agreed first.
 
 ---
 
-## Lab 6 (Week 6) — Requirements gathering — interview guide, questionnaire, document analysis
+## Lab 6 (Lab Day 3) — Requirements gathering — interview guide, questionnaire, document analysis
 
 **Goal:** Plan and practise an **interview guide** (one key user), a **Google Forms questionnaire**
 (many users) and **document analysis** (real forms and receipts), and turn the results into
@@ -739,7 +745,7 @@ requirement must be **traceable** to a source and specific enough to test.
 
 ---
 
-## Lab 7 (Week 7) — draw.io I — DFD symbols & context diagram
+## Lab 7 (Lab Day 3) — draw.io I — DFD symbols & context diagram
 
 **Goal:** Learn draw.io, build a reusable **Gane & Sarson** symbol kit, and draw the SIS **context
 diagram**. **Lecture link:** Unit 5, S19.
@@ -821,7 +827,7 @@ reusable.
 
 ---
 
-## Lab 8 (Week 8) — draw.io II — level-0 / level-1 DFDs & balancing
+## Lab 8 (Lab Day 3) — draw.io II — level-0 / level-1 DFDs & balancing
 
 **Goal:** Open the **fee & exam-form subsystem** into a **level-0 DFD**, decompose process **4.0** into a
 **level-1 DFD**, and prove the diagrams are **balanced**. **Lecture link:** Unit 5, S20.
@@ -912,7 +918,7 @@ through a process.
 
 ---
 
-## Lab 9 (Week 9) — Decision tables in a spreadsheet
+## Lab 9 (Lab Day 4) — Decision tables in a spreadsheet
 
 **Goal:** Turn process **4.2**'s exam-form rules into a complete **16-rule decision table**, reduce it to
 **5 rules**, and build a working **extended-entry** late-fee table. **Lecture link:** Unit 5, S21.
@@ -1014,7 +1020,7 @@ boundaries (19 vs 20 days) are exactly what testers check.
 
 ---
 
-## Lab 10 (Week 10) — draw.io III — E-R diagram (crow's foot)
+## Lab 10 (Lab Day 4) — draw.io III — E-R diagram (crow's foot)
 
 **Goal:** Draw the SIS **E-R diagram** in crow's-foot notation — 11 entities with attributes and
 identifiers, 11 relationships (14 lines) with cardinality at both ends. **Lecture link:** Unit 5b,
@@ -1108,7 +1114,7 @@ appear only when you turn the model into tables.
 
 ---
 
-## Lab 11 (Week 11) — Normalization → relations → build tables in MySQL (XAMPP or MAMP / phpMyAdmin)
+## Lab 11 (Lab Day 5) — Normalization → relations → build tables in MySQL (XAMPP or MAMP / phpMyAdmin)
 
 **Goal:** Normalize an SIS document to 3NF, convert the Lab 10 E-R diagram into the **12 SIS relations**
 with PKs and FKs, **build them** in MySQL through phpMyAdmin, and prove the keys protect the data.
@@ -1383,7 +1389,7 @@ UNIQUE enforces the 1:1, CHECK enforces ranges.
 
 ---
 
-## Lab 12 (Week 12) — Form & report design — wireframes
+## Lab 12 (Lab Day 5) — Form & report design — wireframes
 
 **Goal:** Wireframe the SIS **fee-entry form** before and after redesign, and lay out the **semester
 result report**, using the Unit 6 guidelines. **Lecture link:** Unit 6, S32–S33.
@@ -1473,7 +1479,7 @@ labels, computed values, structured entry, task-ordered groups, specific feedbac
 
 ---
 
-## Lab 13 (Week 13) — Interface & dialogue design — dialogue diagram + clickable prototype
+## Lab 13 (Lab Day 5) — Interface & dialogue design — dialogue diagram + clickable prototype
 
 **Goal:** Draw the **dialogue diagram** for submitting an exam form on the student portal, then build a
 **clickable prototype** and walk both paths — dues pending and dues cleared. **Lecture link:** Unit 6,
@@ -1577,7 +1583,7 @@ with Parts 2 and 3.*
 
 ---
 
-## Lab 14 (Week 14) — UML I — use-case diagram, use-case description, activity diagram
+## Lab 14 (Lab Day 6) — UML I — use-case diagram, use-case description, activity diagram
 
 **Goal:** Draw the SIS **use-case diagram**, write the **use-case description** of "Pay Fee Online", and
 draw the exam-form **activity diagram** with swimlanes. **Lecture link:** Unit 8, S44–S45.
@@ -1683,7 +1689,7 @@ acts. All of them carry the same rule as your decision table: dues must be zero.
 
 ---
 
-## Lab 15 (Week 15) — UML II — class, sequence, state-machine diagrams
+## Lab 15 (Lab Day 6) — UML II — class, sequence, state-machine diagrams
 
 **Goal:** Draw the SIS **class diagram**, the **sequence diagram** for paying a fee by eSewa, and the
 **state machine** of an EXAM_FORM. **Lecture link:** Unit 8, S46–S48.
@@ -1815,11 +1821,122 @@ the same business rules as every earlier model.
 ---
 ---
 
+# BONUS — Build one module (during Unit 7, optional)
+
+---
+
+## Bonus Lab (during Unit 7) — Build and test one module in PHP + MySQL
+
+> **Optional, for extra credit.** The syllabus only asks for analysis and design, so you can skip this
+> lab and still get full marks. Pairs who do it learn how a design turns into a working program, which is
+> what Unit 7 (System Implementation) is about. They also get extra credit (see the Lab Guide §7).
+
+**Goal:** Turn part of your design into a **working program**. You will build one small module that
+saves data into the MySQL tables from Lab 11, and **test** it with written test cases.
+
+**You need:** MAMP (Mac) or XAMPP (Windows) running, the `model_college_sis` database from Lab 11, a code
+editor (VS Code, free), and the demo folder `fifth/lab_demo/sis_fee/` (the teacher shares it).
+
+> **Words you'll meet.** **Module** = one part of a system that does one job (here: fee payment).
+> **PHP** = a language that runs on the web server and talks to MySQL. **Validation** = checking input
+> before saving it. **Test case** = one input + the result you expect + the result you got.
+
+### Part A — Run the Model College fee module
+
+**1. Copy the folder into the web server.** Copy `sis_fee` into **`/Applications/MAMP/htdocs/`** (Mac)
+or **`C:\xampp\htdocs\`** (Windows).
+
+**2. Load the database.** If you still have `model_college_sis` from Lab 11, skip this step. Otherwise open
+phpMyAdmin → **SQL** → paste all of `schema.sql` → **Go**.
+
+**3. Check the settings.** Open `config.php`. MAMP: port `8889`, password `root` (already set). XAMPP:
+change the port to `3306` and the password to `''` (empty).
+
+**4. Open it:** `http://localhost:8888/sis_fee/` (MAMP) or `http://localhost/sis_fee/` (XAMPP).
+You should see the **Fee dues** list: Sita owes NPR 30,000 (overdue), Anita owes NPR 8,000, and Ram is Paid ✓.
+These are the same numbers as the Lab 11 dues query.
+
+**5. Record a payment.** Next to Sita, click **Record payment** → amount `10000`, method `eSewa` → **Save**.
+The **receipt** appears with "Still due NPR 20,000". Click **Payments report** and you see the new payment
+in the total.
+
+### Part B — Read the code (each file is one design piece)
+
+| File | What it does | Which earlier lab it comes from |
+|---|---|---|
+| `schema.sql` | The 12 tables + sample data | Lab 11 (database) |
+| `config.php`, `db.php` | Connects to MySQL; `h()` makes text safe to print | — |
+| `index.php` | **List page**: every invoice with billed, paid and due. Due is *calculated*, not stored | Lab 11 dues query; Lab 12 report layout |
+| `pay.php` | **Entry form**: checks the rules, then saves with a *prepared statement* | Lab 12 fee form; Lab 9 rules; Lab 15 sequence diagram |
+| `receipt.php` | **Output**: the receipt for one payment | Lab 12 report design |
+| `payments.php` | **Report**: payments between two dates, with totals by method | Lab 12 report design |
+
+Open `pay.php` and find the `if` lines under "check every rule". Each line is one business rule, and each
+rule needs a test.
+
+> **Why `?` in the SQL?** `INSERT … VALUES (?, ?, ?, ?)` sends the user's input *separately* from the SQL.
+> Someone who types `x' OR '1'='1` into a box cannot change your query. This is how you stop **SQL
+> injection**. Never build SQL by joining strings with user input.
+
+### Part C — Test it (write this table in your report)
+
+| # | Test | Input | Expected result | Actual | Pass? |
+|---|---|---|---|---|---|
+| T1 | Normal payment | INV-622, 10000, eSewa, today | Saved; receipt shows still due NPR 20,000 | | |
+| T2 | Pays more than the due | INV-622, 50000 | "Amount is more than the due"; nothing saved | | |
+| T3 | Zero amount | 0 | "Amount must be more than 0" | | |
+| T4 | Not a number | abc | "Amount must be a number" | | |
+| T5 | Future date | 2030-01-01 | "Payment date cannot be in the future" | | |
+| T6 | Invoice that doesn't exist | `pay.php?invoice=INV-999` | "No invoice INV-999" | | |
+| T7 | SQL injection | `pay.php?invoice=x' OR '1'='1` | "No invoice …"; no data shown | | |
+| T8 | Fully paid invoice | INV-5521 (Ram) in the list | Shows "Paid ✓", no payment button | | |
+| T9 | Report total | Payments report for this year | Total = sum of the rows | | |
+| T10 | Database rule | In phpMyAdmin: `INSERT INTO payment VALUES (999,'INV-999',500,'cash','2026-11-20');` | `#1452` foreign key error | | |
+
+Run each test, then fill in **Actual** and **Pass?**. A test that fails is not a disaster: write down what
+happened and fix the code. That is what testing is for.
+
+### Now do it for your organisation
+
+Pick **one** module from your own design: the one with the most important form. For example:
+
+| Option | Module to build |
+|---|---|
+| Cooperative | Record a deposit (or an instalment), plus the member's balance list |
+| Clinic | Book an appointment, plus the day's appointment list |
+| Pharmacy | Record a sale with batch and expiry check, plus the stock list |
+| Hostel | Collect the monthly fee, plus the dues list |
+| Shop | Credit sale or credit payment, plus the udharo (dues) list |
+| Hotel | Check in a guest, plus the room status list |
+| Institute | Collect a fee instalment, plus the batch fee list |
+| Futsal or gym | Book a slot (no double booking), plus the day's slot chart |
+
+1. Copy `sis_fee` to `OWN_module`. Change `config.php` to your database (from Lab 11).
+2. Change the SQL in `index.php` (list), `pay.php` (form + rules) and `receipt.php` (output) to your tables
+   and columns. Keep the same structure: **read → check rules → save with `?` → show the result**.
+3. Put **your** business rules in the form checks. Use your decision table (Lab 9) if it applies.
+4. Write **8–10 test cases** like Part C, including at least one SQL-injection test and one foreign-key
+   test. Run them and fill in the results.
+
+**Save in `BONUS/`:** the code folder (zipped), screenshots of the list, the form with an error, the form
+saved, and the output page, plus the filled test table. In the report this becomes **Chapter 6 —
+Implementation and testing (bonus)**.
+
+**If it goes wrong:**
+- **"Cannot connect to MySQL"**: MAMP/XAMPP is not started, or the port or password in `config.php` is wrong.
+- **Blank white page**: a PHP typing mistake. MAMP: look in `/Applications/MAMP/logs/php_error.log`;
+  XAMPP: look in `C:\xampp\php\logs\php_error_log`.
+- **"Unknown column"**: the column name in your SQL doesn't match your table. Check it in phpMyAdmin → Structure.
+- **The page shows PHP code as text**: you opened the file directly. Open it through `http://localhost…`.
+
+---
+---
+
 # PART 5 — The project report (Lab 16)
 
 ---
 
-## Lab 16 (Week 16) — Finalise & present the analysis-and-design project report; viva
+## Lab 16 (Lab Day 7) — Finalise & present the analysis-and-design project report; viva
 
 **Goal:** Assemble Labs 1–15 into your group's **analysis-and-design report**, check that the models
 agree, present it in **10 minutes**, and defend **your own** work in the viva. **Lecture link:** all units.
@@ -1934,26 +2051,27 @@ design ready to build.
 | Dialogue | 0 Login · 1 Menu · 2 Exam form · 3 Dues notice · 4 Review · 5 Pay fees · 6 Submitted |
 | UML | 6 actors + Portal User, 12 use cases, 3 «include», 1 «extend» · activity 4 lanes, 10 actions · 12 classes · sequence 6 lifelines, 12 messages · EXAM_FORM 5 states, 8 transitions |
 
-## Appendix C — Weekly deliverables and sign-off
+## Appendix C — Deliverables and sign-off (checked at the next lab day)
 
-| Lab | Model College output | Own-organisation output | Signed |
-|-----|----------------------|-------------------------|--------|
-| L1 | Tools screenshot | Organisation profile | |
-| L2 | SIS WBS + Gantt (A–J) | WBS, PERT table, Gantt | |
-| L3 | Critical path 38 wk, slack, what-if | Critical path + what-if | |
-| L4 | NPR 28 L plan, baseline, week-20 tracking (week 40) | Costed, baselined, tracked plan | |
-| L5 | NPV 2,32,560 · ROI 5.39% · BE 4.53 yr · scoring | NPV/ROI/break-even + sensitivity | |
-| L6 | Interview guide, Google Form, document findings | Interview, ≥ 15 responses, findings | |
-| L7 | SIS context diagram | Context diagram | |
-| L8 | Level-0, level-1 of 4.0, balancing | Level-0, level-1, balancing | |
-| L9 | 16 → 5 rule table; late-fee table | Decision table(s) | |
-| L10 | SIS ERD | ERD + store ↔ entity table | |
-| L11 | 12 tables, key tests, Designer view | Normalization, script, Designer view | |
-| L12 | Fee form before/after; result report | Form before/after; report; usability test | |
-| L13 | Dialogue diagram; prototype | Dialogue diagram; prototype | |
-| L14 | Use cases; "Pay Fee Online"; activity | Use cases, description, activity | |
-| L15 | Class; eSewa sequence; EXAM_FORM states | Class, sequence, state machine | |
-| L16 | — | Report + presentation + viva | |
+| Lab | Lab day | Model College output | Own-organisation output | Signed |
+|-----|-----|----------------------|-------------------------|--------|
+| L1 | Pre-work | Tools screenshot | Organisation profile | |
+| L2 | 1 | SIS WBS + Gantt (A–J) | WBS, PERT table, Gantt | |
+| L3 | 1 | Critical path 38 wk, slack, what-if | Critical path + what-if | |
+| L4 | 1 | NPR 28 L plan, baseline, week-20 tracking (week 40) | Costed, baselined, tracked plan | |
+| L5 | 2 | NPV 2,32,560 · ROI 5.39% · BE 4.53 yr · scoring | NPV/ROI/break-even + sensitivity | |
+| L6 | 3 | Interview guide, Google Form, document findings | Interview, ≥ 15 responses, findings | |
+| L7 | 3 | SIS context diagram | Context diagram | |
+| L8 | 3 | Level-0, level-1 of 4.0, balancing | Level-0, level-1, balancing | |
+| L9 | 4 | 16 → 5 rule table; late-fee table | Decision table(s) | |
+| L10 | 4 | SIS ERD | ERD + store ↔ entity table | |
+| L11 | 5 | 12 tables, key tests, Designer view | Normalization, script, Designer view | |
+| L12 | 5 | Fee form before/after; result report | Form before/after; report; usability test | |
+| L13 | 5 | Dialogue diagram; prototype | Dialogue diagram; prototype | |
+| L14 | 6 | Use cases; "Pay Fee Online"; activity | Use cases, description, activity | |
+| L15 | 6 | Class; eSewa sequence; EXAM_FORM states | Class, sequence, state machine | |
+| Bonus | Unit 7 | Fee module runs; T1–T10 filled | One own module + 8–10 test cases | |
+| L16 | 7 | — | Report + presentation + viva | |
 
 > **Next:** write up your group's report with `IT242_Project_Report_Guide.md`, compare it with
-> `IT242_Sample_Project_Report.md`, and get each lab signed off every week.
+> `IT242_Sample_Project_Report.md`, and get each lab signed off at the next lab day.

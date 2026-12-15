@@ -1,12 +1,12 @@
 # IT 242 — Laboratory Work Record & Viva Question Set (Instructor Copy)
 ### Software Design and Development · BIM 5th Semester · ProjectLibre · draw.io · Spreadsheet · XAMPP/MAMP · Penpot · draw.io UML
 
-> 📘 Step-by-step instructions for every lab: **[IT242_Lab_Manual.md](IT242_Lab_Manual.md)** · weekly plan: [LAB_PLAN.md](LAB_PLAN.md) · group project: [IT242_Project_Report_Guide.md](IT242_Project_Report_Guide.md) · model report: [IT242_Sample_Project_Report.md](IT242_Sample_Project_Report.md)
+> 📘 Step-by-step instructions for every lab: **[IT242_Lab_Manual.md](IT242_Lab_Manual.md)** · lab-day plan: [LAB_PLAN.md](LAB_PLAN.md) · group project: [IT242_Project_Report_Guide.md](IT242_Project_Report_Guide.md) · model report: [IT242_Sample_Project_Report.md](IT242_Sample_Project_Report.md)
 
 This is the **instructor/examiner** companion to the student docs. It lists every lab work, what the
 students do, the **expected output (model answer) for the Model College part**, common mistakes, a
-marking checklist, and the **viva questions with model answers**. It maps 1:1 to the 16 weekly
-practicals in [LAB_PLAN.md](LAB_PLAN.md) and to the student-facing [Lab Questions](IT242_Lab_Questions.md).
+marking checklist, and the **viva questions with model answers**. It maps 1:1 to the 16 labs
+(on 7 lab days) in [LAB_PLAN.md](LAB_PLAN.md) and to the student-facing [Lab Questions](IT242_Lab_Questions.md).
 
 - **Running case:** the **Model College SIS** (fictional; facts in `../CASE_BIBLE.md`). Every number in
   the model answers below is the number in the lecture decks (Units 2, 4, 5, 5b, 6, 8).
@@ -61,32 +61,32 @@ the **viva** (40%). See [Assessing the group project report and presentation](#a
 
 ---
 
-## List of Lab Works (16) → weekly sessions
+## List of Lab Works (16) → 7 lab days
 
-| Lab | Title | Week | Lecture link |
+| Lab | Title | Lab day | Lecture link |
 |-----|-------|------|--------------|
-| 1 | Set up the tools; form groups; choose your organisation | 1 | U1 |
-| 2 | ProjectLibre I — tasks, durations, WBS, Gantt chart | 2 | U2 S7–S8 |
-| 3 | ProjectLibre II — dependencies, network diagram, critical path | 3 | U2 S9 |
-| 4 | ProjectLibre III — resources, costs, baseline, tracking | 4 | U2 S10 |
-| 5 | Spreadsheet feasibility — NPV, ROI, break-even, weighted scoring | 5 | U4 S11, S14 |
-| 6 | Requirements gathering — interview guide, questionnaire, document analysis | 6 | U5 S16–S18 |
-| 7 | draw.io I — DFD symbols & context diagram | 7 | U5 S19 |
-| 8 | draw.io II — level-0 / level-1 DFDs & balancing | 8 | U5 S20 |
-| 9 | Decision tables in a spreadsheet | 9 | U5 S21 |
-| 10 | draw.io III — E-R diagram (crow's foot) | 10 | U5b S22–S27 |
-| 11 | Normalization → relations → build tables in MySQL (XAMPP or MAMP / phpMyAdmin) | 11 | U6 S28–S31 |
-| 12 | Form & report design — wireframes | 12 | U6 S32–S33 |
-| 13 | Interface & dialogue design — dialogue diagram + clickable prototype | 13 | U6 S34–S35 |
-| 14 | UML I — use case, use-case description, activity diagram | 14 | U8 S44–S45 |
-| 15 | UML II — class, sequence, state-machine diagrams | 15 | U8 S46–S48 |
-| 16 | Finalise & present the project report; viva | 16 | all |
+| 1 | Set up the tools; form groups; choose your organisation | Pre-work | U1 |
+| 2 | ProjectLibre I — tasks, durations, WBS, Gantt chart | Lab Day 1 | U2 S7–S8 |
+| 3 | ProjectLibre II — dependencies, network diagram, critical path | Lab Day 1 | U2 S9 |
+| 4 | ProjectLibre III — resources, costs, baseline, tracking | Lab Day 1 | U2 S10 |
+| 5 | Spreadsheet feasibility — NPV, ROI, break-even, weighted scoring | Lab Day 2 | U4 S11, S14 |
+| 6 | Requirements gathering — interview guide, questionnaire, document analysis | Lab Day 3 | U5 S16–S18 |
+| 7 | draw.io I — DFD symbols & context diagram | Lab Day 3 | U5 S19 |
+| 8 | draw.io II — level-0 / level-1 DFDs & balancing | Lab Day 3 | U5 S20 |
+| 9 | Decision tables in a spreadsheet | Lab Day 4 | U5 S21 |
+| 10 | draw.io III — E-R diagram (crow's foot) | Lab Day 4 | U5b S22–S27 |
+| 11 | Normalization → relations → build tables in MySQL (XAMPP or MAMP / phpMyAdmin) | Lab Day 5 | U6 S28–S31 |
+| 12 | Form & report design — wireframes | Lab Day 5 | U6 S32–S33 |
+| 13 | Interface & dialogue design — dialogue diagram + clickable prototype | Lab Day 5 | U6 S34–S35 |
+| 14 | UML I — use case, use-case description, activity diagram | Lab Day 6 | U8 S44–S45 |
+| 15 | UML II — class, sequence, state-machine diagrams | Lab Day 6 | U8 S46–S48 |
+| 16 | Finalise & present the project report; viva | Lab Day 7 | all |
 
-> **Note on sequencing.** Some labs run a week or so ahead of the matching lecture (Labs 2–4 start
-> before Unit 2 finishes; Labs 14–15 come as Unit 8 is still being taught). This is deliberate: the
-> Model College steps are complete instructions, so a beginner can follow them first and recognise the
-> idea when the lecture explains it. Where a lab is ahead, give a 5-minute board summary of the concept
-> before the steps.
+> **Note on sequencing.** There is no separate lab period: the labs run as **7 lab days**, one class each,
+> placed right after the unit they need (Day 1 after Unit 2, Day 2 after Unit 4, Day 3 after Unit 5, Day 4
+> after Unit 5b, Day 5 after Unit 6, Day 6 after Unit 8, Day 7 presentations + viva). In class, demo the
+> Model College steps; each group does the own-organisation part as homework, signed off at the next lab
+> day. See `LAB_PLAN.md`.
 
 ---
 
@@ -95,7 +95,8 @@ the **viva** (40%). See [Assessing the group project report and presentation](#a
 ## Lab Work 1 — Set up the tools; form groups; choose your organisation
 **Objective:** Get every tool working and pick the real organisation the group project will model.
 **Students do:** Install ProjectLibre, draw.io desktop, LibreOffice Calc (Excel optional), XAMPP (Windows) / MAMP (Mac); create a
-Google account for Forms and a Penpot account; form groups of 3–4; choose an organisation they can
+Google account for Forms and a Penpot account; form **pairs** (4 students → 2 pairs); each pair picks a different option from
+[IT242_LAB_GUIDE.md](IT242_LAB_GUIDE.md) and finds a real organisation of that type they can
 actually visit (a cooperative, clinic, school, hotel, hardware shop, municipality ward office); write a
 1-page profile.
 **Expected output (Model College):** each tool opens; XAMPP/MAMP shows MySQL running. Model profile to show the
@@ -579,6 +580,41 @@ machine with states named as actions ("Checking fee" as a verb) or overlapping g
   guard [dues = 0] on FeeCheck, and (in Lab 14) the activity decision. **(Key question of the lab.)**
 - *Class diagram vs ERD?* → Same things, but classes also carry operations (behaviour).
 
+## Bonus Lab — Build and test one module (during Unit 7, optional)
+**Objective:** See a design become a working program (Unit 7: coding, testing). Extra credit only. The
+syllabus requires analysis and design, so no student loses marks for skipping it.
+**Demo code:** `fifth/lab_demo/sis_fee/`. It is plain PHP + PDO on the Lab 11 `model_college_sis` database:
+dues list → record payment (validation + prepared statement) → receipt → payments report. It was tested
+on MySQL 8 and PHP 8.4.
+**In class (or as a self-study handout if there is no free period):**
+1. Run it from MAMP/XAMPP `htdocs`.
+2. Pay NPR 10,000 against INV-622.
+3. Walk through `pay.php`, showing that each `if` is one fee rule.
+4. Show the `x' OR '1'='1` test failing safely.
+**Expected output (Model College):** dues list with Sita 30,000 overdue, Anita 8,000, Ram Paid ✓. After T1,
+receipt R-903 shows still due NPR 20,000, and the payments report total for 2026 is NPR 75,000. T2–T7 show
+the error messages in the Lab Manual. T10 gives `#1452`.
+**Own organisation:** one module (form + list + output) on their own Lab 11 tables, plus 8–10 test cases
+that include an injection test and a foreign-key test.
+**Common mistakes:**
+- SQL built by joining strings with input (`"... WHERE id='$id'"`). Make them redo it with `?`.
+- The due amount stored in a column instead of calculated.
+- No server-side checks (only HTML `required`).
+- The test table filled in without actually running the tests. Ask them to run T2 live.
+**Marking (extra credit, up to 5 marks, which can only make up marks lost elsewhere in the lab report, never
+above the maximum):** runs (1) · rules checked on the server (1) · prepared statements (1) · test table
+run honestly (1) · can explain the code in the viva (1).
+**Viva questions:**
+- *Why the `?` in your INSERT?* → (So input is sent separately from the SQL and cannot change the query.
+  This prevents SQL injection.)
+- *Where is the "amount more than due" rule checked, and why also not only in the browser?* → (In
+  `pay.php` before the INSERT. Browser checks can be bypassed, so the server must check.)
+- *Why is "due" not a column?* → (It is derived: billed − sum of payments. Storing it would let it go out
+  of step. This is the same decision as Lab 11.)
+- *Which test failed first, and what did you change?* → (Any honest answer that shows they ran the tests.)
+
+---
+
 ## Lab Work 16 — Finalise & present the project report; viva
 **Objective:** Present the group's analysis-and-design report and defend it individually.
 **Students do:** finalise the group report (own organisation, Labs 2–15 versions); give a 10-minute
@@ -623,10 +659,10 @@ as **Q16 inside the lab report (50%)** and the presentation + defence inside the
 | Answers to questions — including a live change to one diagram | 3 |
 | Time kept; slides readable | 1 |
 
-**Individual marks in a group:** the report must carry a contribution table (who did which chapter). The
-presentation and viva marks are **individual** — a student who cannot explain a model their group
+**Individual marks in a pair:** the report must carry a contribution table (who did which chapter). The
+presentation and viva marks are **individual** — a student who cannot explain a model their pair
 submitted loses those marks even if the report is strong. Red flags: models from a different
-organisation than the profile, identical diagrams across groups, a report with Model College numbers
+organisation than the profile, identical diagrams across pairs, a report with Model College numbers
 left in it.
 
 ---

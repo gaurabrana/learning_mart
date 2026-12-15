@@ -1,9 +1,9 @@
 # IT 242 — Group Project Report Guide (Analysis and Design of a Real Organisation)
 
 **Course:** IT 242 Software Design and Development · BIM 5th Semester
-**Who this is for:** every student group, from Lab 1 to the final viva.
+**Who this is for:** every student pair, from Lab 1 to the final viva.
 **Read with:** `IT242_Sample_Project_Report.md` (the model report on the fictional Model College SIS)
-and `LAB_PLAN.md` (the 16-week lab plan).
+and `LAB_PLAN.md` (16 labs on 7 lab days).
 
 ---
 
@@ -12,7 +12,9 @@ and `LAB_PLAN.md` (the 16-week lab plan).
 The syllabus says: *"Students should also prepare a report that includes at least analysis and
 design phases of software development considering any appropriate organization."*
 
-In plain words, your group will:
+In plain words, your pair will:
+
+0. choose **one option** from `IT242_LAB_GUIDE.md` (the two pairs must choose different options);
 
 1. choose a **real organisation** near you that has a real information problem;
 2. study how it works today (with its permission);
@@ -25,9 +27,9 @@ In plain words, your group will:
 You do **not** have to write program code. You must produce a design that a developer could build
 from.
 
-Every weekly lab first shows a step on the Model College SIS, and then your group repeats that step
-for **your own organisation**. If you do each lab's "own organisation" part every week, the report
-is 80% written by Week 15.
+Every lab day first shows a step on the Model College SIS, and then your group repeats that step
+for **your own organisation**. If you do each lab's "own organisation" part before the next lab day, the
+report is 80% written by Lab Day 6.
 
 ---
 
@@ -47,6 +49,9 @@ is 80% written by Week 15.
 
 ### 2.2 Suitable Nepali organisation types (with a typical system to design)
 
+> **This batch chooses from the 8 options in `IT242_LAB_GUIDE.md`.** The table below lists more types,
+> for a pair that proposes its own idea (teacher approval needed).
+
 | Organisation type | System you could analyse and design | Typical entities |
 |---|---|---|
 | Savings and credit cooperative | Member, deposit and loan management | Member, Account, Deposit, Loan, Instalment, Collector |
@@ -65,8 +70,8 @@ is 80% written by Week 15.
 | Restaurant or café | Orders, tables, menu, billing | Table, Order, Item, Bill, Staff |
 | Vehicle repair workshop | Job cards, parts, billing | Customer, Vehicle, Job, Part, Mechanic, Bill |
 
-Two groups in the same section may **not** study the same organisation. Two groups may study the
-same *type* (e.g. two different cooperatives), but each must have its own evidence.
+The two pairs may **not** choose the same option, so their organisations are of different types and their
+diagrams cannot be shared.
 
 ### 2.3 Getting access and consent
 
@@ -93,57 +98,56 @@ same *type* (e.g. two different cooperatives), but each must have its own eviden
 6. **Give back.** Present your final design to the organisation and give them a copy. This is good
    practice and often leads to a good recommendation letter.
 
-**Deadline:** the organisation must be chosen and the consent letter signed by the end of **Week 1
-(Lab L1)**. A one-page **organisation profile** is due the same week.
+**Deadline:** the organisation must be chosen and the consent letter signed before **Lab Day 1
+(Lab L1 pre-work)**. A one-page **organisation profile** is due the same week.
 
 ---
 
-## 3. Group size and roles
+## 3. Pairs and roles
 
-- **Group size: 3–5 students; 4 is ideal.** Groups of 1–2 are not allowed (too much work); groups
-  of 6 or more are not allowed (someone always does nothing).
-- Every member must be able to explain **every** chapter in the viva, not only their own part.
-- Rotate the "lead" for each lab so everyone draws each kind of diagram at least once.
+- **Work in pairs (2 students).** The class has 4 students, so there are 2 pairs, each with a different organisation.
+- Each student **leads** half of the work, but **both** must be able to explain **every** chapter in
+  the viva. Each student draws at least one DFD, one ER/UML diagram and one form themselves.
+- Review each other's work before each lab day's sign-off.
 
-| Role | Leads on | Also responsible for |
+| Student | Leads on | Report chapters |
 |---|---|---|
-| Project manager / editor | Ch2 planning: Gantt, critical path, feasibility; final formatting | Meeting log; contact with the organisation; deadlines |
-| Requirements analyst | Ch3: interviews, questionnaire, observation, DFDs, decision tables | Appendix A and B; keeping the findings table |
-| Data modeller | Ch3.7 E-R; Ch4.1–4.3 normalization, relations, MySQL tables | Data dictionary; consistency of names across models |
-| Interface and UML designer | Ch4.4–4.5 forms, reports, dialogues; Ch5 UML | Prototype; figure numbering |
-| (5th member) Quality reviewer | Checks every chapter against the checklist in §10 | Presentation slides; references |
+| A — planner and analyst | Organisation profile; Gantt, critical path, feasibility; interviews, questionnaire, DFDs, decision tables | Ch1, Ch2, Ch3.1–3.6 |
+| B — data and interface designer | E-R diagram; normalization, MySQL tables, data dictionary; forms, reports, dialogues, prototype; UML | Ch3.7, Ch4, Ch5 |
+| Both | Visits to the organisation; contact person; Ch6; presentation; final formatting | Ch6, front matter |
 
 Keep a short **meeting log** (date, who attended, what was decided, who does what by when). Put it
-in the appendices. It protects honest members if a group dispute reaches the instructor.
+in the appendices. It shows who did what if there is a dispute.
 
 ---
 
 ## 4. Which lab produces which section
 
 Each lab's "own organisation" output is a ready-made section of your report. Get it signed in the
-lab, then paste it into the report the same week.
+lab, then paste it into the report straight away.
 
-| Lab | Week | Lab activity | Report section it produces |
+| Lab | Lab day | Lab activity | Report section it produces |
 |---|---|---|---|
-| L1 | 1 | Set up tools; form groups; choose organisation | 1.2 Organisation profile; consent letter (appendix) |
-| L2 | 2 | ProjectLibre I — tasks, durations, WBS, Gantt | 2.4 WBS and Gantt chart |
-| L3 | 3 | ProjectLibre II — dependencies, network, critical path | 2.4 Network diagram, CPM table, critical path |
-| L4 | 4 | ProjectLibre III — resources, costs, baseline, tracking | 2.4 Costed plan and baseline; cost figures for 2.3.1 |
-| L5 | 5 | Spreadsheet feasibility — NPV, ROI, break-even, weighted scoring | 2.1 Project selection; 2.3.1 Economic feasibility |
-| L6 | 6 | Requirements gathering — interview guide, questionnaire, documents | 3.1 Methods and findings; 3.2 Requirements; Appendix A–B |
-| L7 | 7 | draw.io I — DFD symbols and context diagram | 3.3 Context diagram |
-| L8 | 8 | draw.io II — level-0 and level-1 DFDs, balancing | 3.4 Level-0 DFD; 3.5 Level-1 DFD and balancing check |
-| L9 | 9 | Decision tables in a spreadsheet | 3.6 Decision tables (full and reduced) |
-| L10 | 10 | draw.io III — E-R diagram (crow's foot) | 3.7 E-R diagram and business rules |
-| L11 | 11 | Normalization → relations → MySQL tables | 4.1 Normalization; 4.2 Schema and data dictionary; 4.3 Physical design |
-| L12 | 12 | Form and report design — wireframes | 4.4 Form and report designs |
-| L13 | 13 | Interface and dialogue design — dialogue diagram, prototype | 4.5 Interface and dialogue design |
-| L14 | 14 | UML I — use case, use-case description, activity | 5.1–5.3 |
-| L15 | 15 | UML II — class, sequence, state machine | 5.4–5.6 |
-| L16 | 16 | Finalise report; presentation; viva | Ch1 (final), Ch6, front matter; presentation |
+| L1 | Pre-work | Set up tools; form groups; choose organisation | 1.2 Organisation profile; consent letter (appendix) |
+| L2 | 1 | ProjectLibre I — tasks, durations, WBS, Gantt | 2.4 WBS and Gantt chart |
+| L3 | 1 | ProjectLibre II — dependencies, network, critical path | 2.4 Network diagram, CPM table, critical path |
+| L4 | 1 | ProjectLibre III — resources, costs, baseline, tracking | 2.4 Costed plan and baseline; cost figures for 2.3.1 |
+| L5 | 2 | Spreadsheet feasibility — NPV, ROI, break-even, weighted scoring | 2.1 Project selection; 2.3.1 Economic feasibility |
+| L6 | 3 | Requirements gathering — interview guide, questionnaire, documents | 3.1 Methods and findings; 3.2 Requirements; Appendix A–B |
+| L7 | 3 | draw.io I — DFD symbols and context diagram | 3.3 Context diagram |
+| L8 | 3 | draw.io II — level-0 and level-1 DFDs, balancing | 3.4 Level-0 DFD; 3.5 Level-1 DFD and balancing check |
+| L9 | 4 | Decision tables in a spreadsheet | 3.6 Decision tables (full and reduced) |
+| L10 | 4 | draw.io III — E-R diagram (crow's foot) | 3.7 E-R diagram and business rules |
+| L11 | 5 | Normalization → relations → MySQL tables | 4.1 Normalization; 4.2 Schema and data dictionary; 4.3 Physical design |
+| L12 | 5 | Form and report design — wireframes | 4.4 Form and report designs |
+| L13 | 5 | Interface and dialogue design — dialogue diagram, prototype | 4.5 Interface and dialogue design |
+| L14 | 6 | UML I — use case, use-case description, activity | 5.1–5.3 |
+| L15 | 6 | UML II — class, sequence, state machine | 5.4–5.6 |
+| Bonus | Unit 7 | Build and test one module in PHP + MySQL (optional) | Ch6 Implementation and testing (bonus) |
+| L16 | 7 | Finalise report; presentation; viva | Ch1 (final), Ch6, front matter; presentation |
 
 Technical, operational, schedule, legal and political feasibility (2.3.2–2.3.6) are written from
-your interviews and lecture notes (Unit 4) in Weeks 5–6.
+your interviews and lecture notes (Unit 4) between Lab Days 2 and 3.
 
 ---
 
@@ -156,7 +160,7 @@ limits — a clear diagram is worth more than an extra page of text.
 
 | Item | What it must contain |
 |---|---|
-| Cover page | Report title ("Analysis and Design of a … System for …"), course name and code, BIM 5th semester, group number, members with roll numbers, submitted to, college, date |
+| Cover page | Report title ("Analysis and Design of a … System for …"), course name and code, BIM 5th semester, pair number, both students with roll numbers, submitted to, college, date |
 | Certificate | Supervisor's certificate with signature lines for supervisor, internal and external examiners |
 | Lab sign-off sheet | L1–L16 with the instructor's initials |
 | Acknowledgement | ½ page — the organisation, the people who helped, the instructor |
@@ -237,6 +241,18 @@ limits — a clear diagram is worth more than an extra page of text.
 - **5.6** State machine diagram for one important object with a lifecycle (an order, a loan, a
   booking…).
 - **5.7** A short table showing how the UML models agree with the DFD/E-R models.
+
+### Chapter 6 (bonus only) — Implementation and Testing (4–6 pages)
+
+Only for pairs who do the **Bonus Lab** (Unit 7). It covers:
+- which module you built and why you chose it;
+- the tools used (PHP, MySQL, MAMP/XAMPP);
+- screenshots of the list, the form showing an error, the saved form and the output;
+- one short code extract (the INSERT with `?`), explained;
+- the test-case table (8–10 tests, all run);
+- what failed and how you fixed it.
+
+When you include it, **Conclusion becomes Chapter 7**.
 
 ### Chapter 6 — Conclusion and Future Work (1–2 pages)
 
@@ -346,7 +362,7 @@ the viva) are judged. Adjust to your college's internal-assessment rules.
 |---|---|---|
 | 1 | Choosing an organisation you never visit; inventing the "findings" | Visit at least 3 times; every finding must name its evidence |
 | 2 | Copying the Model College diagrams and changing the labels | Draw from your own organisation's processes; examiners compare |
-| 3 | No consent letter, or real personal data in the report | Get the letter in Week 1; anonymise everything |
+| 3 | No consent letter, or real personal data in the report | Get the letter before Lab Day 1; anonymise everything |
 | 4 | NPV/ROI with no working, or adding rupees from different years | Show the discount factors and the PV table; compute in Calc |
 | 5 | Critical path = "the most important activities" | Critical = zero slack = the longest path; show ES/EF/LS/LF |
 | 6 | Data stores or flows on the context diagram that don't belong | Context: one process, entities, flows; no stores |

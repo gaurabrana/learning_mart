@@ -53,7 +53,7 @@ the group during the semester and is, to the best of my knowledge, their own.
 | Internal examiner | ____________________ | __________ | ________ |
 | External examiner | ____________________ | __________ | ________ |
 
-*(The lab sign-off sheet, signed weekly by the instructor for Labs L1–L16, is attached after
+*(The lab sign-off sheet, signed by the instructor at each lab day for Labs L1–L16, is attached after
 this page.)*
 
 ---
@@ -68,7 +68,7 @@ interviews during their busiest season, let us observe the fee counter on deadli
 blank copies of their registers, receipts and forms. We also thank the 412 students who answered our
 online questionnaire.
 
-We thank our lab instructor for guiding each weekly lab, checking our diagrams and pushing us to make
+We thank our lab instructor for guiding each lab day, checking our diagrams and pushing us to make
 every number in this report traceable to evidence. Finally, we thank our families for their support.
 
 — Group 7

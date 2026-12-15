@@ -1,7 +1,7 @@
 # IT 242 — Lab Report Format (printed A4)
 ### Software Design and Development · How to prepare and print your lab report
 
-> 📘 Step-by-step instructions for every lab: **[IT242_Lab_Manual.md](IT242_Lab_Manual.md)** · weekly plan: [LAB_PLAN.md](LAB_PLAN.md) · group project: [IT242_Project_Report_Guide.md](IT242_Project_Report_Guide.md) · model report: [IT242_Sample_Project_Report.md](IT242_Sample_Project_Report.md)
+> 📘 Step-by-step instructions for every lab: **[IT242_Lab_Manual.md](IT242_Lab_Manual.md)** · lab-day plan: [LAB_PLAN.md](LAB_PLAN.md) · group project: [IT242_Project_Report_Guide.md](IT242_Project_Report_Guide.md) · model report: [IT242_Sample_Project_Report.md](IT242_Sample_Project_Report.md)
 
 Your lab report is the document you submit and are examined on. It must, on its own, prove that you
 planned, analysed and designed the **Model College SIS** yourself — in ProjectLibre, a spreadsheet,
@@ -141,5 +141,5 @@ DFD, a wrong crow's foot, a baseline saved too late) and how you found and fixed
 
 > **Companion documents:** [IT242_Lab_Questions.md](IT242_Lab_Questions.md) (what to answer),
 > [IT242_Project_Report_Guide.md](IT242_Project_Report_Guide.md) (the separate group report),
-> [LAB_PLAN.md](LAB_PLAN.md) (week-by-week plan), and
+> [LAB_PLAN.md](LAB_PLAN.md) (lab-day plan), and
 > [IT242_Lab_Work_and_Viva.md](IT242_Lab_Work_and_Viva.md) (instructor/viva copy).

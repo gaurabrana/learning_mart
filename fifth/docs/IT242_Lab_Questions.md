@@ -1,7 +1,7 @@
 # IT 242 — Lab Questions (answer from your own diagrams and files)
 ### Software Design and Development · BIM 5th Semester · ProjectLibre · draw.io · Spreadsheet · XAMPP/MAMP · Penpot · draw.io UML
 
-> 📘 Step-by-step instructions for every lab: **[IT242_Lab_Manual.md](IT242_Lab_Manual.md)** · weekly plan: [LAB_PLAN.md](LAB_PLAN.md) · group project: [IT242_Project_Report_Guide.md](IT242_Project_Report_Guide.md) · model report: [IT242_Sample_Project_Report.md](IT242_Sample_Project_Report.md)
+> 📘 Step-by-step instructions for every lab: **[IT242_Lab_Manual.md](IT242_Lab_Manual.md)** · lab-day plan: [LAB_PLAN.md](LAB_PLAN.md) · group project: [IT242_Project_Report_Guide.md](IT242_Project_Report_Guide.md) · model report: [IT242_Sample_Project_Report.md](IT242_Sample_Project_Report.md)
 
 These are the definitive lab questions for IT 242. You answer them by **documenting the Model College
 SIS work you did yourself across the 16 labs, in a printed lab report (A4)**. For every question,
@@ -161,4 +161,4 @@ you presented**. Be ready to change any of your diagrams live in the viva.
   explain it; a copied report falls apart here.
 
 *(Instructor's version with model answers and marking: [IT242_Lab_Work_and_Viva.md](IT242_Lab_Work_and_Viva.md).
-Week-by-week plan: [LAB_PLAN.md](LAB_PLAN.md).)*
+Lab-day plan: [LAB_PLAN.md](LAB_PLAN.md).)*

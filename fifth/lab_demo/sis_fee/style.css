@@ -1,0 +1,15 @@
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6f9;color:#1b2430}
+header{background:#0C2B4A;color:#fff;padding:12px 24px;display:flex;justify-content:space-between}
+header a{color:#cfe3ff;margin-left:18px;text-decoration:none}
+main{max-width:1000px;margin:24px auto;background:#fff;padding:24px 32px;border-radius:8px}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border-bottom:1px solid #dde3ea;padding:8px 10px;text-align:left}
+th{background:#eef3f8}.r{text-align:right}
+tr.late td{background:#fff4f0}.tag{background:#993C1D;color:#fff;border-radius:4px;padding:1px 6px;font-size:12px}
+tr.total td{font-weight:bold;border-top:2px solid #0C2B4A}
+.btn,button{background:#185FA5;color:#fff;border:0;border-radius:5px;padding:7px 14px;text-decoration:none;cursor:pointer;font-size:14px}
+label{display:block;margin:12px 0}form.inline label{display:inline-block;margin-right:16px}
+input,select{font-size:15px;padding:6px;margin-left:8px}
+.err{color:#b00020}.ok{color:#1E8E3E;font-weight:bold}
+.receipt{border:2px dashed #0C2B4A;padding:16px 24px;max-width:560px}
+@media print{header,nav,.btn,button,.ok{display:none}main{margin:0}}
